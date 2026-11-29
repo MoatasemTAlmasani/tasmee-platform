@@ -1,26 +1,47 @@
+import { useEffect, useState } from 'react'
 import Header from './components/Header'
 import Hero from './components/Hero'
 import Footer from './components/Footer'
-import { About, Audience, Contact, Faq, Features, Journey, Modules, Parents, Programs, Vision } from './components/Sections'
+import Privacy from './components/Privacy'
+import { About, Audience, Contact, Faq, Features, Journey, Modules, Parents, Programs } from './components/Sections'
+
+const HOME_TITLE = document.title
+const isPrivacy = () => window.location.hash === '#privacy'
 
 export default function App() {
+  const [privacy, setPrivacy] = useState(isPrivacy())
+
+  useEffect(() => {
+    const onHash = () => setPrivacy(isPrivacy())
+    window.addEventListener('hashchange', onHash)
+    return () => window.removeEventListener('hashchange', onHash)
+  }, [])
+
+  useEffect(() => {
+    document.title = privacy ? 'سياسة الخصوصية | تسميع TASMEE’' : HOME_TITLE
+    const id = window.location.hash.slice(1)
+    if (privacy || !id) window.scrollTo(0, 0)
+    else requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView())
+  }, [privacy])
+
   return (
     <div className="site-shell" dir="rtl">
-      <a className="skip" href="#about">تخطّ إلى المحتوى</a>
+      <a className="skip" href={privacy ? '#privacy-page' : '#about'}>تخطّ إلى المحتوى</a>
       <Header />
-      <main>
-        <Hero />
-        <About />
-        <Features />
-        <Programs />
-        <Parents />
-        <Modules />
-        <Audience />
-        <Journey />
-        <Vision />
-        <Faq />
-        <Contact />
-      </main>
+      {privacy ? <Privacy /> : (
+        <main>
+          <Hero />
+          <About />
+          <Features />
+          <Programs />
+          <Parents />
+          <Modules />
+          <Audience />
+          <Journey />
+          <Faq />
+          <Contact />
+        </main>
+      )}
       <Footer />
     </div>
   )
