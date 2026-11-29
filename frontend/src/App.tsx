@@ -46,7 +46,7 @@ const faqs = [
   ['هل الأرقام الظاهرة في النموذج حقيقية؟', 'لا. لوحة التحكم المعروضة نموذج بصري توضيحي، والأرقام فيه افتراضية وليست بيانات مؤسسة فعلية.'],
 ]
 
-const logo = `${import.meta.env.BASE_URL}images/tasmee-logo.svg`
+const logo = `${import.meta.env.BASE_URL}images/tasmee-logo.jpg`
 
 function Brand({ inverse = false }: { inverse?: boolean }) {
   return <a className={inverse ? 'brand brand-inverse' : 'brand'} href="#home" aria-label="تسميع - الرئيسية">
