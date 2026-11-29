@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 440" role="img" aria-labelledby="title desc">
+  <title id="title">شعار تسميع TASMEE’</title>
+  <desc id="desc">كتاب مفتوح وقوس إسلامي يرمزان إلى القرآن الكريم والتعليم.</desc>
+  <defs>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0b604b"/><stop offset="1" stop-color="#073e34"/></linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d9b66d"/><stop offset="1" stop-color="#a77c32"/></linearGradient>
+  </defs>
+  <g transform="translate(0 4)">
+    <path d="M280 24 C257 61 203 77 163 112 C130 141 117 181 119 229 L151 229 L151 184 C151 137 185 116 226 91 C248 78 267 63 280 45 C293 63 312 78 334 91 C375 116 409 137 409 184 L409 229 L441 229 C443 181 430 141 397 112 C357 77 303 61 280 24Z" fill="url(#green)"/>
+    <path d="M280 76 C265 111 238 132 237 164 C236 190 255 207 280 228 C305 207 324 190 323 164 C322 132 295 111 280 76Z" fill="url(#gold)"/>
+    <path d="M280 126 C266 147 262 162 271 181 C275 190 280 196 280 196 C280 196 285 190 289 181 C298 162 294 147 280 126Z" fill="#fff" opacity=".92"/>
+    <path d="M280 222 C235 200 178 203 113 235 L280 321 L447 235 C382 203 325 200 280 222Z" fill="none" stroke="url(#gold)" stroke-width="12" stroke-linejoin="round"/>
+    <path d="M111 250 C176 223 229 232 280 269 C331 232 384 223 449 250 L280 350Z" fill="url(#green)"/>
+    <path d="M111 270 C177 249 228 258 280 295 C332 258 383 249 449 270" fill="none" stroke="#fff" stroke-width="7" opacity=".9"/>
+    <path d="M280 269 L280 350" stroke="#fff" stroke-width="5" opacity=".75"/>
+  </g>
+  <text x="280" y="391" text-anchor="middle" direction="rtl" font-family="Tahoma, Arial, sans-serif" font-size="54" font-weight="700" fill="#0b5745">تسميع</text>
+  <text x="280" y="427" text-anchor="middle" font-family="Georgia, serif" font-size="22" letter-spacing="8" fill="#b28b43">TASMEE’</text>
+</svg>
