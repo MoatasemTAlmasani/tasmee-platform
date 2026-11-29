@@ -3,7 +3,7 @@ import {
   ArrowLeft, ArrowUpLeft, BookOpen, Building2, ChartNoAxesCombined, Check,
   ChevronDown, GraduationCap, Menu, Users, UserRound, ShieldCheck, Sparkles,
   BookMarked, CalendarCheck, HeartHandshake, ClipboardCheck, Network,
-  Smartphone, Layers3, Globe2, FileBarChart, LibraryBig, MessagesSquare,
+  Smartphone, MonitorSmartphone, Layers3, Globe2, FileBarChart, LibraryBig, MessagesSquare,
   Target, Workflow, Clock3, Star, Quote, CircleCheckBig
 } from 'lucide-react'
 
