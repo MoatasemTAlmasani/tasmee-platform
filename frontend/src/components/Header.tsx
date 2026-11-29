@@ -33,9 +33,9 @@ export default function Header() {
         <Brand />
         <nav id="main-nav" className={`nav-links${open ? ' open' : ''}`} aria-label="التنقل الرئيسي">
           {navLinks.map(l => <a key={l.href} href={l.href} onClick={close}>{l.label}</a>)}
-          <LinkButton href="#vision" variant="ghost" onClick={close}>رؤية تسميع</LinkButton>
+          <LinkButton href="#contact" variant="ghost" onClick={close}>تواصل معنا</LinkButton>
         </nav>
-        <LinkButton href="#vision">رؤية تسميع</LinkButton>
+        <LinkButton href="#contact">تواصل معنا</LinkButton>
         <button className="menu-btn" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="main-nav" aria-label={open ? 'إغلاق القائمة' : 'فتح القائمة'}>
           {open ? <X /> : <Menu />}
         </button>

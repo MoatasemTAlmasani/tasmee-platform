@@ -1,7 +1,8 @@
 import { useState } from 'react'
-import { ArrowLeft, CalendarCheck, Check, ChevronDown, Mail, Quote } from 'lucide-react'
-import { audiences, CONTACT_EMAIL, faqs, features, modules, programs, steps } from '../data/content'
-import { LOGO, Section } from './ui'
+import { ArrowLeft, CalendarCheck, Check, ChevronDown, Quote } from 'lucide-react'
+import { audiences, faqs, features, modules, programs, steps } from '../data/content'
+import ContactForm from './ContactForm'
+import { Section } from './ui'
 
 export function About() {
   return (
@@ -100,23 +101,6 @@ export function Journey() {
   )
 }
 
-export function Vision() {
-  return (
-    <section id="vision" className="vision" aria-labelledby="vision-title">
-      <div className="container vision-grid">
-        <div>
-          <h2 id="vision-title">تجربة اليوم، وقابلية الغد.</h2>
-          <p>يعتمد المشروع على Laravel في الخلفية، وReact مع TypeScript في الواجهة، بما يهيئ أساساً منظماً للخدمات والبيانات والتكامل عبر واجهات API، مع توجه لربط تطبيق Android مستقبلاً.</p>
-          <small>تُفعّل الخصائص والتكاملات وفق مراحل التطوير المعتمدة.</small>
-        </div>
-        <ul className="checks light">
-          {['واجهة ويب عربية متجاوبة', 'فصل الواجهة عن خدمات الخلفية', 'قابلية التكامل مع تطبيق Android'].map(t => <li key={t}><Check size={18} aria-hidden="true" />{t}</li>)}
-        </ul>
-      </div>
-    </section>
-  )
-}
-
 export function Faq() {
   const [open, setOpen] = useState(0)
   return (
@@ -140,11 +124,12 @@ export function Faq() {
 export function Contact() {
   return (
     <section id="contact" className="contact" aria-labelledby="contact-title">
-      <div className="container contact-inner">
-        <span className="plate"><img src={LOGO} alt="شعار تسميع" width={200} height={83} /></span>
-        <h2 id="contact-title">لرحلة القرآن، نصنع مساحة تليق بها.</h2>
-        <p>إدارة منظمة للمؤسسة، ومتابعة أقرب للحلقة، وعناية مستمرة برحلة التعلم.</p>
-        <a className="btn btn-gold" href={`mailto:${CONTACT_EMAIL}`}><Mail size={18} aria-hidden="true" /> تواصل معنا عبر البريد</a>
+      <div className="container contact-grid">
+        <div className="contact-copy">
+          <h2 id="contact-title">لرحلة القرآن، نصنع مساحة تليق بها.</h2>
+          <p>إدارة منظمة للمؤسسة، ومتابعة أقرب للحلقة، وعناية مستمرة برحلة التعلم. اترك بيانات مؤسستك وسنتواصل معك.</p>
+        </div>
+        <ContactForm />
       </div>
     </section>
   )

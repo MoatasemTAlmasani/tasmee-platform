@@ -1,13 +1,28 @@
 import type { ReactNode } from 'react'
 import { ArrowLeft } from 'lucide-react'
 
-export const LOGO = `${import.meta.env.BASE_URL}images/tasmee-logo.jpg`
-
-/** الشعار الرسمي (JPG بخلفية عاجية) — على الخلفيات الداكنة يوضع داخل لوحة عاجية. */
-export function Brand({ plate = false }: { plate?: boolean }) {
+/** رمز تسميع: محراب يضم مصحفاً مفتوحاً، وفوقه موجة صوتية ترمز إلى التلاوة والتسميع. */
+export function Mark({ size = 44 }: { size?: number }) {
   return (
-    <a className={plate ? 'brand brand-plate' : 'brand'} href="#home" aria-label="تسميع — الرئيسية">
-      <img src={LOGO} alt="شعار منصة تسميع TASMEE’" width={200} height={83} />
+    <svg className="mark" width={size} height={size} viewBox="0 0 120 120" fill="none" aria-hidden="true">
+      <path d="M14 114V58C14 36 36 22 60 3C84 22 106 36 106 58V114" stroke="var(--logo-main)" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M25 114V60C25 43 42 31 60 15C78 31 95 43 95 60V114" stroke="#B99A62" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M60 99C50 91 38 89 30 91V71C38 69 50 71 60 79Z" fill="var(--logo-main)" />
+      <path d="M60 99C70 91 82 89 90 91V71C82 69 70 71 60 79Z" fill="var(--logo-page)" />
+      <path d="M60 79V99" stroke="var(--logo-bg)" strokeWidth="2.5" strokeLinecap="round" />
+      <g stroke="#B99A62" strokeWidth="5" strokeLinecap="round">
+        <path d="M40 64V54" /><path d="M50 64V44" /><path d="M60 64V32" /><path d="M70 64V44" /><path d="M80 64V54" />
+      </g>
+    </svg>
+  )
+}
+
+/** الشعار الكامل: الرمز + «تسميع» بخط الموقع + TASMEE’. onDark للخلفيات الداكنة. */
+export function Brand({ onDark = false, href = '#home' }: { onDark?: boolean; href?: string }) {
+  return (
+    <a className={`brand${onDark ? ' on-dark' : ''}`} href={href} aria-label="تسميع TASMEE’ — الرئيسية">
+      <Mark />
+      <span className="brand-text"><b>تسميع</b><small>TASMEE’</small></span>
     </a>
   )
 }
