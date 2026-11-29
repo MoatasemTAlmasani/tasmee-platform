@@ -47,10 +47,11 @@ const faqs = [
 ]
 
 const logo = `${import.meta.env.BASE_URL}images/tasmee-logo.jpg`
+const inverseLogo = `${import.meta.env.BASE_URL}images/tasmee-logo.svg`
 
 function Brand({ inverse = false }: { inverse?: boolean }) {
   return <a className={inverse ? 'brand brand-inverse' : 'brand'} href="#home" aria-label="تسميع - الرئيسية">
-    <img src={logo} alt="شعار منصة تسميع" />
+    <img src={inverse ? inverseLogo : logo} alt="شعار منصة تسميع" />
   </a>
 }
 
@@ -60,7 +61,7 @@ function DashboardPreview() {
     <div className="visual-glow" />
     <div className="floating-label label-top"><span className="label-icon"><BookOpen size={16}/></span><span><b>رحلة قرآنية منظمة</b><small>الحفظ · المراجعة · التسميع</small></span></div>
     <div className="app-window">
-      <div className="window-bar"><div className="window-brand"><img src={logo} alt=""/><span>مساحة المؤسسة</span></div><div className="window-actions"><i/><i/><i/></div></div>
+      <div className="window-bar"><div className="window-brand"><img src={inverseLogo} alt=""/><span>مساحة المؤسسة</span></div><div className="window-actions"><i/><i/><i/></div></div>
       <div className="window-layout">
         <aside className="window-sidebar"><div className="side-symbol">ت</div><span className="side-active">▦</span><span>▣</span><span>♙</span><span>◷</span><span>▤</span><span>⚙</span></aside>
         <div className="window-main">
@@ -72,7 +73,7 @@ function DashboardPreview() {
       <div className="window-footnote"><ShieldCheck size={12}/> نموذج بصري ببيانات افتراضية</div>
     </div>
     <div className="floating-label label-bottom"><span className="label-icon gold"><ChartNoAxesCombined size={17}/></span><span><b>رؤية أكثر وضوحاً</b><small>الإدارة والمتابعة في مكان واحد</small></span></div>
-    <div className="stage-seal"><img src={logo} alt=""/></div>
+    <div className="stage-seal"><img src={inverseLogo} alt=""/></div>
   </div>
 }
 
@@ -120,7 +121,7 @@ function App() {
 
       <section className="journey-section section" id="journey"><div className="container journey-grid"><div className="journey-intro"><span className="section-kicker">05 / كيف تعمل؟</span><h2>خطوات بسيطة،<br/><em>وأثر ممتد.</em></h2><p>تبدأ رحلة المؤسسة من التهيئة والتنظيم، ثم تنتقل إلى المتابعة اليومية وقراءة النتائج. تسلسل واضح يجعل العمل أكثر ترابطاً.</p><div className="journey-stamp"><Target size={19}/><span>تنظيم يخدم الهدف<small>والهدف هو إتقان رحلة القرآن</small></span></div></div><div className="journey-steps">{steps.map(([n,t,d])=><div className="journey-step" key={n}><b>{n}</b><div><h3>{t}</h3><p>{d}</p></div><Check size={16}/></div>)}</div></div></section>
 
-      <section className="vision-section section" id="vision"><div className="container vision-panel"><div className="vision-brand"><img src={logo} alt="شعار تسميع"/><span>رؤية تقنية تنمو مع احتياجات المؤسسات</span></div><div className="vision-copy"><span className="section-kicker">06 / الأساس التقني</span><h2>تجربة اليوم،<br/><em>وقابلية الغد.</em></h2><p>يعتمد المشروع على Laravel في الخلفية، وReact مع TypeScript في الواجهة، بما يهيئ أساساً منظماً للخدمات والبيانات والتكامل عبر واجهات API، مع توجه لربط تطبيق Android مستقبلاً.</p><div className="tech-list"><span><Check/> واجهة ويب عربية متجاوبة</span><span><Check/> فصل الواجهة عن خدمات الخلفية</span><span><Check/> قابلية التكامل مع تطبيق Android</span></div><small>تُفعّل الخصائص والتكاملات وفق مراحل التطوير المعتمدة.</small></div></div></section>
+      <section className="vision-section section" id="vision"><div className="container vision-panel"><div className="vision-brand"><img src={inverseLogo} alt="شعار تسميع"/><span>رؤية تقنية تنمو مع احتياجات المؤسسات</span></div><div className="vision-copy"><span className="section-kicker">06 / الأساس التقني</span><h2>تجربة اليوم،<br/><em>وقابلية الغد.</em></h2><p>يعتمد المشروع على Laravel في الخلفية، وReact مع TypeScript في الواجهة، بما يهيئ أساساً منظماً للخدمات والبيانات والتكامل عبر واجهات API، مع توجه لربط تطبيق Android مستقبلاً.</p><div className="tech-list"><span><Check/> واجهة ويب عربية متجاوبة</span><span><Check/> فصل الواجهة عن خدمات الخلفية</span><span><Check/> قابلية التكامل مع تطبيق Android</span></div><small>تُفعّل الخصائص والتكاملات وفق مراحل التطوير المعتمدة.</small></div></div></section>
 
       <section className="faq-section section" id="faq"><div className="container faq-grid"><div className="faq-intro"><span className="section-kicker">07 / الأسئلة الشائعة</span><h2>هل لديك<br/><em>سؤال عن تسميع؟</em></h2><p>إجابات تساعدك على تكوين صورة أوضح عن المنصة وفكرتها والفئات التي تخدمها.</p><div className="faq-mark"><Quote size={22}/><span>التقنية وسيلة،<br/>والعناية بالقرآن هي الغاية.</span></div></div><div className="faq-list">{faqs.map(([q,a],i)=><details className="faq-item" key={q} open={i===0}><summary><span>{q}</span><ChevronDown size={18}/></summary><p>{a}</p></details>)}</div></div></section>
 
