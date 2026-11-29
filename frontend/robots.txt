@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://moatasemtalmasani.github.io/tasmee-platform/sitemap.xml
