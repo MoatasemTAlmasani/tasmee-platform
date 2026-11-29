@@ -1,0 +1,45 @@
+import { useEffect, useState } from 'react'
+import { Menu, X } from 'lucide-react'
+import { navLinks } from '../data/content'
+import { Brand, LinkButton } from './ui'
+
+export default function Header() {
+  const [open, setOpen] = useState(false)
+  const [hidden, setHidden] = useState(false)
+
+  useEffect(() => {
+    let last = window.scrollY
+    const onScroll = () => {
+      const y = window.scrollY
+      setHidden(y > 160 && y > last + 4 && !open) // يختفي عند النزول ويعود عند الصعود
+      if (y < last - 4 || y < 160) setHidden(false)
+      last = y
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [open])
+
+  useEffect(() => {
+    if (!open) return
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false)
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [open])
+
+  const close = () => setOpen(false)
+  return (
+    <header className={`header${hidden ? ' is-hidden' : ''}`}>
+      <div className="container nav">
+        <Brand />
+        <nav id="main-nav" className={`nav-links${open ? ' open' : ''}`} aria-label="التنقل الرئيسي">
+          {navLinks.map(l => <a key={l.href} href={l.href} onClick={close}>{l.label}</a>)}
+          <LinkButton href="#vision" variant="ghost" onClick={close}>رؤية تسميع</LinkButton>
+        </nav>
+        <LinkButton href="#vision">رؤية تسميع</LinkButton>
+        <button className="menu-btn" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="main-nav" aria-label={open ? 'إغلاق القائمة' : 'فتح القائمة'}>
+          {open ? <X /> : <Menu />}
+        </button>
+      </div>
+    </header>
+  )
+}
