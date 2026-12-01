@@ -13,7 +13,7 @@ export default function Footer() {
         <nav aria-label="استكشف تسميع"><b>استكشف تسميع</b>{col1.map(([t, h]) => <a key={h} href={h}>{t}</a>)}</nav>
         <nav aria-label="مجالات المنصة"><b>مجالات المنصة</b>{col2.map(([t, h]) => <a key={h} href={h}>{t}</a>)}<a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></nav>
       </div>
-      <div className="container footer-bottom"><span>© {new Date().getFullYear()} TASMEE’. All rights reserved.</span><a className="to-top" href="#home" aria-label="العودة إلى أعلى الصفحة" title="العودة إلى الأعلى"><ArrowUp size={20} aria-hidden="true" /></a></div>
+      <div className="container footer-bottom"><span>© {new Date().getFullYear()} تسميع TASMEE’. جميع الحقوق محفوظة.</span><a className="to-top" href="#home" aria-label="العودة إلى أعلى الصفحة" title="العودة إلى الأعلى"><ArrowUp size={20} aria-hidden="true" /></a></div>
     </footer>
   )
 }
