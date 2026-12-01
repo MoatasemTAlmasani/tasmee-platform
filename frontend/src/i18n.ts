@@ -288,6 +288,7 @@ export function applyLanguage(root: HTMLElement, language: Language) {
   let node: Node | null
   while ((node = walker.nextNode())) {
     const text = node as Text
+    if (text.parentElement?.closest('[data-i18n-skip]')) continue
     if (!textNodes.has(text)) textNodes.set(text, text.nodeValue || '')
     const original = textNodes.get(text) || ''
     const next = translated(original, language)
