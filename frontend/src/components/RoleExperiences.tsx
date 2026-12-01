@@ -1,4 +1,4 @@
-import { BookOpen, BookMarked, Headphones, HeartHandshake, Landmark, ShieldCheck, Users, UserRound, UserRoundCheck, ClipboardCheck, Bell, Link2, EyeOff, MessageSquareText, AudioLines, Check } from 'lucide-react'
+import { BookOpen, BookMarked, Headphones, HeartHandshake, Landmark, ShieldCheck, UserRound, ClipboardCheck, AudioLines, Check } from 'lucide-react'
 import { Section } from './ui'
 
 const roles = [
@@ -21,7 +21,7 @@ const roles = [
     title: 'الطالب المنتسب إلى حلقة',
     tag: 'رحلة تعليمية منظمة',
     intro: 'واجهة تعرض ما يحتاج إليه الطالب في حلقته، وتجعله على اطلاع بواجباته ونتائج تسميعه المعتمدة.',
-    items: ['الانضمام إلى الحلقة بكود أو رابط', 'عرض المقرر وخطة الحفظ والمراجعة', 'إرسال التسميع المباشر أو المسجل', 'مشاهدة النتيجة بعد اعتماد المعلم'],
+    items: ['الانضمام إلى الحلقة بكود أو رابط', 'عرض المقرر وخطة الحفظ والمراجعة', 'إرسال التسميع المباشر أو التسجيل الصوتي', 'عدم إظهار الأخطاء أثناء التسميع', 'مشاهدة النتيجة بعد اعتماد المعلم'],
   },
   {
     icon: HeartHandshake,
@@ -67,7 +67,7 @@ export default function RoleExperiences() {
         <h3>تفاصيل مشتركة تصنع تجربة متكاملة</h3>
         <p>إلى جانب اختلاف الواجهات، هناك أدوات أساسية تخدم رحلة المستخدم عبر المنصة.</p>
         <div className="feature-band-grid">
-          <div className="feature-band-item"><b><AudioLines size={17} /> المصحف والتلاوة</b><span>قراءة أفقية أو طولية، تكبير مريح، تمرير تلقائي، تفسير واستماع.</span></div>
+          <div className="feature-band-item"><b><AudioLines size={17} /> المصحف والتلاوة</b><span>قراءة أفقية أو طولية، تكبير بالنقر المزدوج، تمرير تلقائي، تفسير واستماع.</span></div>
           <div className="feature-band-item"><b><ClipboardCheck size={17} /> التسميع والتصحيح</b><span>تسجيل التسميع، تحديد مواضع الأخطاء وتصنيفها، واعتماد النتيجة.</span></div>
           <div className="feature-band-item"><b><ShieldCheck size={17} /> الخصوصية والصلاحيات</b><span>تعدد الأدوار، صلاحيات واضحة، وحماية الملاحظات الخاصة من الظهور لغير أصحابها.</span></div>
         </div>
