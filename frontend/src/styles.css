@@ -212,3 +212,8 @@ h3{font-size:var(--fs-h3);line-height:1.6;font-weight:600;color:var(--green-900)
  .hero-points{gap:8px 12px;font-size:.72rem}
  .hero-values{gap:8px 18px;font-size:.76rem}
 }
+
+@media(max-width:900px){
+ .circle-scene{order:1}
+ .hero-copy{order:2}
+}
