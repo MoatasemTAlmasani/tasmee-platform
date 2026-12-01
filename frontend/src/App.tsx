@@ -6,16 +6,13 @@ import Privacy from './components/Privacy'
 import { About, Audience, Contact, Faq, Features, Journey, Modules, Parents, Programs, Testimonials } from './components/Sections'
 import RoleExperiences from './components/RoleExperiences'
 import Intro from './components/Intro'
-import LoginPage from './components/LoginPage'
 import { applyLanguage, type Language } from './i18n'
 
 const HOME_TITLE = document.title
 const isPrivacy = () => window.location.hash === '#privacy'
-const isLogin = () => window.location.hash === '#login'
 
 export default function App() {
   const [privacy, setPrivacy] = useState(isPrivacy())
-  const [login, setLogin] = useState(isLogin())
   const [showIntro, setShowIntro] = useState(true)
   const [language, setLanguage] = useState<Language>(() => localStorage.getItem('tasmee-language') === 'en' ? 'en' : 'ar')
   const [theme, setTheme] = useState<'light' | 'dark'>(() => {
@@ -28,7 +25,7 @@ export default function App() {
     document.documentElement.lang = language
     document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr'
     localStorage.setItem('tasmee-language', language)
-    document.title = language === 'ar' ? (privacy ? 'سياسة الخصوصية | تسميع TASMEE’' : login ? 'تسجيل الدخول | تسميع TASMEE’' : HOME_TITLE) : (privacy ? 'Privacy Policy | Tasmee’' : login ? 'Sign in | Tasmee’' : 'Tasmee’ | Quranic Institutions & Circles Platform')
+    document.title = language === 'ar' ? (privacy ? 'سياسة الخصوصية | تسميع TASMEE’' : HOME_TITLE) : (privacy ? 'Privacy Policy | Tasmee’' : 'Tasmee’ | Quranic Institutions & Circles Platform')
     document.querySelector('meta[name="description"]')?.setAttribute('content', language === 'ar' ? 'تسميع منصة رقمية لإدارة المؤسسات والمراكز القرآنية والحلقات ومتابعة الحفظ والمراجعة والتسميع.' : 'Tasmee is a digital platform for Quranic institutions and centers to organize learning circles and track memorization, revision, and recitation.')
     document.querySelector('meta[property="og:locale"]')?.setAttribute('content', language === 'ar' ? 'ar_AR' : 'en_US')
     const root = document.querySelector<HTMLElement>('#root')
@@ -36,7 +33,7 @@ export default function App() {
     const observer = root ? new MutationObserver(() => applyLanguage(root, language)) : null
     if (root && observer) observer.observe(root, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['aria-label', 'title', 'placeholder', 'alt'] })
     return () => observer?.disconnect()
-  }, [language, privacy, login])
+  }, [language, privacy])
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme
@@ -45,7 +42,8 @@ export default function App() {
   }, [theme])
 
   useEffect(() => {
-    const onHash = () => { setPrivacy(isPrivacy()); setLogin(isLogin()) }
+    const onHash = () => setPrivacy(isPrivacy())
+    if (window.location.hash === '#login') window.history.replaceState(null, '', window.location.pathname + window.location.search)
     window.addEventListener('hashchange', onHash)
     return () => window.removeEventListener('hashchange', onHash)
   }, [])
@@ -78,19 +76,12 @@ export default function App() {
 
   useEffect(() => {
     const id = window.location.hash.slice(1)
-    if (privacy || login || !id) window.scrollTo(0, 0)
+    if (privacy || !id || id === 'login') window.scrollTo(0, 0)
     else requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView())
   }, [privacy, login])
 
   const toggleTheme = () => setTheme(current => current === 'light' ? 'dark' : 'light')
   const toggleLanguage = () => setLanguage(current => current === 'ar' ? 'en' : 'ar')
-
-  // Render sign-in as a separate application view, not inside the marketing shell.
-  // This prevents homepage layout, sticky navigation, and footer styles from
-  // participating in the sign-in page's sizing or stacking context.
-  if (login) {
-    return <LoginPage theme={theme} onToggleTheme={toggleTheme} language={language} onToggleLanguage={toggleLanguage} />
-  }
 
   return (
     <>
