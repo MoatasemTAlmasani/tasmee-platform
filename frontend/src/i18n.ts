@@ -174,7 +174,7 @@ const translations: Record<string, string> = {
   "فتح القائمة": "Open menu",
   "التنقل الرئيسي": "Main navigation",
   "تسميع TASMEE’ — الرئيسية": "Tasmee’ — Home",
-  "مرحباً بك في تسميع": "Welcome to Tasmee"
+  "مرحباً بك في تسميع": "Welcome to Tasmee",
   "تسميع منصة رقمية تهدف إلى تنظيم المؤسسات والمراكز القرآنية، وإدارة الحلقات، ومتابعة الحفظ والمراجعة والتسميع.": "Tasmee is a digital platform for organizing Quranic institutions and centers, managing learning circles, and tracking memorization, revision, and recitation.",
   "إدارة المؤسسات والفروع": "Institutions and branches",
   "هيكل إداري واضح يجمع بيانات المؤسسة ومراكزها وفروعها في مساحة منظمة.": "A clear organizational structure bringing institution, center, and branch information into one organized space.",
