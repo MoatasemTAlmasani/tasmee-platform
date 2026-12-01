@@ -36,7 +36,7 @@ export default function App() {
     const observer = root ? new MutationObserver(() => applyLanguage(root, language)) : null
     if (root && observer) observer.observe(root, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['aria-label', 'title', 'placeholder', 'alt'] })
     return () => observer?.disconnect()
-  }, [language, privacy])
+  }, [language, privacy, login])
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme
