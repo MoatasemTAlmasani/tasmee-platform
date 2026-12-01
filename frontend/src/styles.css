@@ -308,3 +308,9 @@ h3{font-size:var(--fs-h3);line-height:1.6;font-weight:600;color:var(--green-900)
 :root[data-theme="dark"] .legal p,:root[data-theme="dark"] .legal li{color:var(--ink)}
 :root[data-theme="dark"] .skip{background:#D5E8DC;color:#10271D}
 :root[data-theme="dark"] .desk,:root[data-theme="dark"] .phone{background:#F7F7F0;color:#172B25}
+
+:root[data-theme="dark"] .hero{background:#0B4034}
+:root[data-theme="dark"] .contact{background:radial-gradient(ellipse at 20% 0,#155B47,#0B4034 70%)}
+:root[data-theme="dark"] .desk-side{background:#0B4034}
+:root[data-theme="dark"] .hero .btn-primary{background:#B99A62;color:#0B4034}
+:root[data-theme="dark"] .hero .btn-primary:hover{background:#C9AD78}
