@@ -3,9 +3,9 @@ import { Menu, Moon, Sun, X } from 'lucide-react'
 import { navLinks } from '../data/content'
 import { Brand, LinkButton } from './ui'
 
-type HeaderProps = { theme: 'light' | 'dark'; onToggleTheme: () => void }
+type HeaderProps = { theme: 'light' | 'dark'; onToggleTheme: () => void; language: 'ar' | 'en'; onToggleLanguage: () => void }
 
-export default function Header({ theme, onToggleTheme }: HeaderProps) {
+export default function Header({ theme, onToggleTheme, language, onToggleLanguage }: HeaderProps) {
   const [open, setOpen] = useState(false)
   const [hidden, setHidden] = useState(false)
 
@@ -33,6 +33,7 @@ export default function Header({ theme, onToggleTheme }: HeaderProps) {
     <header className={`header${hidden ? ' is-hidden' : ''}`}>
       <div className="container nav">
         <Brand />
+        <button className="language-toggle" type="button" onClick={onToggleLanguage} lang={language === 'ar' ? 'en' : 'ar'} aria-label={language === 'ar' ? 'Switch to English' : 'التبديل إلى العربية'} title={language === 'ar' ? 'English' : 'العربية'}>{language === 'ar' ? 'EN' : 'عربي'}</button>
         <button className="theme-toggle" type="button" onClick={onToggleTheme} aria-label={theme === 'dark' ? 'تفعيل الوضع الفاتح' : 'تفعيل الوضع الداكن'} aria-pressed={theme === 'dark'} title={theme === 'dark' ? 'الوضع الفاتح' : 'الوضع الداكن'}>
           {theme === 'dark' ? <Sun size={19} aria-hidden="true" /> : <Moon size={19} aria-hidden="true" />}
           <span>{theme === 'dark' ? 'فاتح' : 'داكن'}</span>
