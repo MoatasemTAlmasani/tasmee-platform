@@ -5,12 +5,14 @@ import Footer from './components/Footer'
 import Privacy from './components/Privacy'
 import { About, Audience, Contact, Faq, Features, Journey, Modules, Parents, Programs } from './components/Sections'
 import RoleExperiences from './components/RoleExperiences'
+import Intro from './components/Intro'
 
 const HOME_TITLE = document.title
 const isPrivacy = () => window.location.hash === '#privacy'
 
 export default function App() {
   const [privacy, setPrivacy] = useState(isPrivacy())
+  const [showIntro, setShowIntro] = useState(true)
 
   useEffect(() => {
     const onHash = () => setPrivacy(isPrivacy())
@@ -26,7 +28,9 @@ export default function App() {
   }, [privacy])
 
   return (
-    <div className="site-shell" dir="rtl">
+    <>
+      {showIntro && <Intro onComplete={() => setShowIntro(false)} />}
+      <div className="site-shell" dir="rtl">
       <a className="skip" href={privacy ? '#privacy-page' : '#about'}>تخطّ إلى المحتوى</a>
       <Header />
       {privacy ? <Privacy /> : (
@@ -45,6 +49,7 @@ export default function App() {
         </main>
       )}
       <Footer />
-    </div>
+      </div>
+    </>
   )
 }
