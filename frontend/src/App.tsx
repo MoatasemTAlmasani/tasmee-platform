@@ -6,6 +6,7 @@ import Privacy from './components/Privacy'
 import { About, Audience, Contact, Faq, Features, Journey, Modules, Parents, Programs } from './components/Sections'
 import RoleExperiences from './components/RoleExperiences'
 import Intro from './components/Intro'
+import { applyLanguage, type Language } from './i18n'
 
 const HOME_TITLE = document.title
 const isPrivacy = () => window.location.hash === '#privacy'
@@ -13,11 +14,24 @@ const isPrivacy = () => window.location.hash === '#privacy'
 export default function App() {
   const [privacy, setPrivacy] = useState(isPrivacy())
   const [showIntro, setShowIntro] = useState(true)
+  const [language, setLanguage] = useState<Language>(() => localStorage.getItem('tasmee-language') === 'en' ? 'en' : 'ar')
   const [theme, setTheme] = useState<'light' | 'dark'>(() => {
     const saved = localStorage.getItem('tasmee-theme')
     if (saved === 'light' || saved === 'dark') return saved
     return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
   })
+
+  useEffect(() => {
+    document.documentElement.lang = language
+    document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr'
+    localStorage.setItem('tasmee-language', language)
+    document.title = language === 'ar' ? (privacy ? 'سياسة الخصوصية | تسميع TASMEE’' : HOME_TITLE) : (privacy ? 'Privacy Policy | Tasmee’' : 'Tasmee’ | Quranic Institutions & Circles Platform')
+    const root = document.querySelector<HTMLElement>('.site-shell')
+    if (root) applyLanguage(root, language)
+    const observer = root ? new MutationObserver(() => applyLanguage(root, language)) : null
+    if (root && observer) observer.observe(root, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['aria-label', 'title', 'placeholder', 'alt'] })
+    return () => observer?.disconnect()
+  }, [language, privacy])
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme
@@ -67,7 +81,7 @@ export default function App() {
       {showIntro && <Intro onComplete={() => setShowIntro(false)} />}
       <div className="site-shell" dir="rtl">
       <a className="skip" href={privacy ? '#privacy-page' : '#about'}>تخطّ إلى المحتوى</a>
-      <Header theme={theme} onToggleTheme={() => setTheme(current => current === 'light' ? 'dark' : 'light')} />
+      <Header theme={theme} onToggleTheme={() => setTheme(current => current === 'light' ? 'dark' : 'light')} language={language} onToggleLanguage={() => setLanguage(current => current === 'ar' ? 'en' : 'ar')} />
       {privacy ? <Privacy /> : (
         <main>
           <Hero />
