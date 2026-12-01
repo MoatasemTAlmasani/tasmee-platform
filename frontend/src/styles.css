@@ -389,3 +389,59 @@ h3{font-size:var(--fs-h3);line-height:1.6;font-weight:600;color:var(--green-900)
 :root[data-theme="dark"] .testimonial-note{background:#243B30;color:var(--muted)}
 @media(max-width:900px){.journey-grid,.testimonial-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.mission-grid,.journey-grid,.testimonial-grid{grid-template-columns:1fr}.mission-card{grid-template-columns:auto 1fr}.mission-verse{gap:6px;flex-direction:column;text-align:center}.journey-copy{padding:20px}.testimonial-card{min-height:190px}}
+
+
+/* Priority animations: hero, journey and feature cards */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-copy > *:nth-child(5) { animation: rise .7s .32s both; }
+  .hero .circle-scene { isolation:isolate; }
+  .hero .circle-scene:after {
+    content:""; position:absolute; z-index:-1; inset:-14px; border-radius:42px;
+    pointer-events:none; opacity:.65;
+    background:
+      radial-gradient(circle at 8% 24%,#E6D3A8 0 2px,transparent 3px),
+      radial-gradient(circle at 92% 18%,#E6D3A8 0 2px,transparent 3px),
+      radial-gradient(circle at 88% 82%,#B99A62 0 3px,transparent 4px),
+      radial-gradient(circle at 12% 78%,#B99A62 0 2px,transparent 3px);
+    animation: hero-orbit-glow 6s ease-in-out infinite alternate;
+  }
+  @keyframes hero-orbit-glow {
+    from { opacity:.28; transform:scale(.985) }
+    to { opacity:.8; transform:scale(1.015) }
+  }
+  .hero .scene-stamp { animation: stamp-float 4.5s ease-in-out 1.2s infinite; }
+  @keyframes stamp-float {
+    0%,100% { transform:translateY(0) }
+    50% { transform:translateY(-5px) }
+  }
+
+  .journey-card,.mission-card,.testimonial-card {
+    transition: opacity .72s ease, transform .72s cubic-bezier(.2,.7,.2,1),
+      border-color .28s ease, box-shadow .28s ease;
+  }
+  .journey-card.scroll-reveal,.mission-card.scroll-reveal,.testimonial-card.scroll-reveal {
+    opacity:0; transform:translateY(26px) scale(.985);
+  }
+  .journey-card.scroll-reveal.is-visible,.mission-card.scroll-reveal.is-visible,
+  .testimonial-card.scroll-reveal.is-visible { opacity:1; transform:translateY(0) scale(1); }
+  .journey-card.scroll-reveal:nth-child(2),.mission-card.scroll-reveal:nth-child(2),
+  .testimonial-card.scroll-reveal:nth-child(2) { transition-delay:.12s; }
+  .journey-card.scroll-reveal:nth-child(3),.testimonial-card.scroll-reveal:nth-child(3) { transition-delay:.24s; }
+
+  .journey-image { overflow:hidden; }
+  .journey-art { transform-origin:50% 70%; transition:transform .65s cubic-bezier(.2,.7,.2,1),filter .65s ease; }
+  .journey-card:hover .journey-art { transform:scale(1.035) translateY(-3px); filter:saturate(1.06); }
+  .mission-icon { transition:transform .35s ease,box-shadow .35s ease; }
+  .mission-card:hover .mission-icon { transform:translateY(-3px) rotate(-4deg); box-shadow:0 8px 18px #0B403418; }
+  .testimonial-quote { transition:transform .35s ease; }
+  .testimonial-card:hover .testimonial-quote { transform:translateY(-3px) scale(1.08); }
+  .card { transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease; }
+  .card:hover { box-shadow:0 16px 34px #0B403414; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero .circle-scene:after { display:none; }
+  .hero .scene-stamp,.journey-art,.mission-icon,.testimonial-quote { animation:none;transition:none; }
+  .journey-card.scroll-reveal,.mission-card.scroll-reveal,.testimonial-card.scroll-reveal {
+    opacity:1; transform:none;
+  }
+}
