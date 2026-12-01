@@ -11,8 +11,9 @@ export const navLinks = [
   { label: 'الرئيسية', href: '#home' },
   { label: 'عن تسميع', href: '#about' },
   { label: 'المميزات', href: '#features' },
+  { label: 'كيف تعمل المنصة', href: '#journey' },
+  { label: 'آراء وتجارب', href: '#testimonials' },
   { label: 'تجربة المستخدم', href: '#experiences' },
-  { label: 'البرامج', href: '#programs' },
   { label: 'الأسئلة الشائعة', href: '#faq' },
   { label: 'تواصل معنا', href: '#contact' },
 ]
