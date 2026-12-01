@@ -210,7 +210,6 @@ const translations: Record<string, string> = {
   "الحفظ والتثبيت": "Memorization and retention",
   "حفظ القرآن الكريم": "Qur'an memorization",
   "خطة تناسب مستوى الطالب، وتوازن بين الحفظ الجديد ومراجعة المحفوظ.": "A plan suited to the student's level, balancing new memorization with revision.",
-  "المراجعة": "Revision",
   "المراجعة والتثبيت": "Revision and retention",
   "جدولة المراجعة ومتابعتها حتى يثبت المحفوظ.": "Schedule and track revision to help memorized passages remain strong.",
   "التجويد والإتقان": "Tajweed and mastery",
@@ -261,24 +260,10 @@ const translations: Record<string, string> = {
   "هل الأرقام الظاهرة في النموذج حقيقية؟": "Are the figures shown in the demo real?",
   "لا. لوحة التحكم المعروضة نموذج بصري توضيحي، ولا تعرض بيانات مؤسسة فعلية.": "No. The dashboard shown is an illustrative visual mockup and does not display data from a real institution.",
   "رسم توضيحي لمعلم يجلس مع مجموعة من الطلاب في حلقة قرآنية، والمصاحف أمامهم": "Illustration of a teacher sitting with students in a Quranic circle, with Mushafs in front of them",
-  "مرحباً بك في تسميع": "Welcome to Tasmee",
   "التبديل إلى العربية": "Switch to Arabic",
   "Switch to English": "Switch to English",
-  "العودة إلى أعلى الصفحة": "Back to top",
-  "العودة إلى الصفحة الرئيسية": "Return to the home page",
-  "الرئيسية": "Home",
-  "تسميع": "Tasmee",
-  "عن تسميع": "About Tasmee",
-  "المكونات": "Modules",
-  "المستفيدون": "Who we serve",
-  "البرامج والمسارات": "Programs and paths",
-  "آلية العمل": "How it works",
-  "سياسة الخصوصية": "Privacy policy",
   "©": "©",
-  "استكشف تسميع": "Explore Tasmee",
-  "مجالات المنصة": "Platform areas",
   " تسميع TASMEE’. جميع الحقوق محفوظة.": " TASMEE’. All rights reserved.",
-  "تسميع منصة رقمية تهدف إلى تنظيم المؤسسات والمراكز القرآنية، وإدارة الحلقات، ومتابعة الحفظ والمراجعة والتسميع.": "Tasmee is a digital platform for organizing Quranic institutions and centers, managing learning circles, and tracking memorization, revision, and recitation.",
 }
 
 const textNodes = new WeakMap<Text, string>()
@@ -309,6 +294,7 @@ export function applyLanguage(root: HTMLElement, language: Language) {
   root.querySelectorAll('*').forEach(element => {
     const saved = attributes.get(element) || new Map<string, string>()
     attrNames.forEach(name => {
+      if (element.hasAttribute('data-i18n-skip')) return
       const current = element.getAttribute(name)
       if (current === null) return
       if (!saved.has(name)) saved.set(name, current)
