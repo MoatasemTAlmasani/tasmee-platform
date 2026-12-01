@@ -13,6 +13,17 @@ const isPrivacy = () => window.location.hash === '#privacy'
 export default function App() {
   const [privacy, setPrivacy] = useState(isPrivacy())
   const [showIntro, setShowIntro] = useState(true)
+  const [theme, setTheme] = useState<'light' | 'dark'>(() => {
+    const saved = localStorage.getItem('tasmee-theme')
+    if (saved === 'light' || saved === 'dark') return saved
+    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+  })
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme
+    localStorage.setItem('tasmee-theme', theme)
+    document.documentElement.style.colorScheme = theme
+  }, [theme])
 
   useEffect(() => {
     const onHash = () => setPrivacy(isPrivacy())
@@ -56,7 +67,7 @@ export default function App() {
       {showIntro && <Intro onComplete={() => setShowIntro(false)} />}
       <div className="site-shell" dir="rtl">
       <a className="skip" href={privacy ? '#privacy-page' : '#about'}>تخطّ إلى المحتوى</a>
-      <Header />
+      <Header theme={theme} onToggleTheme={() => setTheme(current => current === 'light' ? 'dark' : 'light')} />
       {privacy ? <Privacy /> : (
         <main>
           <Hero />
