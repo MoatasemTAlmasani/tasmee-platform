@@ -53,8 +53,7 @@ export default function App() {
       '.section-head, .section .split > *, .section .grid > *, .experience-card, .feature-band, .steps > li, .journey-card, .mission-card, .testimonial-card, .contact-grid > *, .hero-values'
     ))
 
-    // Apply the reveal class only after collecting the rendered elements. If the
-    // browser lacks IntersectionObserver, reveal everything instead of hiding it.
+    // Run after the intro has finished so homepage elements are present before observing them.
     targets.forEach((target) => target.classList.add('scroll-reveal'))
     if (!('IntersectionObserver' in window)) {
       targets.forEach((target) => target.classList.add('is-visible'))
@@ -72,7 +71,7 @@ export default function App() {
 
     targets.forEach((target) => observer.observe(target))
     return () => observer.disconnect()
-  }, [])
+  }, [showIntro, privacy])
 
   useEffect(() => {
     const id = window.location.hash.slice(1)
@@ -83,30 +82,32 @@ export default function App() {
   const toggleTheme = () => setTheme(current => current === 'light' ? 'dark' : 'light')
   const toggleLanguage = () => setLanguage(current => current === 'ar' ? 'en' : 'ar')
 
+  // Show the intro as a separate first screen. Mount the actual website only after it completes.
+  if (!privacy && showIntro) {
+    return <Intro onComplete={() => setShowIntro(false)} />
+  }
+
   return (
-    <>
-      {!privacy && showIntro && <Intro onComplete={() => setShowIntro(false)} />}
-      <div className="site-shell" dir={language === 'ar' ? 'rtl' : 'ltr'}>
-        <a className="skip" href={privacy ? '#privacy-page' : '#about'}>تخطّ إلى المحتوى</a>
-        <Header theme={theme} onToggleTheme={toggleTheme} language={language} onToggleLanguage={toggleLanguage} />
-        {privacy ? <Privacy /> : (
-          <main>
-            <Hero />
-            <About />
-            <Features />
-            <Journey />
-            <Testimonials />
-            <RoleExperiences />
-            <Programs />
-            <Parents />
-            <Modules />
-            <Audience />
-            <Faq />
-            <Contact />
-          </main>
-        )}
-        <Footer />
-      </div>
-    </>
+    <div className="site-shell" dir={language === 'ar' ? 'rtl' : 'ltr'}>
+      <a className="skip" href={privacy ? '#privacy-page' : '#about'}>تخطّ إلى المحتوى</a>
+      <Header theme={theme} onToggleTheme={toggleTheme} language={language} onToggleLanguage={toggleLanguage} />
+      {privacy ? <Privacy /> : (
+        <main>
+          <Hero />
+          <About />
+          <Features />
+          <Journey />
+          <Testimonials />
+          <RoleExperiences />
+          <Programs />
+          <Parents />
+          <Modules />
+          <Audience />
+          <Faq />
+          <Contact />
+        </main>
+      )}
+      <Footer />
+    </div>
   )
 }
