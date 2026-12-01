@@ -509,3 +509,123 @@ h3{font-size:var(--fs-h3);line-height:1.6;font-weight:600;color:var(--green-900)
     animation:none !important;
   }
 }
+
+
+/* TASMEE’ visual refresh — stronger hierarchy, depth and motion */
+:root {
+  --tasmee-shadow: 0 18px 48px rgba(11,64,52,.10);
+  --tasmee-shadow-hover: 0 26px 58px rgba(11,64,52,.17);
+}
+.hero {
+  background:
+    radial-gradient(ellipse at 82% 18%, rgba(185,154,98,.19), transparent 34%),
+    radial-gradient(ellipse at 8% 88%, rgba(70,132,103,.25), transparent 38%),
+    var(--green-900);
+}
+.hero:after {
+  content:""; position:absolute; width:420px; height:420px; border:1px solid #D6C18F30;
+  border-radius:50%; inset-inline-end:-210px; top:-230px; pointer-events:none;
+  box-shadow:0 0 0 34px #D6C18F0A,0 0 0 68px #D6C18F08;
+  animation:tasmee-ring-drift 18s linear infinite;
+}
+@keyframes tasmee-ring-drift { to { transform:rotate(360deg) } }
+.hero-tag { background:linear-gradient(90deg,#B99A6222,#B99A6208); box-shadow:inset 0 0 0 1px #E6D3A81A; }
+.hero h1 { letter-spacing:-.035em; text-shadow:0 8px 28px #001c1640; }
+.hero .circle-scene { filter:drop-shadow(0 26px 36px #001c1640); }
+.hero .circle-art { transform-origin:50% 58%; animation:tasmee-scene-breathe 7s ease-in-out infinite; }
+@keyframes tasmee-scene-breathe { 0%,100% { transform:translateY(0) scale(1) } 50% { transform:translateY(-8px) scale(1.012) } }
+.hero .scene-caption { box-shadow:0 12px 30px #001c1630; backdrop-filter:blur(12px); }
+.hero-values { gap:12px; }
+.hero-values span { padding:7px 15px; border:1px solid #ffffff20; border-radius:99px; background:#ffffff0b; }
+
+/* Feature cards become designed panels rather than plain white boxes. */
+.section .card,.mission-card,.journey-card,.testimonial-card,.experience-card,.student {
+  position:relative; isolation:isolate; box-shadow:var(--tasmee-shadow);
+  border:1px solid color-mix(in srgb,var(--gold) 22%,var(--line));
+  transition:transform .38s cubic-bezier(.2,.75,.25,1),box-shadow .38s ease,border-color .38s ease;
+}
+.section .card:before,.mission-card:before,.testimonial-card:before {
+  content:""; position:absolute; inset:0 0 auto; height:3px; z-index:-1;
+  background:linear-gradient(90deg,transparent,var(--gold),#D9C99F,transparent);
+  opacity:.8;
+}
+.section .card:after,.mission-card:after,.testimonial-card:after {
+  content:""; position:absolute; width:150px; height:150px; inset-inline-end:-86px; bottom:-94px;
+  border:1px solid #B99A6230; border-radius:50%; pointer-events:none;
+  box-shadow:0 0 0 16px #B99A6208,0 0 0 32px #B99A6205;
+}
+.section .card { min-height:238px; padding:30px; overflow:hidden; }
+.section .card h3 { margin-top:20px; font-size:1.16rem; }
+.section .card p { line-height:2; }
+.section .card .icon,.mission-icon,.experience-top .icon {
+  width:58px; height:58px; border-radius:18px;
+  background:linear-gradient(145deg,#F5F0E3,#E5EFE7);
+  color:var(--green-700); box-shadow:0 8px 20px #0B403414;
+}
+.section .card:hover,.mission-card:hover,.journey-card:hover,.testimonial-card:hover,.experience-card:hover {
+  transform:translateY(-9px); border-color:var(--gold); box-shadow:var(--tasmee-shadow-hover);
+}
+.section .card:hover .icon,.mission-card:hover .mission-icon,.experience-card:hover .icon {
+  transform:translateY(-4px) rotate(-5deg) scale(1.05);
+  background:linear-gradient(145deg,#E9DAB9,#DDEBE1);
+}
+.journey-card { border-radius:30px; }
+.journey-image {
+  position:relative; padding:18px 18px 0;
+  background:radial-gradient(circle at 78% 16%,#D9C99F88,transparent 28%),linear-gradient(145deg,#F6F2E7,#E3EEE6);
+}
+.journey-image:after {
+  content:""; position:absolute; inset:12px; border:1px solid #B99A6230; border-radius:22px; pointer-events:none;
+}
+.journey-art { animation:tasmee-art-float 5.2s ease-in-out infinite; }
+.journey-card:nth-child(2) .journey-art { animation-delay:.8s; }
+.journey-card:nth-child(3) .journey-art { animation-delay:1.6s; }
+.journey-number { width:46px;height:46px;box-shadow:0 8px 20px #0B403433;border:2px solid #E8D6AD; }
+.journey-copy { padding:26px 26px 30px; }
+.journey-copy h3 { font-size:1.2rem; }
+.testimonial-card { min-height:245px; overflow:hidden; }
+.testimonial-quote { width:42px;height:42px;padding:9px;border-radius:14px;background:var(--green-50); }
+.mission-card { border-radius:26px; }
+.student { box-shadow:var(--tasmee-shadow); border-radius:24px; }
+.track i { transform-origin:right; animation:tasmee-progress-grow 1.6s .35s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes tasmee-progress-grow { from { transform:scaleX(0) } to { transform:scaleX(1) } }
+.btn { box-shadow:0 6px 16px #001c1618; }
+.btn-gold { background:linear-gradient(135deg,#D3B77E,#B99A62); }
+.btn-gold:hover { box-shadow:0 12px 26px #B99A6240; }
+.section-head h2 { position:relative; display:inline-block; }
+.section-head h2:after {
+  content:""; display:block; width:76px; height:4px; margin-top:12px; border-radius:9px;
+  background:linear-gradient(90deg,var(--gold),transparent);
+}
+.scroll-reveal { will-change:transform,opacity; }
+.scroll-reveal.is-visible { animation:tasmee-card-enter .82s cubic-bezier(.16,.78,.22,1) both; }
+.journey-card.scroll-reveal.is-visible,.testimonial-card.scroll-reveal.is-visible,
+.mission-card.scroll-reveal.is-visible { animation:tasmee-card-enter .88s cubic-bezier(.16,.78,.22,1) both; }
+.journey-card.scroll-reveal:nth-child(2),.testimonial-card.scroll-reveal:nth-child(2),
+.mission-card.scroll-reveal:nth-child(2) { animation-delay:.14s; }
+.journey-card.scroll-reveal:nth-child(3),.testimonial-card.scroll-reveal:nth-child(3) { animation-delay:.28s; }
+@media (hover:none) {
+  .section .card:active,.mission-card:active,.journey-card:active,.testimonial-card:active {
+    transform:scale(.985); box-shadow:var(--tasmee-shadow);
+  }
+}
+:root[data-theme="dark"] {
+  --tasmee-shadow:0 18px 48px rgba(0,0,0,.20);
+  --tasmee-shadow-hover:0 26px 58px rgba(0,0,0,.34);
+}
+:root[data-theme="dark"] .section .card:before,:root[data-theme="dark"] .mission-card:before,
+:root[data-theme="dark"] .testimonial-card:before { opacity:.55; }
+:root[data-theme="dark"] .journey-image { background:radial-gradient(circle at 78% 16%,#C5A66D22,transparent 28%),linear-gradient(145deg,#263D32,#1B3029); }
+:root[data-theme="dark"] .section .card .icon,:root[data-theme="dark"] .mission-icon,
+:root[data-theme="dark"] .experience-top .icon { background:linear-gradient(145deg,#304A3B,#24382E);color:#D6BB83; }
+:root[data-theme="dark"] .testimonial-quote { background:#263D32;color:#D6BB83; }
+@media(max-width:600px) {
+  .section .card { min-height:0;padding:24px; }
+  .hero .circle-art { animation-duration:9s; }
+  .journey-copy { padding:22px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .hero:after,.hero .circle-art,.journey-art,.track i { animation:none!important; }
+  .scroll-reveal.is-visible { animation:none!important; }
+  .section .card,.mission-card,.journey-card,.testimonial-card,.experience-card { transition:none!important; }
+}
