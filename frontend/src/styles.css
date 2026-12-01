@@ -314,3 +314,19 @@ h3{font-size:var(--fs-h3);line-height:1.6;font-weight:600;color:var(--green-900)
 :root[data-theme="dark"] .desk-side{background:#0B4034}
 :root[data-theme="dark"] .hero .btn-primary{background:#B99A62;color:#0B4034}
 :root[data-theme="dark"] .hero .btn-primary:hover{background:#C9AD78}
+
+/* Language selector and correct left-to-right layout */
+.language-toggle{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:42px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:var(--white);color:var(--green-900);font:700 .82rem var(--font);cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+.language-toggle:hover{transform:translateY(-1px);border-color:var(--gold);background:var(--green-50)}
+:root[data-theme="dark"] .language-toggle{background:#192923;color:#E6EEE9;border-color:var(--line)}
+:root[dir="ltr"] body{font-family:Arial,Helvetica,sans-serif}
+:root[dir="ltr"] .hero-copy,:root[dir="ltr"] .prose,:root[dir="ltr"] .section-head,:root[dir="ltr"] .contact-copy{text-align:left}
+:root[dir="ltr"] .hero .btn svg,:root[dir="ltr"] .text-link svg{transform:rotate(180deg)}
+:root[dir="ltr"] .brand-text{text-align:left}
+:root[dir="ltr"] .hero-values,:root[dir="ltr"] .checks,:root[dir="ltr"] .experience-list{text-align:left}
+:root[dir="ltr"] .experience-card:before{inset-inline-start:auto;inset-inline-end:0}
+:root[dir="ltr"] .note{border-inline-start:0;border-inline-end:3px solid var(--gold);padding-inline-start:0;padding-inline-end:16px}
+:root[dir="ltr"] .footer-bottom{direction:ltr}
+:root[dir="ltr"] .faq-item button{text-align:left}
+:root[dir="ltr"] .contact .consent{text-align:left}
+@media(max-width:900px){.language-toggle{margin-inline-start:0}}
