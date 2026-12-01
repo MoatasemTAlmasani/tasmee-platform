@@ -275,6 +275,10 @@ const translations: Record<string, string> = {
   "آلية العمل": "How it works",
   "سياسة الخصوصية": "Privacy policy",
   "©": "©",
+  "استكشف تسميع": "Explore Tasmee",
+  "مجالات المنصة": "Platform areas",
+  " تسميع TASMEE’. جميع الحقوق محفوظة.": " TASMEE’. All rights reserved.",
+  "تسميع منصة رقمية تهدف إلى تنظيم المؤسسات والمراكز القرآنية، وإدارة الحلقات، ومتابعة الحفظ والمراجعة والتسميع.": "Tasmee is a digital platform for organizing Quranic institutions and centers, managing learning circles, and tracking memorization, revision, and recitation.",
 }
 
 const textNodes = new WeakMap<Text, string>()
