@@ -40,9 +40,10 @@ export default function Header({ theme, onToggleTheme, language, onToggleLanguag
         </button>
         <nav id="main-nav" className={`nav-links${open ? ' open' : ''}`} aria-label="التنقل الرئيسي">
           {navLinks.map(l => <a key={l.href} href={l.href} onClick={close}>{l.label}</a>)}
-          <LinkButton href="#contact" variant="ghost" onClick={close}>تواصل معنا</LinkButton>
+          <LinkButton href="#login" variant="gold" onClick={close}>{language === 'ar' ? 'تسجيل الدخول' : 'Sign in'}</LinkButton>
+          <LinkButton href="#contact" variant="ghost" onClick={close}>{language === 'ar' ? 'تواصل معنا' : 'Contact us'}</LinkButton>
         </nav>
-        <LinkButton href="#contact">تواصل معنا</LinkButton>
+        <LinkButton href="#login" variant="gold">{language === 'ar' ? 'تسجيل الدخول' : 'Sign in'}</LinkButton>
         <button className="menu-btn" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="main-nav" aria-label={language === 'en' ? (open ? 'Close menu' : 'Open menu') : (open ? 'إغلاق القائمة' : 'فتح القائمة')} data-i18n-skip>
           {open ? <X /> : <Menu />}
         </button>
