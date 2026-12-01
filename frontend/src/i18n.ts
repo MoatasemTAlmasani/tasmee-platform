@@ -98,7 +98,6 @@ const translations: Record<string, string> = {
   "تسجيل التسميع، تحديد مواضع الأخطاء وتصنيفها، واعتماد النتيجة.": "Record recitations, pinpoint and classify mistakes, and approve results.",
   "الخصوصية والصلاحيات": "Privacy and permissions",
   "تعدد الأدوار، صلاحيات واضحة، وحماية الملاحظات الخاصة من الظهور لغير أصحابها.": "Multiple roles, clear permissions, and protection of private notes.",
-  "ملاحظة: هذه الصفحة تعرض تصور تجربة المنصة ومجالاتها الوظيفية. إتاحة كل خدمة فعلياً ترتبط باستكمال وحداتها وربطها بالنظام الخلفي، ولا تعني هذه البطاقات أن جميع الوظائف أصبحت مفعّلة حالياً.": "Note: This page presents the platform's intended experience and functional areas. Actual availability depends on completing each module and connecting it to the backend. These cards do not mean every feature is currently active.",
   "حلقةٌ يجتمع فيها القلب على القرآن.": "A circle where hearts come together around the Qur'an.",
   "بيئة قرآنية تجمع الطلاب والمعلمين": "A Quranic environment bringing students and teachers together",
   "مشهد يومي للتعلّم والتلاوة والتسميع؛ حيث يلتقي الطلاب بمعلمهم، ويتابع كل طالب حفظه ومراجعته في بيئة قرآنية منظمة عبر منصة تسميع.": "A daily space for learning, recitation, and assessment—where students meet their teacher and follow their memorization and revision in an organized Quranic environment through Tasmee.",
