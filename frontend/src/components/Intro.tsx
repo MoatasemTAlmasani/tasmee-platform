@@ -11,8 +11,8 @@ export default function Intro({ onComplete }: IntroProps) {
     // The full entrance sequence includes five students and the teacher. Keep the
     // intro mounted until every character has completed its movement.
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    const leaveAt = reducedMotion ? 1200 : 5000
-    const finishAt = reducedMotion ? 1550 : 5450
+    const leaveAt = reducedMotion ? 900 : 2600
+    const finishAt = reducedMotion ? 1100 : 3000
     const enterTimer = window.setTimeout(() => setLeaving(true), leaveAt)
     const finishTimer = window.setTimeout(onComplete, finishAt)
     return () => {
