@@ -78,7 +78,7 @@ export default function App() {
     const id = window.location.hash.slice(1)
     if (privacy || !id || id === 'login') window.scrollTo(0, 0)
     else requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView())
-  }, [privacy, login])
+  }, [privacy])
 
   const toggleTheme = () => setTheme(current => current === 'light' ? 'dark' : 'light')
   const toggleLanguage = () => setLanguage(current => current === 'ar' ? 'en' : 'ar')
