@@ -217,3 +217,18 @@ h3{font-size:var(--fs-h3);line-height:1.6;font-weight:600;color:var(--green-900)
  .circle-scene{order:1}
  .hero-copy{order:2}
 }
+
+/* شاشة افتتاحية قصيرة قبل دخول موقع تسميع */
+.intro-screen{position:fixed;z-index:9999;inset:0;display:grid;place-items:center;overflow-y:auto;padding:24px;background:radial-gradient(ellipse at 50% 38%,#195744 0%,#0b3b30 48%,#06291f 100%);opacity:1;visibility:visible;transition:opacity .42s ease,visibility .42s ease}
+.intro-content{width:min(100%,680px);display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;animation:intro-arrive .7s ease both}
+.intro-brand{display:flex;align-items:center;gap:10px;color:#F4EBD8;font-size:1.7rem;font-weight:800;letter-spacing:.02em}
+.intro-brand-mark{width:42px;height:42px;display:grid;place-items:center;border:1px solid #d9c18a88;border-radius:14px;color:#E5D2A3;background:#ffffff0d}
+.intro-kicker{margin:0;color:#E4D2A5;font-size:clamp(.9rem,2vw,1.05rem);letter-spacing:.04em}
+.intro-screen .circle-scene{width:min(100%,560px);margin:4px auto 0;padding:7px;background:#ffffff0c;border-color:#d9c18a66;box-shadow:0 24px 80px #0005}
+.intro-screen .circle-scene:before{border-color:#ffffff30}
+.intro-screen .scene-caption{color:#F4EBD8}
+.intro-subtitle{margin:2px 0 0;color:#F5EFDF;font-size:clamp(.95rem,2vw,1.15rem);font-weight:600}
+.intro-screen-leaving{opacity:0;visibility:hidden;pointer-events:none}
+@keyframes intro-arrive{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:600px){.intro-screen{padding:18px}.intro-brand{font-size:1.45rem}.intro-screen .circle-scene{padding:5px}.intro-screen .scene-caption{font-size:.68rem}}
+@media(prefers-reduced-motion:reduce){.intro-content{animation:none}.intro-screen{transition:none}}
