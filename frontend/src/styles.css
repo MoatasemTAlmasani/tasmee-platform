@@ -182,3 +182,33 @@ h3{font-size:var(--fs-h3);line-height:1.6;font-weight:600;color:var(--green-900)
 .feature-band-item span{font-size:.88rem;color:#CFE0D6}
 @media(max-width:760px){.experience-grid{grid-template-columns:1fr}.feature-band-grid{grid-template-columns:1fr}.experience-list{grid-template-columns:1fr 1fr}}
 @media(max-width:480px){.experience-list{grid-template-columns:1fr}}
+
+
+/* مشهد الحلقة القرآنية في واجهة البداية */
+.hero-grid{grid-template-columns:.88fr 1.12fr;gap:clamp(24px,4vw,58px);padding-block:clamp(34px,5vw,64px) clamp(28px,4vw,48px)}
+.circle-scene{position:relative;min-width:0;max-width:660px;margin-inline:auto;padding:10px;border:1px solid #B99A6277;border-radius:34px;background:linear-gradient(145deg,#ffffff20,#ffffff08);box-shadow:0 28px 70px #031e1840}
+.circle-scene:before{content:"";position:absolute;inset:20px;border:1px solid #ffffff24;border-radius:24px;pointer-events:none}
+.circle-art{position:relative;display:block;width:100%;height:auto;border-radius:26px}
+.scene-caption{display:flex;justify-content:center;flex-wrap:wrap;gap:12px 26px;padding:13px 10px 5px;color:#F4EBD8;font-size:.82rem}
+.scene-caption span,.scene-stamp{display:inline-flex;align-items:center;gap:8px}
+.scene-caption svg{color:#E6D3A8}
+.scene-stamp{position:absolute;top:28px;inset-inline-start:26px;padding:9px 14px;border:1px solid #B99A6277;border-radius:99px;background:#0B4034eF;color:#F4EBD8;font-size:.75rem;box-shadow:0 8px 22px #0002}
+.hero-points{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:26px;color:#E6D3A8;font-size:.82rem}
+.hero-points span{display:inline-flex;align-items:center;gap:7px}
+.hero-points svg{color:#C8DCCB;flex:none}
+.hero-values{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 42px;padding-block:16px;border-top:1px solid #ffffff22;color:#BCD0C4;font-size:var(--fs-small)}
+.hero-values span{display:inline-flex;align-items:center;gap:9px}
+.hero-values span:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold)}
+@media(max-width:900px){
+ .hero-grid{grid-template-columns:1fr;padding-block:34px 30px}
+ .hero-copy{order:1}.circle-scene{order:2;width:min(100%,620px)}
+}
+@media(max-width:600px){
+ .circle-scene{padding:6px;border-radius:22px}
+ .circle-scene:before{inset:12px;border-radius:16px}
+ .circle-art{border-radius:16px}
+ .scene-caption{gap:8px 14px;font-size:.7rem;padding-top:9px}
+ .scene-stamp{top:15px;inset-inline-start:15px;padding:6px 9px;font-size:.62rem}
+ .hero-points{gap:8px 12px;font-size:.72rem}
+ .hero-values{gap:8px 18px;font-size:.76rem}
+}
