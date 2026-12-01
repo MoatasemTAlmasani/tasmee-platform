@@ -20,7 +20,7 @@ export function QuranCircleScene() {
         <path d="M111 303q229-44 458 0v116q-229 56-458 0z" fill="none" stroke="#E8D6AD" strokeWidth="3" strokeDasharray="5 9"/>
         <ellipse cx="340" cy="382" rx="178" ry="66" fill="#0B4034" opacity=".13"/>
         {/* المعلم */}
-        <g>
+        <g className="intro-teacher">
           <path d="M494 318q-10-80 45-103 55 23 45 103l-10 65h-70z" fill="#D8E4D8"/>
           <path d="M498 306q41-35 82 0l26 77h-132z" fill="#155B47"/>
           <circle cx="539" cy="190" r="34" fill="#B97852"/>
@@ -29,7 +29,7 @@ export function QuranCircleScene() {
           <path d="M505 279q-32 9-53 44M573 280q27 8 38 32" fill="none" stroke="#B97852" strokeWidth="16" strokeLinecap="round"/>
         </g>
         {/* طالب في الخلف يسار */}
-        <g>
+        <g className="intro-student student-one">
           <path d="M126 343q-8-76 45-93 53 17 49 93l-10 39h-76z" fill="#D5E0D5"/>
           <path d="M127 337q43-32 87 0l24 48H104z" fill="#557B91"/>
           <circle cx="171" cy="222" r="31" fill="#A96848"/>
@@ -37,28 +37,28 @@ export function QuranCircleScene() {
           <path d="M153 257q17 13 34 0" fill="none" stroke="#804B39" strokeWidth="4" strokeLinecap="round"/>
         </g>
         {/* طالب يسار أمامي */}
-        <g>
+        <g className="intro-student student-two">
           <path d="M74 401q-3-65 44-82 47 17 45 82l-8 28H84z" fill="#F0E4CC"/>
           <path d="M78 393q39-26 78 0l21 40H57z" fill="#B8794F"/>
           <circle cx="118" cy="301" r="27" fill="#C1845E"/>
           <path d="M91 300q-1-33 28-36 28 2 27 35-26-15-55 1" fill="#303A35"/>
         </g>
         {/* طالب خلف يمين */}
-        <g>
+        <g className="intro-student student-three">
           <path d="M399 340q-6-70 44-88 49 18 47 88l-8 42h-77z" fill="#E8D9BF"/>
           <path d="M400 337q41-31 82 0l25 48H377z" fill="#8D6C9C"/>
           <circle cx="443" cy="224" r="30" fill="#C88B63"/>
           <path d="M413 221q0-38 31-39 33 2 31 39-29-16-62 0" fill="#313B36"/>
         </g>
         {/* طالب أمام يمين */}
-        <g>
+        <g className="intro-student student-four">
           <path d="M533 411q-4-62 43-78 46 16 43 78l-8 26h-69z" fill="#F2E7D4"/>
           <path d="M533 405q40-25 80 0l20 28H512z" fill="#557B65"/>
           <circle cx="576" cy="319" r="27" fill="#A96E4E"/>
           <path d="M549 317q0-34 28-36 29 2 27 35-27-15-55 1" fill="#303A35"/>
         </g>
         {/* طالب في المقدمة */}
-        <g>
+        <g className="intro-student student-five">
           <path d="M248 434q-8-64 42-82 50 18 48 82l-8 26h-75z" fill="#E9E0D1"/>
           <path d="M247 425q43-27 86 0l22 35H225z" fill="#C18D4F"/>
           <circle cx="290" cy="338" r="29" fill="#B97852"/>
