@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react'
-import { Menu, X } from 'lucide-react'
+import { Menu, Moon, Sun, X } from 'lucide-react'
 import { navLinks } from '../data/content'
 import { Brand, LinkButton } from './ui'
 
-export default function Header() {
+type HeaderProps = { theme: 'light' | 'dark'; onToggleTheme: () => void }
+
+export default function Header({ theme, onToggleTheme }: HeaderProps) {
   const [open, setOpen] = useState(false)
   const [hidden, setHidden] = useState(false)
 
@@ -31,6 +33,10 @@ export default function Header() {
     <header className={`header${hidden ? ' is-hidden' : ''}`}>
       <div className="container nav">
         <Brand />
+        <button className="theme-toggle" type="button" onClick={onToggleTheme} aria-label={theme === 'dark' ? 'تفعيل الوضع الفاتح' : 'تفعيل الوضع الداكن'} aria-pressed={theme === 'dark'} title={theme === 'dark' ? 'الوضع الفاتح' : 'الوضع الداكن'}>
+          {theme === 'dark' ? <Sun size={19} aria-hidden="true" /> : <Moon size={19} aria-hidden="true" />}
+          <span>{theme === 'dark' ? 'فاتح' : 'داكن'}</span>
+        </button>
         <nav id="main-nav" className={`nav-links${open ? ' open' : ''}`} aria-label="التنقل الرئيسي">
           {navLinks.map(l => <a key={l.href} href={l.href} onClick={close}>{l.label}</a>)}
           <LinkButton href="#contact" variant="ghost" onClick={close}>تواصل معنا</LinkButton>
