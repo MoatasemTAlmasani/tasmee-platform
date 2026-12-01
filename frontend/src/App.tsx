@@ -4,6 +4,7 @@ import Hero from './components/Hero'
 import Footer from './components/Footer'
 import Privacy from './components/Privacy'
 import { About, Audience, Contact, Faq, Features, Journey, Modules, Parents, Programs } from './components/Sections'
+import RoleExperiences from './components/RoleExperiences'
 
 const HOME_TITLE = document.title
 const isPrivacy = () => window.location.hash === '#privacy'
@@ -33,6 +34,7 @@ export default function App() {
           <Hero />
           <About />
           <Features />
+          <RoleExperiences />
           <Programs />
           <Parents />
           <Modules />
