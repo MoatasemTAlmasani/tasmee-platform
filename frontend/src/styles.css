@@ -265,3 +265,46 @@ h3{font-size:var(--fs-h3);line-height:1.6;font-weight:600;color:var(--green-900)
   .intro-screen:after{display:none}
   .intro-screen .circle-art,.hero .circle-art{animation:none}
 }
+
+.theme-toggle{display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:none;min-height:42px;padding:0 13px;border:1px solid var(--line);border-radius:999px;background:var(--white);color:var(--green-900);font-size:.82rem;font-weight:600;cursor:pointer;transition:background .25s,color .25s,border-color .25s,transform .25s}
+.theme-toggle:hover{transform:translateY(-1px);border-color:var(--gold);background:var(--green-50)}
+.theme-toggle svg{color:var(--gold-ink)}
+@media(max-width:900px){.theme-toggle{margin-inline-start:auto}.nav .menu-btn{margin-inline-start:0}}
+@media(max-width:480px){.theme-toggle{width:42px;padding:0}.theme-toggle span{display:none}}
+:root[data-theme="dark"]{--green-900:#D5E8DC;--green-700:#A8CDB8;--green-50:#1B3029;--gold:#C5A66D;--gold-ink:#D6BB83;--ivory:#111D19;--white:#192923;--ink:#E6EEE9;--muted:#B0C1B7;--line:#30443A}
+:root[data-theme="dark"] body{background:var(--ivory);color:var(--ink)}
+:root[data-theme="dark"] .header{background:#111D19F2;border-color:var(--line)}
+:root[data-theme="dark"] .brand-text b{color:#E6EEE9}
+:root[data-theme="dark"] .brand-text small{color:#D6BB83}
+:root[data-theme="dark"] .brand{--logo-main:#E6EEE9;--logo-page:#B9D5C4;--logo-bg:#111D19}
+:root[data-theme="dark"] .tone-mist{background:#162720}
+:root[data-theme="dark"] .tone-ivory{background:var(--ivory)}
+:root[data-theme="dark"] .card,:root[data-theme="dark"] .experience-card,:root[data-theme="dark"] .student,:root[data-theme="dark"] .verse,:root[data-theme="dark"] .steps li,:root[data-theme="dark"] .ruled{background:var(--white);border-color:var(--line);color:var(--ink)}
+:root[data-theme="dark"] h2,:root[data-theme="dark"] h3,:root[data-theme="dark"] .faq-item button,:root[data-theme="dark"] .legal h1,:root[data-theme="dark"] .legal h2{color:#D5E8DC}
+:root[data-theme="dark"] .icon{background:#263D32;color:#C3DDCC}
+:root[data-theme="dark"] .icon.round{background:#D5E8DC;color:#17372B}
+:root[data-theme="dark"] .cell,:root[data-theme="dark"] .student-head,:root[data-theme="dark"] .faq,:root[data-theme="dark"] .faq-item{border-color:var(--line)}
+:root[data-theme="dark"] .student-head span{background:#3A3425;color:#E0C58D}
+:root[data-theme="dark"] .track,:root[data-theme="dark"] .phone-progress{background:#30483B}
+:root[data-theme="dark"] .reminder{background:#243B30;color:#C6DDCE}
+:root[data-theme="dark"] .reminder small,:root[data-theme="dark"] .faq-panel p{color:var(--muted)}
+:root[data-theme="dark"] .verse:before{border-color:#C5A66D66}
+:root[data-theme="dark"] .faq-mark,:root[data-theme="dark"] .text-link{color:#B9D5C4}
+:root[data-theme="dark"] .note{color:var(--muted)}
+:root[data-theme="dark"] .btn-primary{background:#B8D6C4;color:#10271D}
+:root[data-theme="dark"] .btn-primary:hover{background:#D2E6D9}
+:root[data-theme="dark"] .btn-ghost{color:#D5E8DC}
+:root[data-theme="dark"] .btn-ghost:hover{background:#263D32}
+:root[data-theme="dark"] .hero .btn-ghost{color:#fff}
+:root[data-theme="dark"] .nav-links{background:#111D19}
+:root[data-theme="dark"] .menu-btn,:root[data-theme="dark"] .theme-toggle{background:#192923;color:#E6EEE9;border-color:var(--line)}
+:root[data-theme="dark"] .theme-toggle:hover{background:#263D32}
+:root[data-theme="dark"] .field input,:root[data-theme="dark"] .field select,:root[data-theme="dark"] .field textarea{background:#192923;color:#E6EEE9;border-color:#52685C}
+:root[data-theme="dark"] .form{background:#192923;color:#E6EEE9}
+:root[data-theme="dark"] .field label{color:#D5E8DC}
+:root[data-theme="dark"] .field input::placeholder,:root[data-theme="dark"] .field textarea::placeholder{color:#A0B3A8}
+:root[data-theme="dark"] .experience-note{background:#302B20;border-color:#8B754B;color:#E0D0A8}
+:root[data-theme="dark"] .feature-band{background:#0D3026}
+:root[data-theme="dark"] .legal p,:root[data-theme="dark"] .legal li{color:var(--ink)}
+:root[data-theme="dark"] .skip{background:#D5E8DC;color:#10271D}
+:root[data-theme="dark"] .desk,:root[data-theme="dark"] .phone{background:#F7F7F0;color:#172B25}
