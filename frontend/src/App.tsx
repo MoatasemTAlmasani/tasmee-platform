@@ -3,7 +3,7 @@ import Header from './components/Header'
 import Hero from './components/Hero'
 import Footer from './components/Footer'
 import Privacy from './components/Privacy'
-import { About, Audience, Contact, Faq, Features, Journey, Modules, Parents, Programs } from './components/Sections'
+import { About, Audience, Contact, Faq, Features, Journey, Modules, Parents, Programs, Testimonials } from './components/Sections'
 import RoleExperiences from './components/RoleExperiences'
 import Intro from './components/Intro'
 import { applyLanguage, type Language } from './i18n'
@@ -88,12 +88,13 @@ export default function App() {
           <Hero />
           <About />
           <Features />
+          <Journey />
+          <Testimonials />
           <RoleExperiences />
           <Programs />
           <Parents />
           <Modules />
           <Audience />
-          <Journey />
           <Faq />
           <Contact />
         </main>
