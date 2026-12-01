@@ -277,7 +277,6 @@ const translations: Record<string, string> = {
   "رسالتنا": "Our mission",
   "تيسير خدمة القرآن بعناية وإتقان.": "Making service to the Qur’an easier, with care and excellence.",
   "تمكين المؤسسات القرآنية من تنظيم أعمالها ومتابعة طلابها، وتقريب التواصل بين الإدارة والمعلم والأسرة، مع جعل التقنية خادمة للهدف لا بديلاً عن دور الإنسان.": "To empower Quranic institutions to organize their work and support their students, bring administrators, teachers, and families closer, and keep technology in service of the mission—not a replacement for people.",
-  "سورة المزمل · ٤": "Surah Al-Muzzammil · 4",
   "ابدأ بتجهيز مؤسستك": "Set up your institution",
   "عرّف بالمؤسسة وفروعها، وهيّئ الهيكل والأدوار بما يناسب طريقة العمل.": "Introduce your institution and branches, and configure its structure and roles to suit the way you work.",
   "نظّم الحلقات والطلاب": "Organize circles and students",
