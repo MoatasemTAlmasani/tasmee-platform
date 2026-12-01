@@ -50,7 +50,7 @@ export default function App() {
   useEffect(() => {
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     const targets = document.querySelectorAll<HTMLElement>(
-      '.section-head, .section .split > *, .section .grid > *, .experience-card, .feature-band, .steps > li, .contact-grid > *, .hero-values'
+      '.section-head, .section .split > *, .section .grid > *, .experience-card, .feature-band, .steps > li, .journey-card, .mission-card, .testimonial-card, .contact-grid > *, .hero-values'
     )
     if (reduceMotion || !('IntersectionObserver' in window)) return
 
