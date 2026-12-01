@@ -13,8 +13,8 @@ export default function ContactForm() {
     const d = new FormData(f)
     const v = (k: string) => String(d.get(k) ?? '').trim()
     return {
-      subject: `طلب تواصل بخصوص تسميع — ${v('org')}`,
-      text: `الاسم: ${v('name')}\nالمؤسسة أو المركز: ${v('org')}\nعدد الفروع: ${v('branches') || 'غير محدد'}\nوسيلة التواصل: ${v('contact')}\n\nالرسالة:\n${v('message') || '—'}`,
+      subject: `${document.documentElement.lang === 'en' ? 'Tasmee inquiry' : 'طلب تواصل بخصوص تسميع'} — ${v('org')}`,
+      text: document.documentElement.lang === 'en' ? `Name: ${v('name')}\nInstitution or center: ${v('org')}\nBranches: ${v('branches') || 'Not specified'}\nContact: ${v('contact')}\n\nMessage:\n${v('message') || '—'}` : `الاسم: ${v('name')}\nالمؤسسة أو المركز: ${v('org')}\nعدد الفروع: ${v('branches') || 'غير محدد'}\nوسيلة التواصل: ${v('contact')}\n\nالرسالة:\n${v('message') || '—'}`,
     }
   }
 
@@ -27,7 +27,7 @@ export default function ContactForm() {
   }
 
   const copy = async () => {
-    try { await navigator.clipboard.writeText(`إلى: ${CONTACT_EMAIL}\n${body}`); setStatus('copied') }
+    try { await navigator.clipboard.writeText(`${document.documentElement.lang === 'en' ? 'To' : 'إلى'}: ${CONTACT_EMAIL}\n${body}`); setStatus('copied') }
     catch { setStatus('copy-failed') }
   }
 
