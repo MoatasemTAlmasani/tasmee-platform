@@ -629,3 +629,88 @@ h3{font-size:var(--fs-h3);line-height:1.6;font-weight:600;color:var(--green-900)
   .scroll-reveal.is-visible { animation:none!important; }
   .section .card,.mission-card,.journey-card,.testimonial-card,.experience-card { transition:none!important; }
 }
+
+
+/* Responsive layout correction — keep the hero and cards in normal flow. */
+.hero-grid {
+  grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr);
+}
+.hero-grid > *,
+.container > *,
+.mission-grid > *,
+.journey-grid > *,
+.testimonial-grid > *,
+.experience-grid > * {
+  min-width: 0;
+}
+.hero .circle-scene {
+  width: 100%;
+  min-width: 0;
+}
+.hero .circle-art {
+  width: 100%;
+  height: auto;
+}
+@media (max-width: 900px) {
+  .hero-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 30px;
+  }
+  .hero-copy {
+    width: 100%;
+    max-width: 680px;
+    margin-inline: auto;
+  }
+  .hero .circle-scene {
+    width: min(100%, 620px);
+    margin-inline: auto;
+  }
+  .hero-values {
+    justify-content: center;
+    row-gap: 10px;
+  }
+}
+@media (max-width: 600px) {
+  .hero-grid {
+    padding-block: 34px 26px;
+    gap: 24px;
+  }
+  .hero h1 {
+    font-size: clamp(1.9rem, 8vw, 2.45rem);
+    line-height: 1.45;
+  }
+  .hero-lead {
+    font-size: .94rem;
+  }
+  .hero .circle-scene {
+    padding: 6px;
+    border-radius: 22px;
+  }
+  .hero .circle-scene:before {
+    inset: 12px;
+    border-radius: 16px;
+  }
+  .hero-values {
+    gap: 8px;
+    padding-block: 16px;
+    font-size: .78rem;
+  }
+  .hero-values span {
+    padding: 6px 10px;
+  }
+  .mission-grid,
+  .journey-grid,
+  .testimonial-grid,
+  .experience-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .section .card,
+  .mission-card,
+  .journey-card,
+  .testimonial-card,
+  .experience-card,
+  .student {
+    width: 100%;
+    min-width: 0;
+  }
+}
