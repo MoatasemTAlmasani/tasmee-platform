@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { ArrowLeft, CalendarCheck, Check, ChevronDown, Quote, Target, Heart } from 'lucide-react'
-import { audiences, faqs, features, modules, programs, steps } from '../data/content'
+import { audiences, faqs, features, modules, programs } from '../data/content'
 import ContactForm from './ContactForm'
 import { Section } from './ui'
 
