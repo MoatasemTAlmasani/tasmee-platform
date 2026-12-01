@@ -12,9 +12,13 @@ export default function ContactForm() {
   const build = (f: HTMLFormElement) => {
     const d = new FormData(f)
     const v = (k: string) => String(d.get(k) ?? '').trim()
+    const branchValue = v('branches')
+    const branches = document.documentElement.lang === 'en'
+      ? ({ one: 'One branch', 'two-five': '2 to 5 branches', 'more-five': 'More than 5 branches' } as Record<string, string>)[branchValue] || 'Not specified'
+      : ({ one: 'فرع واحد', 'two-five': 'من 2 إلى 5 فروع', 'more-five': 'أكثر من 5 فروع' } as Record<string, string>)[branchValue] || 'غير محدد'
     return {
       subject: `${document.documentElement.lang === 'en' ? 'Tasmee inquiry' : 'طلب تواصل بخصوص تسميع'} — ${v('org')}`,
-      text: document.documentElement.lang === 'en' ? `Name: ${v('name')}\nInstitution or center: ${v('org')}\nBranches: ${v('branches') || 'Not specified'}\nContact: ${v('contact')}\n\nMessage:\n${v('message') || '—'}` : `الاسم: ${v('name')}\nالمؤسسة أو المركز: ${v('org')}\nعدد الفروع: ${v('branches') || 'غير محدد'}\nوسيلة التواصل: ${v('contact')}\n\nالرسالة:\n${v('message') || '—'}`,
+      text: document.documentElement.lang === 'en' ? `Name: ${v('name')}\nInstitution or center: ${v('org')}\nBranches: ${branches}\nContact: ${v('contact')}\n\nMessage:\n${v('message') || '—'}` : `الاسم: ${v('name')}\nالمؤسسة أو المركز: ${v('org')}\nعدد الفروع: ${branches}\nوسيلة التواصل: ${v('contact')}\n\nالرسالة:\n${v('message') || '—'}`,
     }
   }
 
@@ -38,7 +42,7 @@ export default function ContactForm() {
       <div className="row">
         <div className="field"><label htmlFor="f-contact">جوال أو بريد للتواصل</label><input id="f-contact" name="contact" required autoComplete="email" /></div>
         <div className="field"><label htmlFor="f-br">عدد الفروع <span>(اختياري)</span></label>
-          <select id="f-br" name="branches" defaultValue=""><option value="">اختر</option><option>فرع واحد</option><option>من 2 إلى 5 فروع</option><option>أكثر من 5 فروع</option></select></div>
+          <select id="f-br" name="branches" defaultValue=""><option value="">اختر</option><option value="one">فرع واحد</option><option value="two-five">من 2 إلى 5 فروع</option><option value="more-five">أكثر من 5 فروع</option></select></div>
       </div>
       <div className="field"><label htmlFor="f-msg">رسالتك <span>(اختياري)</span></label><textarea id="f-msg" name="message" rows={4} /></div>
       <label className="consent"><input type="checkbox" required /> <span>أوافق على استخدام بياناتي للرد على طلبي، وقرأت <a href="#privacy">سياسة الخصوصية</a>.</span></label>
