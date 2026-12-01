@@ -33,8 +33,8 @@ export default function Header({ theme, onToggleTheme, language, onToggleLanguag
     <header className={`header${hidden ? ' is-hidden' : ''}`}>
       <div className="container nav">
         <Brand />
-        <button className="language-toggle" type="button" onClick={onToggleLanguage} lang={language === 'ar' ? 'en' : 'ar'} aria-label={language === 'ar' ? 'Switch to English' : 'التبديل إلى العربية'} title={language === 'ar' ? 'English' : 'العربية'}>{language === 'ar' ? 'EN' : 'عربي'}</button>
-        <button className="theme-toggle" type="button" onClick={onToggleTheme} aria-label={theme === 'dark' ? 'تفعيل الوضع الفاتح' : 'تفعيل الوضع الداكن'} aria-pressed={theme === 'dark'} title={theme === 'dark' ? 'الوضع الفاتح' : 'الوضع الداكن'}>
+        <button className="language-toggle" type="button" onClick={onToggleLanguage} lang={language === 'ar' ? 'en' : 'ar'} aria-label={language === 'ar' ? 'Switch to English' : 'Switch to Arabic'} title={language === 'ar' ? 'English' : 'العربية'} data-i18n-skip>{language === 'ar' ? 'EN' : 'عربي'}</button>
+        <button className="theme-toggle" type="button" onClick={onToggleTheme} aria-label={language === 'en' ? (theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode') : (theme === 'dark' ? 'تفعيل الوضع الفاتح' : 'تفعيل الوضع الداكن')} aria-pressed={theme === 'dark'} title={language === 'en' ? (theme === 'dark' ? 'Light mode' : 'Dark mode') : (theme === 'dark' ? 'الوضع الفاتح' : 'الوضع الداكن')} data-i18n-skip>
           {theme === 'dark' ? <Sun size={19} aria-hidden="true" /> : <Moon size={19} aria-hidden="true" />}
           <span>{theme === 'dark' ? 'فاتح' : 'داكن'}</span>
         </button>
@@ -43,7 +43,7 @@ export default function Header({ theme, onToggleTheme, language, onToggleLanguag
           <LinkButton href="#contact" variant="ghost" onClick={close}>تواصل معنا</LinkButton>
         </nav>
         <LinkButton href="#contact">تواصل معنا</LinkButton>
-        <button className="menu-btn" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="main-nav" aria-label={open ? 'إغلاق القائمة' : 'فتح القائمة'}>
+        <button className="menu-btn" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="main-nav" aria-label={language === 'en' ? (open ? 'Close menu' : 'Open menu') : (open ? 'إغلاق القائمة' : 'فتح القائمة')} data-i18n-skip>
           {open ? <X /> : <Menu />}
         </button>
       </div>
