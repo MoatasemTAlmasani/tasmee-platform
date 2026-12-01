@@ -26,7 +26,7 @@ export default function App() {
     document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr'
     localStorage.setItem('tasmee-language', language)
     document.title = language === 'ar' ? (privacy ? 'سياسة الخصوصية | تسميع TASMEE’' : HOME_TITLE) : (privacy ? 'Privacy Policy | Tasmee’' : 'Tasmee’ | Quranic Institutions & Circles Platform')
-    const root = document.querySelector<HTMLElement>('.site-shell')
+    const root = document.querySelector<HTMLElement>('#root')
     if (root) applyLanguage(root, language)
     const observer = root ? new MutationObserver(() => applyLanguage(root, language)) : null
     if (root && observer) observer.observe(root, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['aria-label', 'title', 'placeholder', 'alt'] })
@@ -70,7 +70,6 @@ export default function App() {
   }, [])
 
   useEffect(() => {
-    document.title = privacy ? 'سياسة الخصوصية | تسميع TASMEE’' : HOME_TITLE
     const id = window.location.hash.slice(1)
     if (privacy || !id) window.scrollTo(0, 0)
     else requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView())
