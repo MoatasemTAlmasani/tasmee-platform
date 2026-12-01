@@ -82,31 +82,39 @@ export default function App() {
     else requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView())
   }, [privacy, login])
 
+  const toggleTheme = () => setTheme(current => current === 'light' ? 'dark' : 'light')
+  const toggleLanguage = () => setLanguage(current => current === 'ar' ? 'en' : 'ar')
+
+  // Render sign-in as a separate application view, not inside the marketing shell.
+  // This prevents homepage layout, sticky navigation, and footer styles from
+  // participating in the sign-in page's sizing or stacking context.
+  if (login) {
+    return <LoginPage theme={theme} onToggleTheme={toggleTheme} language={language} onToggleLanguage={toggleLanguage} />
+  }
+
   return (
     <>
-      {!privacy && !login && showIntro && <Intro onComplete={() => setShowIntro(false)} />}
-      <div className={`site-shell${login ? ' login-shell' : ''}`} dir={language === 'ar' ? 'rtl' : 'ltr'}>
-      <a className="skip" href={privacy ? '#privacy-page' : login ? '#login-form' : '#about'}>تخطّ إلى المحتوى</a>
-      {login ? <LoginPage theme={theme} onToggleTheme={() => setTheme(current => current === 'light' ? 'dark' : 'light')} language={language} onToggleLanguage={() => setLanguage(current => current === 'ar' ? 'en' : 'ar')} /> : <>
-      <Header theme={theme} onToggleTheme={() => setTheme(current => current === 'light' ? 'dark' : 'light')} language={language} onToggleLanguage={() => setLanguage(current => current === 'ar' ? 'en' : 'ar')} />
-      {privacy ? <Privacy /> : (
-        <main>
-          <Hero />
-          <About />
-          <Features />
-          <Journey />
-          <Testimonials />
-          <RoleExperiences />
-          <Programs />
-          <Parents />
-          <Modules />
-          <Audience />
-          <Faq />
-          <Contact />
-        </main>
-      )}
-      <Footer />
-      </>}
+      {!privacy && showIntro && <Intro onComplete={() => setShowIntro(false)} />}
+      <div className="site-shell" dir={language === 'ar' ? 'rtl' : 'ltr'}>
+        <a className="skip" href={privacy ? '#privacy-page' : '#about'}>تخطّ إلى المحتوى</a>
+        <Header theme={theme} onToggleTheme={toggleTheme} language={language} onToggleLanguage={toggleLanguage} />
+        {privacy ? <Privacy /> : (
+          <main>
+            <Hero />
+            <About />
+            <Features />
+            <Journey />
+            <Testimonials />
+            <RoleExperiences />
+            <Programs />
+            <Parents />
+            <Modules />
+            <Audience />
+            <Faq />
+            <Contact />
+          </main>
+        )}
+        <Footer />
       </div>
     </>
   )
