@@ -1,7 +1,7 @@
 import { BookOpen, CheckCircle2, Users, Sparkles } from 'lucide-react'
 import { LinkButton } from './ui'
 
-function QuranCircleScene() {
+export function QuranCircleScene() {
   return (
     <div className="circle-scene" role="img" aria-label="رسم توضيحي لمعلم يجلس مع مجموعة من الطلاب في حلقة قرآنية، والمصاحف أمامهم">
       <svg viewBox="0 0 680 520" className="circle-art" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
