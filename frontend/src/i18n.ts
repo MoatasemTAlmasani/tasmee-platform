@@ -267,6 +267,7 @@ const translations: Record<string, string> = {
   "واجهة تتشكل بحسب دورك في رحلة القرآن.": "An interface shaped around your role in the Quranic journey.",
   "لا يرى الجميع الشاشة نفسها؛ فاحتياجات القارئ تختلف عن الطالب، وولي الأمر، والمعلم، ومسؤول المؤسسة. لذلك تُنظّم تجربة تسميع حول دور المستخدم وصلاحياته.": "Not everyone needs the same screen. Readers, students, parents, teachers, and institution administrators each have different needs. Tasmee shapes the experience around each user's role and permissions.",
   "المعلم يوجّه، والأسرة تتابع، والطالب يتقدم.": "Teachers guide, families follow, and students progress.",
+  "التواصل": "Contact",
 }
 
 const textNodes = new WeakMap<Text, string>()
