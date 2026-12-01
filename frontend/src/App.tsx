@@ -78,7 +78,7 @@ export default function App() {
   return (
     <>
       {showIntro && <Intro onComplete={() => setShowIntro(false)} />}
-      <div className="site-shell" dir="rtl">
+      <div className="site-shell" dir={language === 'ar' ? 'rtl' : 'ltr'}>
       <a className="skip" href={privacy ? '#privacy-page' : '#about'}>تخطّ إلى المحتوى</a>
       <Header theme={theme} onToggleTheme={() => setTheme(current => current === 'light' ? 'dark' : 'light')} language={language} onToggleLanguage={() => setLanguage(current => current === 'ar' ? 'en' : 'ar')} />
       {privacy ? <Privacy /> : (
