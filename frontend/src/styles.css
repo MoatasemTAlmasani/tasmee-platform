@@ -950,3 +950,178 @@ h3{font-size:var(--fs-h3);line-height:1.6;font-weight:600;color:var(--green-900)
   .login-panel { padding:30px 20px; }
   .login-footer { padding-block:4px; }
 }
+
+
+/* Stable, centered mobile layout for the published marketing site. */
+html, body, #root {
+  width: 100%;
+  max-width: 100%;
+  min-width: 320px;
+  margin-inline: 0;
+}
+body { overflow-x: clip; }
+.site-shell {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: clip;
+}
+main, header, footer, section, .container,
+.hero-grid, .split, .grid, .contact-grid, .footer-main,
+.experience-grid, .feature-band-grid {
+  min-width: 0;
+}
+img, svg, video, canvas {
+  max-width: 100%;
+}
+.container {
+  width: min(1180px, calc(100% - 32px));
+  margin-inline: auto;
+}
+.hero .circle-scene,
+.hero .circle-art {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  margin-inline: auto;
+}
+.section-head,
+.hero-copy,
+.contact-copy {
+  min-width: 0;
+}
+.section-head h2,
+.hero h1,
+.legal h1,
+.legal h2,
+h3,
+p,
+a,
+button,
+li {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 900px) {
+  .site-shell { overflow-x: clip; }
+  .container { width: min(100% - 32px, 720px); }
+  .hero-grid,
+  .split,
+  .contact-grid,
+  .footer-main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hero-copy,
+  .section-head,
+  .contact-copy {
+    width: 100%;
+    max-width: 100%;
+    margin-inline: auto;
+  }
+  .section-head { text-align: center; }
+  .section-head h2:after { margin-inline: auto; }
+  .hero-copy { text-align: center; }
+  .hero-actions,
+  .hero-points,
+  .hero-values {
+    justify-content: center;
+  }
+  .hero .circle-scene {
+    width: min(100%, 620px);
+  }
+  .footer-about { grid-column: auto; }
+}
+@media (max-width: 600px) {
+  html { scroll-padding-top: 76px; }
+  .container { width: calc(100% - 28px); }
+  .nav {
+    width: calc(100% - 28px);
+    min-height: 64px;
+    gap: 8px;
+  }
+  .brand { gap: 7px; }
+  .brand-text b { font-size: 1.2rem; }
+  .brand-text small { font-size: .58rem; letter-spacing: .12em; }
+  .mark { width: 34px; height: 34px; }
+  .language-toggle,
+  .theme-toggle {
+    min-width: 36px;
+    min-height: 36px;
+    padding-inline: 8px;
+  }
+  .hero-grid {
+    padding-block: 30px 24px;
+    gap: 22px;
+  }
+  .hero-copy { text-align: center; }
+  .hero h1 {
+    max-width: 100%;
+    margin: 14px auto;
+    font-size: clamp(1.65rem, 7.5vw, 2.2rem);
+    line-height: 1.5;
+  }
+  .hero-lead { margin-inline: auto; }
+  .hero-actions { width: 100%; gap: 10px; }
+  .hero-actions .btn { width: 100%; max-width: 360px; }
+  .hero-points {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+  }
+  .hero .circle-scene {
+    width: 100%;
+    padding: 0;
+    margin-inline: auto;
+  }
+  .hero .circle-art { width: 100%; height: auto; }
+  .hero-values {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    text-align: center;
+  }
+  .section { padding-block: clamp(44px, 12vw, 64px); }
+  .section-head {
+    margin-inline: auto;
+    margin-bottom: 26px;
+    text-align: center;
+  }
+  .section-head h2 { font-size: clamp(1.45rem, 6.4vw, 1.85rem); }
+  .section-head h2:after { margin-inline: auto; }
+  .split,
+  .g3,
+  .g4,
+  .steps,
+  .experience-grid,
+  .feature-band-grid,
+  .contact-grid,
+  .footer-main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .grid,
+  .split,
+  .contact-grid,
+  .footer-main {
+    gap: 18px;
+  }
+  .section .card,
+  .mission-card,
+  .journey-card,
+  .testimonial-card,
+  .experience-card,
+  .student,
+  .form {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+  .row { grid-template-columns: minmax(0, 1fr); }
+  .experience-list { grid-template-columns: minmax(0, 1fr); }
+  .footer-about { grid-column: auto; }
+  .footer-bottom {
+    justify-content: center;
+    text-align: center;
+  }
+  .contact .btn,
+  .form .btn { width: 100%; }
+}
