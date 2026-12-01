@@ -8,8 +8,13 @@ export default function Intro({ onComplete }: IntroProps) {
   const [leaving, setLeaving] = useState(false)
 
   useEffect(() => {
-    const enterTimer = window.setTimeout(() => setLeaving(true), 3000)
-    const finishTimer = window.setTimeout(onComplete, 3420)
+    // The full entrance sequence includes five students and the teacher. Keep the
+    // intro mounted until every character has completed its movement.
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const leaveAt = reducedMotion ? 1200 : 5000
+    const finishAt = reducedMotion ? 1550 : 5450
+    const enterTimer = window.setTimeout(() => setLeaving(true), leaveAt)
+    const finishTimer = window.setTimeout(onComplete, finishAt)
     return () => {
       window.clearTimeout(enterTimer)
       window.clearTimeout(finishTimer)

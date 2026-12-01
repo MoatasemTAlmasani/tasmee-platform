@@ -832,3 +832,69 @@ h3{font-size:var(--fs-h3);line-height:1.6;font-weight:600;color:var(--green-900)
   .login-heading { margin-bottom:27px; }
   .login-footer { flex-direction:column; text-align:center; gap:4px; }
 }
+
+
+/* Final motion timing and dedicated sign-in visual treatment. */
+@media (prefers-reduced-motion: no-preference) {
+  .intro-screen .intro-progress-track i { animation-duration:4.8s; }
+  .intro-screen .intro-brand,
+  .intro-screen .intro-kicker,
+  .intro-screen .intro-subtitle,
+  .intro-screen .intro-progress { animation:tasmee-intro-copy-in .8s both; }
+  .intro-screen .intro-kicker { animation-delay:.12s; }
+  .intro-screen .intro-progress { animation-delay:.28s; }
+  .intro-screen .intro-subtitle { animation-delay:.42s; }
+  @keyframes tasmee-intro-copy-in {
+    from { opacity:0; transform:translateY(16px); }
+    to { opacity:1; transform:translateY(0); }
+  }
+  .login-layout { animation:tasmee-login-layout-in .75s cubic-bezier(.16,.78,.22,1) both; }
+  .login-story { animation:tasmee-login-story-in .9s .08s cubic-bezier(.16,.78,.22,1) both; }
+  .login-panel { animation:tasmee-login-panel-in .85s .18s cubic-bezier(.16,.78,.22,1) both; }
+  .login-emblem { animation:tasmee-login-emblem 5s 1s ease-in-out infinite; }
+  .login-orbit-one { animation:tasmee-login-orbit 26s linear infinite; }
+  .login-orbit-two { animation:tasmee-login-orbit 34s linear infinite reverse; }
+  .login-heading-icon { box-shadow:0 8px 22px #0b40341a; }
+  .login-input { box-shadow:0 4px 16px #0b403408; }
+  .login-submit { position:relative; overflow:hidden; }
+  .login-submit:after {
+    content:""; position:absolute; inset-block:0; inset-inline-start:-55%; width:35%;
+    transform:skewX(-22deg); background:linear-gradient(90deg,transparent,#ffffff55,transparent);
+    animation:tasmee-login-shine 4.5s 1.4s ease-in-out infinite;
+  }
+  @keyframes tasmee-login-layout-in {
+    from { opacity:0; transform:translateY(22px) scale(.99); }
+    to { opacity:1; transform:translateY(0) scale(1); }
+  }
+  @keyframes tasmee-login-story-in {
+    from { opacity:0; transform:translateX(-22px); }
+    to { opacity:1; transform:translateX(0); }
+  }
+  @keyframes tasmee-login-panel-in {
+    from { opacity:0; transform:translateX(22px); }
+    to { opacity:1; transform:translateX(0); }
+  }
+  @keyframes tasmee-login-emblem {
+    0%,100% { transform:translateY(0) rotate(0); box-shadow:0 18px 45px #001c1640,inset 0 0 0 7px #ffffff08; }
+    50% { transform:translateY(-7px) rotate(2deg); box-shadow:0 26px 52px #001c1655,inset 0 0 0 7px #ffffff0d; }
+  }
+  @keyframes tasmee-login-orbit { to { transform:rotate(360deg); } }
+  @keyframes tasmee-login-shine {
+    0%,18% { inset-inline-start:-55%; }
+    42%,100% { inset-inline-start:125%; }
+  }
+}
+@media (max-width:900px) {
+  .login-story { min-height:360px; }
+  .login-story-content { margin:12px 0; }
+}
+@media (max-width:560px) {
+  .login-story { min-height:340px; }
+  .login-layout { overflow:hidden; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .login-layout,.login-story,.login-panel,.login-emblem,.login-orbit-one,.login-orbit-two,.login-submit:after,
+  .intro-screen .intro-brand,.intro-screen .intro-kicker,.intro-screen .intro-subtitle,.intro-screen .intro-progress {
+    animation:none!important;
+  }
+}
