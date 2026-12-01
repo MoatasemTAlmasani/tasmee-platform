@@ -48,11 +48,17 @@ export default function App() {
   }, [])
 
   useEffect(() => {
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    const targets = document.querySelectorAll<HTMLElement>(
+    const targets = Array.from(document.querySelectorAll<HTMLElement>(
       '.section-head, .section .split > *, .section .grid > *, .experience-card, .feature-band, .steps > li, .journey-card, .mission-card, .testimonial-card, .contact-grid > *, .hero-values'
-    )
-    if (reduceMotion || !('IntersectionObserver' in window)) return
+    ))
+
+    // Apply the reveal class only after collecting the rendered elements. If the
+    // browser lacks IntersectionObserver, reveal everything instead of hiding it.
+    targets.forEach((target) => target.classList.add('scroll-reveal'))
+    if (!('IntersectionObserver' in window)) {
+      targets.forEach((target) => target.classList.add('is-visible'))
+      return
+    }
 
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
@@ -61,13 +67,9 @@ export default function App() {
           observer.unobserve(entry.target)
         }
       })
-    }, { threshold: 0.12, rootMargin: '0px 0px -36px 0px' })
+    }, { threshold: 0.06, rootMargin: '0px 0px 0px 0px' })
 
-    targets.forEach((target) => {
-      target.classList.add('scroll-reveal')
-      observer.observe(target)
-    })
-
+    targets.forEach((target) => observer.observe(target))
     return () => observer.disconnect()
   }, [])
 
