@@ -26,6 +26,8 @@ export default function App() {
     document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr'
     localStorage.setItem('tasmee-language', language)
     document.title = language === 'ar' ? (privacy ? 'سياسة الخصوصية | تسميع TASMEE’' : HOME_TITLE) : (privacy ? 'Privacy Policy | Tasmee’' : 'Tasmee’ | Quranic Institutions & Circles Platform')
+    document.querySelector('meta[name="description"]')?.setAttribute('content', language === 'ar' ? 'تسميع منصة رقمية لإدارة المؤسسات والمراكز القرآنية والحلقات ومتابعة الحفظ والمراجعة والتسميع.' : 'Tasmee is a digital platform for Quranic institutions and centers to organize learning circles and track memorization, revision, and recitation.')
+    document.querySelector('meta[property="og:locale"]')?.setAttribute('content', language === 'ar' ? 'ar_AR' : 'en_US')
     const root = document.querySelector<HTMLElement>('#root')
     if (root) applyLanguage(root, language)
     const observer = root ? new MutationObserver(() => applyLanguage(root, language)) : null
