@@ -346,3 +346,27 @@ body {
  .role-showcase-card,.role-card-line,.showcase-link span{transition:none!important}
  .role-showcase-card:hover{transform:none}
 }
+
+/* Trusted Islamic knowledge assistant — planned app capability */
+.ai-companion{position:relative;overflow:hidden;background:linear-gradient(145deg,#082f27 0%,#104637 58%,#173f34 100%);color:#f8f5eb}
+.ai-shell{position:relative;padding:clamp(28px,5vw,62px);border:1px solid rgba(226,205,158,.24);border-radius:30px;background:radial-gradient(ellipse at 82% 18%,rgba(198,166,103,.13),transparent 34%),rgba(255,255,255,.025);box-shadow:0 28px 80px rgba(3,30,23,.18)}
+.ai-copy{position:relative;z-index:1;max-width:760px}
+.ai-eyebrow{display:inline-flex;align-items:center;gap:9px;color:#e5cc91;font-size:.78rem;font-weight:700;letter-spacing:.035em}
+.ai-copy h2{max-width:780px;margin:18px 0 16px;font-size:clamp(1.8rem,3.8vw,2.8rem);line-height:1.55;color:#fff}
+.ai-copy>p{max-width:760px;color:#d9e6dc;font-size:1rem;line-height:2.05}
+.ai-principle{display:flex;align-items:flex-start;gap:12px;margin-top:22px;padding:15px 17px;border:1px solid rgba(226,205,158,.24);border-radius:15px;background:rgba(255,255,255,.055);color:#f0e5c9;line-height:1.9}
+.ai-principle svg{flex:none;margin-top:5px;color:#e3c782}
+.ai-visual{position:absolute;inset-inline-end:6%;top:5%;width:300px;height:280px;display:grid;place-items:center;opacity:.9}
+.ai-orbit{position:absolute;border:1px solid rgba(224,198,139,.25);border-radius:50%;aspect-ratio:1}
+.orbit-one{width:205px}.orbit-two{width:275px;border-style:dashed;opacity:.7}
+.ai-core{width:128px;height:128px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;background:linear-gradient(145deg,#d9bd7d,#a9874e);color:#123d30;box-shadow:0 0 0 12px rgba(216,188,126,.08),0 16px 45px rgba(0,0,0,.2);font-weight:800;font-size:.75rem}
+.ai-source{position:absolute;display:flex;align-items:center;gap:7px;padding:9px 12px;border:1px solid rgba(231,214,177,.24);border-radius:12px;background:#164b3c;color:#f6edda;font-size:.72rem;white-space:nowrap;box-shadow:0 8px 24px rgba(0,0,0,.15)}
+.source-book{top:12%;inset-inline-start:0}.source-fatwa{bottom:15%;inset-inline-start:2%}.source-dialog{inset-inline-end:0;top:48%}
+.ai-source svg{color:#e2c47f}
+.ai-card-grid{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-top:34px}
+.ai-card{padding:21px;border:1px solid rgba(230,213,174,.18);border-radius:18px;background:rgba(255,255,255,.065);backdrop-filter:blur(8px)}
+.ai-card>span{display:grid;place-items:center;width:42px;height:42px;margin-bottom:14px;border-radius:12px;background:rgba(218,190,128,.14);color:#e6cc91}
+.ai-card h3{margin-bottom:7px;color:#fff;font-size:1rem}.ai-card p{color:#d5e1d8;font-size:.88rem;line-height:1.9}
+.ai-footnote{margin-top:17px;color:#c5d5ca;font-size:.76rem}
+@media(max-width:900px){.ai-visual{position:relative;inset:auto;width:min(100%,300px);height:245px;margin:22px auto 4px}.ai-card-grid{grid-template-columns:1fr}}
+@media(max-width:520px){.ai-shell{padding:24px 18px;border-radius:22px}.ai-copy h2{font-size:1.7rem}.ai-source{font-size:.66rem;padding:8px 9px}.ai-visual{transform:scale(.92);transform-origin:center}}
