@@ -79,6 +79,14 @@ export default function App() {
     <MotionConfig reducedMotion="user">
       {siteVisible && (
         <div className="site-shell" dir={language === 'ar' ? 'rtl' : 'ltr'}>
+          <div className="spiritual-atmosphere" aria-hidden="true">
+            <span className="atmosphere-orbit orbit-top" />
+            <span className="atmosphere-orbit orbit-bottom" />
+            <span className="atmosphere-light light-one" />
+            <span className="atmosphere-light light-two" />
+            <span className="atmosphere-light light-three" />
+            <span className="atmosphere-light light-four" />
+          </div>
           <a className="skip" href={privacy ? '#privacy-page' : '#about'}>تخطّ إلى المحتوى</a>
           <Header theme={theme} onToggleTheme={toggleTheme} language={language} onToggleLanguage={toggleLanguage} />
           {privacy ? <Privacy /> : (
