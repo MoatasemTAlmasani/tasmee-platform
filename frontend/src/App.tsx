@@ -7,6 +7,7 @@ import Privacy from './components/Privacy'
 import { About, Audience, Contact, Faq, Features, Journey, Modules, Parents, Programs, Testimonials } from './components/Sections'
 import RoleExperiences from './components/RoleExperiences'
 import Intro from './components/Intro'
+import PremiumShowcase from './components/PremiumShowcase'
 import { applyLanguage, type Language } from './i18n'
 import { useScrollReveal } from './useScrollReveal'
 
@@ -82,6 +83,7 @@ export default function App() {
           {privacy ? <Privacy /> : (
             <main>
               <Hero />
+              <PremiumShowcase language={language} />
               <About />
               <Features />
               <Journey />
