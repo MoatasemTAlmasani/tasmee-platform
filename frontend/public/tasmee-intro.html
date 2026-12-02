@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>تسميع | TASMEE’ — المقدمة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;box-sizing:border-box}*{box-sizing:border-box}
+html,body{height:100%;width:100%;margin:0;padding:0;background:#06130e;overflow:hidden}
+body{background:#06130e;font-family:Tajawal,system-ui,sans-serif;color:#efe7d2}
+#sc{position:absolute;left:0;top:-4%;width:100%;height:100%;display:block}
+.pulse{animation:pl 10s ease-in-out infinite alternate}@keyframes pl{from{opacity:.9}to{opacity:1}}
+#ttl{opacity:0;transition:opacity 1.8s}#ttl.show{opacity:1}
+.bar{position:absolute;inset-inline:0;bottom:calc(26px + env(safe-area-inset-bottom,0px));display:flex;justify-content:center;gap:12px;flex-wrap:wrap;padding:0 18px}
+.bt{font:700 1.05rem Tajawal,sans-serif;border-radius:99px;padding:13px 34px;min-height:46px;cursor:pointer;text-decoration:none;transition:.4s;display:inline-flex;align-items:center}
+.go{background:#d8b25f;color:#06130e;border:0;opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity 1s,transform 1s,visibility 1s,box-shadow .4s}
+.go.show{opacity:1;visibility:visible;transform:none}.go:hover{box-shadow:0 10px 34px -8px #d8b25f}
+.gh{background:rgba(255,255,255,.07);color:#efe7d2;border:1px solid rgba(216,178,95,.5);backdrop-filter:blur(6px)}
+.gh:hover{border-color:#d8b25f;color:#d8b25f}
+@media(max-width:520px){#sc{top:0;height:88%;} .bt{font-size:.92rem;padding:11px 24px;min-height:44px}.bar{bottom:calc(14px + env(safe-area-inset-bottom,0px))}}
+@media(prefers-reduced-motion:reduce){.pulse{animation:none}}
+</style>
+</head>
+<body>
+<svg id="sc" viewBox="0 0 400 600" preserveAspectRatio="xMidYMid meet" aria-label="حلقة قرآنية">
+<defs>
+<radialGradient id="gl" cx=".5" cy=".45" r=".6"><stop offset="0" stop-color="#ffd98a" stop-opacity=".9"/><stop offset=".5" stop-color="#d8a24a" stop-opacity=".25"/><stop offset="1" stop-color="#d8a24a" stop-opacity="0"/></radialGradient>
+<linearGradient id="fl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d2f24"/><stop offset="1" stop-color="#06130e"/></linearGradient>
+<radialGradient id="cp"><stop offset="0" stop-color="#1a6c52"/><stop offset="1" stop-color="#0a3a2b"/></radialGradient>
+<pattern id="st" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M15 2l3 7 7-3-3 7 7 3-7 3 3 7-7-3-3 7-3-7-7 3 3-7-7-3 7-3-3-7 7 3z" fill="none" stroke="#d8b25f" stroke-opacity=".12" stroke-width=".6"/></pattern>
+</defs>
+<rect width="400" height="600" fill="#06130e"/><rect width="400" height="430" fill="url(#st)"/>
+<ellipse class="pulse" cx="200" cy="270" rx="190" ry="250" fill="url(#gl)"/>
+<path d="M-30 560V300Q-30 215 20 205Q70 215 70 300V560Z" fill="#071d15" stroke="#d8b25f" stroke-opacity=".4"/>
+<path d="M330 560V300Q330 215 380 205Q430 215 430 300V560Z" fill="#071d15" stroke="#d8b25f" stroke-opacity=".4"/>
+<path d="M60 560V250Q60 70 200 48Q340 70 340 250V560Z" fill="#0b2a20" stroke="#d8b25f" stroke-width="1.5"/>
+<path d="M90 560V255Q90 105 200 84Q310 105 310 255V560Z" fill="#0f3a2c" stroke="#d8b25f" stroke-opacity=".5"/>
+<path d="M130 560V270Q130 150 200 130Q270 150 270 270V560Z" fill="url(#gl)" stroke="#d8b25f" stroke-opacity=".6"/>
+<path class="pulse" d="M200 60L110 440H290Z" fill="url(#gl)" opacity=".2"/>
+<g class="pulse"><line x1="200" y1="0" x2="200" y2="38" stroke="#d8b25f"/><path d="M188 38h24l-4 18h-16z" fill="#f0c978"/><circle cx="200" cy="56" r="24" fill="url(#gl)"/></g>
+<g class="pulse"><line x1="28" y1="0" x2="28" y2="190" stroke="#d8b25f" stroke-opacity=".5"/><circle cx="28" cy="196" r="7" fill="#f0c978"/><circle cx="28" cy="196" r="22" fill="url(#gl)"/><line x1="372" y1="0" x2="372" y2="190" stroke="#d8b25f" stroke-opacity=".5"/><circle cx="372" cy="196" r="7" fill="#f0c978"/><circle cx="372" cy="196" r="22" fill="url(#gl)"/></g>
+<path d="M0 430H400V600H0Z" fill="url(#fl)"/><line x1="0" y1="430" x2="400" y2="430" stroke="#d8b25f" stroke-opacity=".25"/>
+<ellipse id="cpt" cx="200" cy="474" rx="190" ry="64" fill="url(#cp)" stroke="#d8b25f" stroke-opacity=".6" stroke-dasharray="3 5" opacity="0"/>
+<ellipse id="plat" cx="200" cy="430" rx="62" ry="15" fill="#7a5a22" stroke="#d8b25f" stroke-opacity=".8" opacity="0"/>
+<g id="stage"></g>
+<g id="ttl" text-anchor="middle"><text x="200" y="168" font-family="Amiri,serif" font-size="62" font-weight="700" fill="#e8c36f">تسميع</text><text x="200" y="196" font-family="Georgia,serif" font-size="15" letter-spacing="9" fill="#e8c36f" direction="ltr">TASMEE’</text><text x="200" y="224" font-family="Amiri,serif" font-size="15" fill="#efe7d2" direction="rtl">«رحلتك مع القرآن… بعناية وإتقان.»</text></g>
+</svg>
+<div class="bar"><button class="bt go" id="go" type="button">ادخل الموقع · Enter</button><button class="bt gh" id="re" type="button">أعد المشهد</button></div>
+<script>
+const NS='http://www.w3.org/2000/svg',$=s=>document.querySelector(s),stage=$('#stage'),cx=200,cy=470,rx=140,ry=44;
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),E=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2,L=(a,b,t)=>a+(b-a)*t;
+const dep=y=>cl(.72+.38*(y-420)/100,.7,1.15),R=Math.PI/180;
+function fig(S){const g=document.createElementNS(NS,'g');
+g.innerHTML='<ellipse cy="1" rx="15" ry="4" fill="#000" opacity=".4"/><path class="b" d="M-11 0L-9 -46Q0 -54 9 -46L11 0Z" fill="'+(S?'#f6f0de':'#e6dcc0')+'"/><g class="m" opacity="0"><path d="M-9 -9L0 -13L9 -9L7 -4L-7 -4Z" fill="#7a5a22"/><rect x="-6" y="-17" width="12" height="8" rx="1.5" fill="#12513e" stroke="#d8b25f" stroke-width=".7"/></g><g class="h"><circle r="8" fill="#c8966a"/>'+(S?'<path d="M-10 -1Q-11 -12 0 -13Q11 -12 10 -1Q0 -6 -10 -1Z" fill="#fff"/><path d="M-9 -9Q0 -5 9 -9" stroke="#222" stroke-width="1.6" fill="none"/><path d="M-5 3Q0 14 5 3Q0 8 -5 3Z" fill="#e9e2d0"/>':'<path d="M-8 -2A8 8 0 0 1 8 -2Z" fill="#fbf7ea"/>')+'</g>';
+g.style.display='none';stage.appendChild(g);return{g,b:g.querySelector('.b'),h:g.querySelector('.h'),m:g.querySelector('.m'),y:0}}
+function put(f,x,y,s,sit,bob){f.y=y;f.g.style.display='';f.g.setAttribute('transform','translate('+x+','+(y-bob)+') scale('+s+')');f.b.setAttribute('transform','scale('+(1+.3*sit)+','+(1-.45*sit)+')');f.h.setAttribute('transform','translate(0,'+(-(54*(1-.45*sit))-7)+')');f.m.setAttribute('opacity',cl((sit-.5)*2))}
+const sh=fig(1),seats=[[225,120],[-45,60],[190,120],[-10,60],[155,120],[25,60],[120,120],[60,60]];
+const st=seats.map((a,i)=>({f:fig(0),s:1.4+ i*.38,d:1.4+Math.abs(a[0]-a[1])/105*1.6,seat:a[0],a0:a[1],left:a[1]==120,p:i*1.7}));
+let t0=null,shown=0,btn=0,last=[];
+function frame(ts){if(t0===null)t0=ts;const t=RM?99:(ts-t0)/1000;
+$('#cpt').setAttribute('opacity',cl(t/1.2)*.95);$('#plat').setAttribute('opacity',cl((t-.3)/1));
+{const u=cl((t-.4)/2),e=E(u),y=L(470,428,e);put(sh,L(440,200,e),y,dep(y)*1.55,E(cl((t-2.4)/.9)),u>0&&u<1?Math.abs(Math.sin(t*5))*.7:0)}
+st.forEach(o=>{if(t<o.s)return;const u=cl((t-o.s)/o.d);let x,y;const sx=o.left?-30:430,r0=o.a0*R;
+if(u<.2){const k=u/.2;x=L(sx,cx+rx*Math.cos(r0),k);y=L(545,cy+ry*Math.sin(r0),k)}
+else{const th=(o.a0+(o.seat-o.a0)*E((u-.2)/.8))*R;x=cx+rx*Math.cos(th);y=cy+ry*Math.sin(th)}
+put(o.f,x,y,dep(y),E(cl((u-.78)/.22)),u<1?Math.abs(Math.sin(t*5+o.p))*.7:0)});
+const ord=[sh,...st.map(o=>o.f)].filter(f=>f.g.style.display=='').sort((a,b)=>a.y-b.y);if(ord.length!=last.length||ord.some((f,i)=>f!==last[i])){ord.forEach(f=>stage.appendChild(f.g));last=ord}
+if(t>5.4&&!shown){shown=1;$('#ttl').classList.add('show')}
+if(t>6.4&&!btn){btn=1;$('#go').classList.add('show')}
+if(t<7)requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+$('#re').onclick=()=>location.reload();
+$('#go').onclick=()=>parent.postMessage({type:'TASMEE_INTRO_ENTER'},'*');
+</script>
+</body></html>
