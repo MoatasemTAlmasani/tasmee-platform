@@ -71,7 +71,5 @@ if(t>5.4&&!shown){shown=1;$('#ttl').classList.add('show')}
 if(t>=7&&!entered){entered=true;parent.postMessage({type:'TASMEE_INTRO_ENTER'},'*');return}
 requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
-$('#re').onclick=()=>location.reload();
-$('#go').onclick=()=>parent.postMessage({type:'TASMEE_INTRO_ENTER'},'*');
 </script>
 </body></html>
