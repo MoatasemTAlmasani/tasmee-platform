@@ -1,8 +1,8 @@
 /* =====================================================================
    TASMEE’ — motion layer (loaded after styles.css).
-   Works together with Framer Motion (Hero, useScrollReveal) and keeps the
-   existing visual identity. Principles: calm, one motion per element,
-   no endless loops on content, nothing hidden when motion is reduced.
+   Works together with Framer Motion (Hero, IntroScene, useScrollReveal) and
+   keeps the existing visual identity. Principles: calm, one motion per
+   element, no endless loops on content, nothing hidden when motion is reduced.
    ===================================================================== */
 
 /* ---- 1. Scroll reveal states (set by useScrollReveal) ---------------- */
@@ -65,18 +65,29 @@
   }
 }
 
-/* ---- 4. Intro: one consistent timeline + cross-fade into the site ---- */
+/* ---- 4. Intro: sheikh enters, students sit in a circle, then cross-fade into the site ---- */
 @media (prefers-reduced-motion: no-preference) {
   .intro-screen { transition: opacity .6s ease, visibility .6s ease; }
-  .intro-screen .intro-student { animation-duration: .75s; }
-  .intro-screen .student-one { animation-delay: .2s; }
-  .intro-screen .student-two { animation-delay: .5s; }
-  .intro-screen .student-three { animation-delay: .8s; }
-  .intro-screen .student-four { animation-delay: 1.1s; }
-  .intro-screen .student-five { animation-delay: 1.4s; }
-  .intro-screen .intro-teacher { animation-duration: .9s; animation-delay: 1.75s; }
-  .intro-screen .intro-progress-track i { animation-duration: 2.8s; }
+  /* The progress bar follows the scene timeline (see INTRO_SCENE_MS in IntroScene.tsx). */
+  .intro-screen .intro-progress-track i { animation-duration: 5.4s; }
 }
+.intro-skip {
+  position: absolute;
+  top: max(14px, env(safe-area-inset-top));
+  inset-inline-end: 14px;
+  z-index: 3;
+  padding: 8px 16px;
+  border: 1px solid #B99A6280;
+  border-radius: 999px;
+  background: #0B4034d9;
+  color: #F6EBD0;
+  font: inherit;
+  font-size: .9rem;
+  cursor: pointer;
+  transition: background .25s ease;
+}
+.intro-skip:hover { background: #0B4034; }
+.intro-skip:focus-visible { outline: 2px solid #E6D3A8; outline-offset: 3px; }
 
 /* ---- 5. Cards: a smaller, consistent hover lift on pointer devices ---- */
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
