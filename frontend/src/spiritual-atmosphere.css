@@ -1,0 +1,86 @@
+/* TASMEE' — subtle spiritual atmosphere. Kept separate from the cinematic intro. */
+.site-shell{position:relative;isolation:isolate}
+.spiritual-atmosphere{
+  position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;
+  color:#b99a62;opacity:.72;contain:strict;
+  background:
+    radial-gradient(ellipse at 8% 18%,rgba(185,154,98,.075),transparent 28rem),
+    radial-gradient(ellipse at 92% 72%,rgba(21,91,71,.055),transparent 32rem);
+}
+.spiritual-atmosphere:before{
+  content:"";position:absolute;inset:-12%;opacity:.13;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150' viewBox='0 0 150 150' fill='none' stroke='%23B99A62' stroke-width='.8'%3E%3Cpath d='M75 5 92 42 130 25 113 63 145 75 113 87 130 125 92 108 75 145 58 108 20 125 37 87 5 75 37 63 20 25 58 42Z'/%3E%3Cpath d='M75 28 87 58 117 75 87 92 75 122 63 92 33 75 63 58Z'/%3E%3Ccircle cx='75' cy='75' r='18'/%3E%3C/svg%3E");
+  background-size:150px 150px;
+  mask-image:linear-gradient(135deg,#000,transparent 58%,#000);
+  animation:tasmee-pattern-drift 90s linear infinite;
+}
+.spiritual-atmosphere:after{
+  content:"";position:absolute;inset:0;opacity:.55;
+  background:radial-gradient(ellipse at 50% 0,rgba(230,211,168,.10),transparent 42%),
+    radial-gradient(ellipse at 100% 100%,rgba(21,91,71,.06),transparent 38%);
+}
+.atmosphere-orbit{
+  position:absolute;width:clamp(170px,24vw,340px);aspect-ratio:1;border:1px solid currentColor;
+  border-radius:50%;opacity:.13;transform:rotate(-18deg);
+  box-shadow:0 0 0 18px rgba(185,154,98,.025),0 0 0 38px rgba(185,154,98,.018);
+}
+.atmosphere-orbit:before,.atmosphere-orbit:after{
+  content:"";position:absolute;inset:13%;border:1px solid currentColor;transform:rotate(45deg)
+}
+.atmosphere-orbit:after{inset:27%;transform:rotate(0);border-radius:50%}
+.atmosphere-orbit.orbit-top{top:-190px;inset-inline-end:-115px}
+.atmosphere-orbit.orbit-bottom{bottom:-220px;inset-inline-start:-135px;width:clamp(210px,30vw,420px);transform:rotate(24deg)}
+.atmosphere-light{
+  position:absolute;width:7px;height:7px;border-radius:50%;background:#c9ad78;
+  box-shadow:0 0 12px 3px rgba(201,173,120,.24);opacity:0;
+  animation:tasmee-light-float 12s ease-in-out infinite;
+}
+.atmosphere-light.light-one{top:24%;inset-inline-start:13%;animation-delay:-2s}
+.atmosphere-light.light-two{top:62%;inset-inline-end:12%;width:5px;height:5px;animation-delay:-7s}
+.atmosphere-light.light-three{top:82%;inset-inline-start:42%;width:4px;height:4px;animation-delay:-4s}
+.atmosphere-light.light-four{top:13%;inset-inline-end:36%;width:4px;height:4px;animation-delay:-9s}
+@keyframes tasmee-pattern-drift{to{transform:translate3d(22px,-18px,0) rotate(8deg)}}
+@keyframes tasmee-light-float{
+  0%,100%{opacity:0;transform:translate3d(0,12px,0) scale(.7)}
+  30%,70%{opacity:.55}
+  50%{opacity:.3;transform:translate3d(8px,-20px,0) scale(1.15)}
+}
+/* Quiet interaction details across the learning sections */
+.site-shell .section .card,.site-shell .mission-card,.site-shell .journey-card,
+.site-shell .testimonial-card,.site-shell .experience-card,.site-shell .role-showcase-card{
+  will-change:transform;
+}
+.site-shell .section .card .icon,.site-shell .mission-icon,.site-shell .experience-top .icon{
+  transition:transform .45s cubic-bezier(.2,.75,.25,1),box-shadow .45s ease;
+}
+.site-shell .section .card:hover .icon,.site-shell .mission-card:hover .mission-icon,
+.site-shell .experience-card:hover .experience-top .icon{
+  transform:translateY(-3px) rotate(-4deg) scale(1.045);
+  box-shadow:0 8px 22px rgba(185,154,98,.16);
+}
+.site-shell .mission-verse{
+  position:relative;overflow:hidden;
+  background-image:linear-gradient(110deg,transparent 25%,rgba(185,154,98,.09) 48%,transparent 70%);
+  background-size:220% 100%;
+  animation:tasmee-verse-glow 14s ease-in-out infinite;
+}
+@keyframes tasmee-verse-glow{0%,55%,100%{background-position:120% 0}75%{background-position:-20% 0}}
+.site-shell .section-head h2:after{
+  transform-origin:right center;
+  animation:tasmee-divider-reveal 1.1s cubic-bezier(.16,.78,.22,1) both;
+}
+:root[dir="ltr"] .site-shell .section-head h2:after{transform-origin:left center}
+@keyframes tasmee-divider-reveal{from{transform:scaleX(.12);opacity:.35}to{transform:scaleX(1);opacity:1}}
+:root[data-theme="dark"] .spiritual-atmosphere{opacity:.48}
+:root[data-theme="dark"] .spiritual-atmosphere:before{opacity:.11}
+@media(max-width:600px){
+  .spiritual-atmosphere{opacity:.48}
+  .atmosphere-orbit.orbit-top{top:-220px;inset-inline-end:-190px}
+  .atmosphere-orbit.orbit-bottom{bottom:-250px;inset-inline-start:-210px}
+  .site-shell .section-head h2:after{width:42px}
+}
+@media(prefers-reduced-motion:reduce){
+  .spiritual-atmosphere:before,.atmosphere-light,.site-shell .mission-verse,
+  .site-shell .section-head h2:after{animation:none!important}
+  .site-shell .section .card .icon,.site-shell .mission-icon,.site-shell .experience-top .icon{transition:none!important}
+}
