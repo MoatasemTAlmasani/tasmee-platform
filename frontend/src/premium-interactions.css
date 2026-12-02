@@ -1,0 +1,197 @@
+/* TASMEE' premium interaction & card system — homepage only; intro is intentionally untouched. */
+.site-shell {
+  --premium-ink: #12392e;
+  --premium-muted: #65766d;
+  --premium-gold: #b99a62;
+  --premium-line: rgba(185,154,98,.24);
+  --premium-shadow: 0 18px 48px rgba(8,48,37,.085);
+  --premium-shadow-hover: 0 28px 68px rgba(8,48,37,.16);
+}
+.site-shell .section,
+.site-shell .premium-showcase { isolation:isolate; }
+.site-shell .section-head { position:relative; }
+.site-shell .section-head:before {
+  content:""; position:absolute; inset-inline-start:-24px; top:5px;
+  width:3px; height:clamp(42px,5vw,68px); border-radius:9px;
+  background:linear-gradient(180deg,var(--premium-gold),transparent);
+  opacity:.75;
+}
+:root[dir="ltr"] .site-shell .section-head:before { inset-inline-start:-24px; }
+
+/* Feature and audience cards: layered surfaces, clear hierarchy, tactile hover. */
+.site-shell .grid.g3 { align-items:stretch; }
+.site-shell .grid.g3 > .card,
+.site-shell .mission-card,
+.site-shell .experience-card,
+.site-shell .journey-card,
+.site-shell .testimonial-card,
+.site-shell .ai-card,
+.site-shell .role-showcase-card {
+  position:relative; isolation:isolate; overflow:hidden;
+  border:1px solid var(--premium-line);
+  border-radius:24px;
+  background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(247,248,241,.94));
+  box-shadow:0 8px 26px rgba(8,48,37,.055), inset 0 1px 0 rgba(255,255,255,.92);
+  transition:transform .55s cubic-bezier(.16,.78,.22,1),box-shadow .55s,border-color .4s,background .4s;
+}
+.site-shell .grid.g3 > .card { min-height:250px; padding:clamp(25px,2.7vw,36px); }
+.site-shell .grid.g3 > .card:before,
+.site-shell .experience-card:before,
+.site-shell .mission-card:before,
+.site-shell .journey-card:before,
+.site-shell .testimonial-card:before,
+.site-shell .ai-card:before,
+.site-shell .role-showcase-card:before {
+  content:""; position:absolute; z-index:-1; inset:0; pointer-events:none;
+  background:radial-gradient(circle at 100% 0,rgba(185,154,98,.15),transparent 44%);
+  opacity:.8;
+}
+.site-shell .grid.g3 > .card:after,
+.site-shell .experience-card:after,
+.site-shell .mission-card:after,
+.site-shell .testimonial-card:after,
+.site-shell .ai-card:after,
+.site-shell .role-showcase-card:after {
+  content:""; position:absolute; z-index:-1; width:150px; height:150px;
+  inset-inline-end:-88px; bottom:-92px; border:1px solid rgba(185,154,98,.23);
+  border-radius:42% 58% 55% 45%; transform:rotate(28deg);
+  box-shadow:0 0 0 14px rgba(185,154,98,.035),0 0 0 30px rgba(185,154,98,.025);
+  transition:transform .7s cubic-bezier(.16,.78,.22,1),opacity .4s;
+}
+.site-shell .grid.g3 > .card h3,
+.site-shell .experience-card h3,
+.site-shell .mission-card h3,
+.site-shell .journey-card h3,
+.site-shell .testimonial-card h3,
+.site-shell .ai-card h3 { position:relative; letter-spacing:-.02em; }
+.site-shell .grid.g3 > .card p,
+.site-shell .experience-card p,
+.site-shell .mission-card p,
+.site-shell .journey-card p,
+.site-shell .testimonial-card p,
+.site-shell .ai-card p { color:var(--premium-muted); line-height:2.05; }
+.site-shell .grid.g3 > .card .icon,
+.site-shell .experience-card .icon,
+.site-shell .ai-card > span {
+  width:58px; height:58px; border-radius:19px;
+  color:#f6f0df; background:linear-gradient(145deg,#1d654d,#0b4034);
+  box-shadow:0 10px 24px rgba(11,64,52,.2),inset 0 1px 0 rgba(255,255,255,.2);
+  transition:transform .5s cubic-bezier(.16,.78,.22,1),box-shadow .4s;
+}
+.site-shell .grid.g3 > .card:nth-child(3n+2) .icon { background:linear-gradient(145deg,#c7a66c,#947344); }
+.site-shell .grid.g3 > .card:nth-child(3n) .icon { background:linear-gradient(145deg,#668b9a,#385d6b); }
+.site-shell .grid.g3 > .card h3 { margin-top:22px; font-size:1.2rem; }
+.site-shell .grid.g3 > .card p { font-size:.96rem; }
+.site-shell .mission-card { padding:clamp(28px,3.3vw,42px); }
+.site-shell .mission-icon { width:62px; height:62px; display:grid; place-items:center; border-radius:20px; color:#f5ecd7; background:linear-gradient(145deg,#c4a36a,#8e7045); box-shadow:0 12px 25px rgba(142,112,69,.2); }
+.site-shell .experience-card { padding:clamp(25px,3vw,38px); }
+.site-shell .experience-top { gap:16px; }
+.site-shell .experience-top h3 { font-size:1.16rem; }
+.site-shell .experience-list { gap:11px; }
+.site-shell .experience-list li { line-height:1.8; }
+.site-shell .journey-card { border:1px solid var(--premium-line); border-radius:26px; background:var(--white); box-shadow:var(--premium-shadow); }
+.site-shell .journey-image { overflow:hidden; border-radius:22px 22px 0 0; background:linear-gradient(145deg,#e9efe5,#f8f2e5); }
+.site-shell .journey-art { transition:transform .7s cubic-bezier(.16,.78,.22,1); }
+.site-shell .journey-copy { padding:24px 26px 30px; }
+.site-shell .journey-number { box-shadow:0 8px 22px rgba(8,48,37,.18); }
+.site-shell .testimonial-card { padding:30px; }
+.site-shell .testimonial-quote { color:var(--premium-gold); opacity:.85; }
+.site-shell .testimonial-role { display:inline-flex; margin-top:18px; padding:6px 12px; border:1px solid var(--premium-line); border-radius:99px; color:#80663c; background:rgba(185,154,98,.09); font-size:.82rem; }
+.site-shell .ai-card { padding:26px; border-radius:21px; }
+.site-shell .ai-card > span { display:grid; place-items:center; }
+.site-shell .ai-card h3 { margin-top:18px; }
+.site-shell .role-showcase-card { border-radius:22px; box-shadow:0 12px 32px rgba(8,48,37,.08); }
+.site-shell .role-showcase-card small { color:#9b7c49; }
+.site-shell .role-card-icon { box-shadow:0 10px 22px rgba(11,64,52,.15); }
+.site-shell .cell { transition:background .35s,transform .35s; }
+.site-shell .cell:hover { background:rgba(185,154,98,.07); }
+
+/* More deliberate movement: reveal, ambient drift, and responsive hover feedback. */
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .site-shell .grid.g3 > .card:hover,
+  .site-shell .experience-card:hover,
+  .site-shell .mission-card:hover,
+  .site-shell .journey-card:hover,
+  .site-shell .testimonial-card:hover,
+  .site-shell .ai-card:hover,
+  .site-shell .role-showcase-card:hover {
+    transform:translateY(-9px);
+    border-color:rgba(185,154,98,.58);
+    box-shadow:var(--premium-shadow-hover),inset 0 1px 0 rgba(255,255,255,.95);
+  }
+  .site-shell .grid.g3 > .card:hover:after,
+  .site-shell .experience-card:hover:after,
+  .site-shell .mission-card:hover:after,
+  .site-shell .testimonial-card:hover:after,
+  .site-shell .ai-card:hover:after,
+  .site-shell .role-showcase-card:hover:after { transform:rotate(55deg) scale(1.16); opacity:1; }
+  .site-shell .grid.g3 > .card:hover .icon,
+  .site-shell .experience-card:hover .icon,
+  .site-shell .ai-card:hover > span { transform:translateY(-4px) rotate(-5deg); box-shadow:0 16px 30px rgba(11,64,52,.24); }
+  .site-shell .journey-card:hover .journey-art { transform:scale(1.045); }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .site-shell .dashboard-preview { animation:tasmee-dashboard-float 7s ease-in-out infinite; }
+  .site-shell .ai-core { animation:tasmee-core-breathe 4.8s ease-in-out infinite; }
+  .site-shell .ai-orbit.orbit-one { animation:tasmee-orbit-spin 28s linear infinite; }
+  .site-shell .ai-orbit.orbit-two { animation:tasmee-orbit-spin 38s linear infinite reverse; }
+  .site-shell .premium-showcase:after {
+    content:""; position:absolute; z-index:-1; width:360px; height:360px;
+    inset-inline-end:-190px; top:18%; border:1px solid rgba(185,154,98,.18);
+    border-radius:50%; box-shadow:0 0 0 24px rgba(185,154,98,.035),0 0 0 52px rgba(185,154,98,.025);
+    animation:tasmee-showcase-drift 18s ease-in-out infinite alternate;
+  }
+}
+@keyframes tasmee-dashboard-float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-9px)} }
+@keyframes tasmee-core-breathe { 0%,100%{transform:translate(-50%,-50%) scale(1)} 50%{transform:translate(-50%,-50%) scale(1.055)} }
+@keyframes tasmee-orbit-spin { to{transform:translate(-50%,-50%) rotate(360deg)} }
+@keyframes tasmee-showcase-drift { from{transform:translate3d(0,-12px,0)} to{transform:translate3d(-18px,18px,0)} }
+
+/* Dark theme surfaces stay legible and retain the same visual hierarchy. */
+:root[data-theme="dark"] .site-shell .grid.g3 > .card,
+:root[data-theme="dark"] .site-shell .mission-card,
+:root[data-theme="dark"] .site-shell .experience-card,
+:root[data-theme="dark"] .site-shell .journey-card,
+:root[data-theme="dark"] .site-shell .testimonial-card,
+:root[data-theme="dark"] .site-shell .ai-card,
+:root[data-theme="dark"] .site-shell .role-showcase-card {
+  color:#e7eee8; background:linear-gradient(145deg,#1b3027,#14271f);
+  border-color:#3a5144; box-shadow:0 14px 36px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.035);
+}
+:root[data-theme="dark"] .site-shell .grid.g3 > .card p,
+:root[data-theme="dark"] .site-shell .experience-card p,
+:root[data-theme="dark"] .site-shell .mission-card p,
+:root[data-theme="dark"] .site-shell .journey-card p,
+:root[data-theme="dark"] .site-shell .testimonial-card p,
+:root[data-theme="dark"] .site-shell .ai-card p { color:#b8c9bd; }
+:root[data-theme="dark"] .site-shell .grid.g3 > .card h3,
+:root[data-theme="dark"] .site-shell .experience-card h3,
+:root[data-theme="dark"] .site-shell .mission-card h3,
+:root[data-theme="dark"] .site-shell .journey-card h3,
+:root[data-theme="dark"] .site-shell .testimonial-card h3,
+:root[data-theme="dark"] .site-shell .ai-card h3 { color:#f0f3ed; }
+:root[data-theme="dark"] .site-shell .journey-image { background:linear-gradient(145deg,#253a30,#1b2b24); }
+:root[data-theme="dark"] .site-shell .testimonial-role { color:#e5cc98; background:rgba(185,154,98,.1); }
+:root[data-theme="dark"] .site-shell .cell:hover { background:rgba(185,154,98,.08); }
+
+/* Small screens: stack gracefully and avoid decorative overflow. */
+@media (max-width:900px) {
+  .site-shell .section-head:before { inset-inline-start:-14px; }
+  .site-shell .grid.g3 > .card { min-height:220px; }
+}
+@media (max-width:600px) {
+  .site-shell .section-head:before { display:none; }
+  .site-shell .grid.g3 > .card,
+  .site-shell .mission-card,
+  .site-shell .experience-card,
+  .site-shell .testimonial-card { padding:23px; border-radius:19px; }
+  .site-shell .grid.g3 > .card { min-height:0; }
+  .site-shell .journey-copy { padding:20px 20px 24px; }
+  .site-shell .dashboard-preview { animation:none; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .site-shell *, .site-shell *:before, .site-shell *:after {
+    scroll-behavior:auto !important; animation-duration:.01ms !important;
+    animation-iteration-count:1 !important; transition-duration:.01ms !important;
+  }
+}
