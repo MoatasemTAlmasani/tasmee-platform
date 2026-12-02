@@ -53,7 +53,7 @@ export default function PremiumShowcase({ language }: Props) {
             </ul>
             <a href="#experiences" className="showcase-link">{en ? 'Explore role experiences' : 'اكتشف تجارب المستخدمين'} <span aria-hidden="true">↗</span></a>
           </div>
-          <div className="dashboard-preview" dir="rtl" aria-label={copy.note}>
+          <div className="dashboard-preview" dir={en ? "ltr" : "rtl"} aria-label={copy.note}>
             <div className="dash-top">
               <div className="dash-brand"><span className="dash-mark"><BookOpen size={17}/></span><b>{en ? 'Tasmee Workspace' : 'مساحة تسميع'}</b></div>
               <span className="dash-live"><i/>{en ? 'Overview' : 'نظرة عامة'}</span>
