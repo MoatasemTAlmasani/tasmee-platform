@@ -1,9 +1,16 @@
+import { useRef } from 'react'
+import { motion, useReducedMotion, useScroll, useTransform, type HTMLMotionProps, type Variants } from 'framer-motion'
 import { BookOpen, CheckCircle2, Users, Sparkles } from 'lucide-react'
 import { LinkButton } from './ui'
 
-export function QuranCircleScene() {
+const EASE: [number, number, number, number] = [0.16, 0.78, 0.22, 1]
+
+/** Motion props (initial / animate / style ...) can be passed in; the scene content itself is fixed. */
+type SceneProps = Omit<HTMLMotionProps<'div'>, 'children' | 'className' | 'role' | 'aria-label'>
+
+export function QuranCircleScene(props: SceneProps) {
   return (
-    <div className="circle-scene" role="img" aria-label="رسم توضيحي لمعلم يجلس مع مجموعة من الطلاب في حلقة قرآنية، والمصاحف أمامهم">
+    <motion.div className="circle-scene" role="img" aria-label="رسم توضيحي لمعلم يجلس مع مجموعة من الطلاب في حلقة قرآنية، والمصاحف أمامهم" {...props}>
       <svg viewBox="0 0 680 520" className="circle-art" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <defs>
           <linearGradient id="room" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#F7F0DF"/><stop offset="1" stopColor="#E4EBDD"/></linearGradient>
@@ -75,33 +82,89 @@ export function QuranCircleScene() {
       </svg>
       <div className="scene-caption"><span><BookOpen size={17}/> حلقة حفظ ومراجعة</span><span><Users size={17}/> معلم وطلاب</span></div>
       <div className="scene-stamp"><Sparkles size={16}/> معاً نتعلّم كتاب الله</div>
-    </div>
+    </motion.div>
   )
 }
 
+/* Hero copy: each block fades in and slides up in sequence. */
+const copyVariants: Variants = {
+  hidden: {},
+  show: { transition: { staggerChildren: 0.11, delayChildren: 0.2 } },
+}
+const itemVariants: Variants = {
+  hidden: { opacity: 0, y: 22 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.8, ease: EASE } },
+}
+const valuesVariants: Variants = {
+  hidden: {},
+  show: { transition: { staggerChildren: 0.09, delayChildren: 0.1 } },
+}
+const valueVariants: Variants = {
+  hidden: { opacity: 0, y: 12 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: EASE } },
+}
+
 export default function Hero() {
+  const ref = useRef<HTMLElement>(null)
+  const reduceMotion = useReducedMotion()
+
+  // Light parallax: the illustration drifts slower than the page, the ornament drifts further.
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] })
+  const sceneY = useTransform(scrollYProgress, [0, 1], [0, 28])
+  const decoY = useTransform(scrollYProgress, [0, 1], [0, 90])
+  const decoRotate = useTransform(scrollYProgress, [0, 1], [0, 16])
+
   return (
-    <section className="hero" id="home" aria-labelledby="hero-title">
+    <section ref={ref} className="hero" id="home" aria-labelledby="hero-title">
+      <motion.div
+        className="hero-deco"
+        aria-hidden="true"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 1.6, delay: 0.4, ease: 'easeOut' }}
+        style={reduceMotion ? undefined : { y: decoY, rotate: decoRotate }}
+      >
+        <svg viewBox="0 0 200 200" fill="none" stroke="#E6D3A8" strokeWidth="1.4">
+          <circle cx="100" cy="100" r="94" strokeDasharray="2 7" />
+          <rect x="44" y="44" width="112" height="112" />
+          <rect x="44" y="44" width="112" height="112" transform="rotate(45 100 100)" />
+          <circle cx="100" cy="100" r="30" />
+          <circle cx="100" cy="100" r="5" />
+        </svg>
+      </motion.div>
       <div className="container hero-grid">
-        <div className="hero-copy">
-          <p className="hero-tag">بيئة قرآنية تجمع الطلاب والمعلمين</p>
-          <h1 id="hero-title">حلقةٌ يجتمع فيها القلب على القرآن.</h1>
-          <p className="hero-lead">مشهد يومي للتعلّم والتلاوة والتسميع؛ حيث يلتقي الطلاب بمعلمهم، ويتابع كل طالب حفظه ومراجعته في بيئة قرآنية منظمة عبر منصة تسميع.</p>
-          <div className="hero-actions">
+        <motion.div className="hero-copy" variants={copyVariants} initial="hidden" animate="show">
+          <motion.p className="hero-tag" variants={itemVariants}>بيئة قرآنية تجمع الطلاب والمعلمين</motion.p>
+          <motion.h1 id="hero-title" variants={itemVariants}>حلقةٌ يجتمع فيها القلب على القرآن.</motion.h1>
+          <motion.p className="hero-lead" variants={itemVariants}>مشهد يومي للتعلّم والتلاوة والتسميع؛ حيث يلتقي الطلاب بمعلمهم، ويتابع كل طالب حفظه ومراجعته في بيئة قرآنية منظمة عبر منصة تسميع.</motion.p>
+          <motion.div className="hero-actions" variants={itemVariants}>
             <LinkButton href="#features" variant="gold">اكتشف تجربة تسميع</LinkButton>
             <LinkButton href="#about" variant="ghost" arrow={false}>تعرّف على المنصة</LinkButton>
-          </div>
-          <div className="hero-points">
+          </motion.div>
+          <motion.div className="hero-points" variants={itemVariants}>
             <span><CheckCircle2 size={16}/> حلقات منظمة</span>
             <span><CheckCircle2 size={16}/> متابعة لكل طالب</span>
             <span><CheckCircle2 size={16}/> تواصل مع المعلم</span>
-          </div>
-        </div>
-        <QuranCircleScene />
+          </motion.div>
+        </motion.div>
+        <QuranCircleScene
+          initial={{ opacity: 0, scale: 0.96 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 1.1, delay: 0.3, ease: EASE }}
+          style={reduceMotion ? undefined : { y: sceneY }}
+        />
       </div>
-      <div className="container hero-values">
-        <span>تعلمٌ متدرج</span><span>صحبةٌ على القرآن</span><span>متابعةٌ تربوية</span>
-      </div>
+      <motion.div
+        className="container hero-values"
+        variants={valuesVariants}
+        initial="hidden"
+        whileInView="show"
+        viewport={{ once: true, amount: 0.5 }}
+      >
+        <motion.span variants={valueVariants}>تعلمٌ متدرج</motion.span>
+        <motion.span variants={valueVariants}>صحبةٌ على القرآن</motion.span>
+        <motion.span variants={valueVariants}>متابعةٌ تربوية</motion.span>
+      </motion.div>
     </section>
   )
 }

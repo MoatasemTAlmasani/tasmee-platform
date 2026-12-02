@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
+import { MotionConfig } from 'framer-motion'
 import Header from './components/Header'
 import Hero from './components/Hero'
 import Footer from './components/Footer'
@@ -7,19 +8,28 @@ import { About, Audience, Contact, Faq, Features, Journey, Modules, Parents, Pro
 import RoleExperiences from './components/RoleExperiences'
 import Intro from './components/Intro'
 import { applyLanguage, type Language } from './i18n'
+import { useScrollReveal } from './useScrollReveal'
 
 const HOME_TITLE = document.title
 const isPrivacy = () => window.location.hash === '#privacy'
 
+/** playing: intro only · leaving: intro fades out over the mounted site · done: intro removed */
+type IntroPhase = 'playing' | 'leaving' | 'done'
+
 export default function App() {
   const [privacy, setPrivacy] = useState(isPrivacy())
-  const [showIntro, setShowIntro] = useState(true)
+  const [introPhase, setIntroPhase] = useState<IntroPhase>('playing')
   const [language, setLanguage] = useState<Language>(() => localStorage.getItem('tasmee-language') === 'en' ? 'en' : 'ar')
   const [theme, setTheme] = useState<'light' | 'dark'>(() => {
     const saved = localStorage.getItem('tasmee-theme')
     if (saved === 'light' || saved === 'dark') return saved
     return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
   })
+
+  const siteVisible = privacy || introPhase !== 'playing'
+  const introVisible = !privacy && introPhase !== 'done'
+  const handleIntroLeave = useCallback(() => setIntroPhase(phase => phase === 'playing' ? 'leaving' : phase), [])
+  const handleIntroDone = useCallback(() => setIntroPhase('done'), [])
 
   useEffect(() => {
     document.documentElement.lang = language
@@ -48,66 +58,47 @@ export default function App() {
     return () => window.removeEventListener('hashchange', onHash)
   }, [])
 
-  useEffect(() => {
-    const targets = Array.from(document.querySelectorAll<HTMLElement>(
-      '.section-head, .section .split > *, .section .grid > *, .experience-card, .feature-band, .steps > li, .journey-card, .mission-card, .testimonial-card, .contact-grid > *, .hero-values'
-    ))
-
-    // Run after the intro has finished so homepage elements are present before observing them.
-    targets.forEach((target) => target.classList.add('scroll-reveal'))
-    if (!('IntersectionObserver' in window)) {
-      targets.forEach((target) => target.classList.add('is-visible'))
-      return
-    }
-
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible')
-          observer.unobserve(entry.target)
-        }
-      })
-    }, { threshold: 0.06, rootMargin: '0px 0px 0px 0px' })
-
-    targets.forEach((target) => observer.observe(target))
-    return () => observer.disconnect()
-  }, [showIntro, privacy])
+  // Fade + slide reveal for sections and cards (Framer Motion), only on the home page.
+  useScrollReveal(siteVisible && !privacy)
 
   useEffect(() => {
+    if (!siteVisible) return
     const id = window.location.hash.slice(1)
     if (privacy || !id || id === 'login') window.scrollTo(0, 0)
     else requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView())
-  }, [privacy])
+  }, [privacy, siteVisible])
 
   const toggleTheme = () => setTheme(current => current === 'light' ? 'dark' : 'light')
   const toggleLanguage = () => setLanguage(current => current === 'ar' ? 'en' : 'ar')
 
-  // Show the intro as a separate first screen. Mount the actual website only after it completes.
-  if (!privacy && showIntro) {
-    return <Intro onComplete={() => setShowIntro(false)} />
-  }
-
+  // The intro plays first. When it starts fading, the site is already mounted underneath,
+  // so the hero entrance begins while the intro dissolves (no blank flash in between).
   return (
-    <div className="site-shell" dir={language === 'ar' ? 'rtl' : 'ltr'}>
-      <a className="skip" href={privacy ? '#privacy-page' : '#about'}>تخطّ إلى المحتوى</a>
-      <Header theme={theme} onToggleTheme={toggleTheme} language={language} onToggleLanguage={toggleLanguage} />
-      {privacy ? <Privacy /> : (
-        <main>
-          <Hero />
-          <About />
-          <Features />
-          <Journey />
-          <Testimonials />
-          <RoleExperiences />
-          <Programs />
-          <Parents />
-          <Modules />
-          <Audience />
-          <Faq />
-          <Contact />
-        </main>
+    <MotionConfig reducedMotion="user">
+      {siteVisible && (
+        <div className="site-shell" dir={language === 'ar' ? 'rtl' : 'ltr'}>
+          <a className="skip" href={privacy ? '#privacy-page' : '#about'}>تخطّ إلى المحتوى</a>
+          <Header theme={theme} onToggleTheme={toggleTheme} language={language} onToggleLanguage={toggleLanguage} />
+          {privacy ? <Privacy /> : (
+            <main>
+              <Hero />
+              <About />
+              <Features />
+              <Journey />
+              <Testimonials />
+              <RoleExperiences />
+              <Programs />
+              <Parents />
+              <Modules />
+              <Audience />
+              <Faq />
+              <Contact />
+            </main>
+          )}
+          <Footer />
+        </div>
       )}
-      <Footer />
-    </div>
+      {introVisible && <Intro onLeave={handleIntroLeave} onComplete={handleIntroDone} />}
+    </MotionConfig>
   )
 }
