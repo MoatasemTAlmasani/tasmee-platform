@@ -127,3 +127,30 @@
   .student.is-in .track i { animation: none; }
   .hero-deco { display: none; }
 }
+
+
+/* ---- Mosque intro scene: entrance sequence, skip control and reduced motion ---- */
+@media (prefers-reduced-motion: no-preference) {
+  .intro-screen { transition: opacity .6s ease, visibility .6s ease; }
+  .intro-screen .intro-progress-track i { animation-duration: 5.4s; }
+}
+.intro-skip {
+  position: absolute;
+  top: max(14px, env(safe-area-inset-top));
+  inset-inline-end: 14px;
+  z-index: 3;
+  padding: 8px 16px;
+  border: 1px solid #B99A6280;
+  border-radius: 999px;
+  background: #0B4034d9;
+  color: #F6EBD0;
+  font: inherit;
+  font-size: .9rem;
+  cursor: pointer;
+  transition: background .25s ease;
+}
+.intro-skip:hover { background: #0B4034; }
+.intro-skip:focus-visible { outline: 2px solid #E6D3A8; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  .intro-screen, .intro-screen * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
