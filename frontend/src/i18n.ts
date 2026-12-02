@@ -283,6 +283,8 @@ const translations: Record<string, string> = {
   "استكشف تسميع": "Explore Tasmee",
   "©": "©",
   " تسميع TASMEE’. جميع الحقوق محفوظة.": " TASMEE’. All rights reserved.",
+  "﴿ وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا ﴾": "And recite the Qur’an with measured recitation.",
+  "وَقُل رَّبِّ زِدْنِي عِلْمًا": "And say, “My Lord, increase me in knowledge.”",
   "إدارة مترابطة": "Connected administration",
   "صورة مترابطة للحلقات والكوادر": "A connected view of circles and teams",
   "متابعة واضحة ومسؤوليات محددة": "Clear follow-up and defined responsibilities",
