@@ -127,3 +127,98 @@
   .student.is-in .track i { animation: none; }
   .hero-deco { display: none; }
 }
+
+
+/* =====================================================================
+   TASMEE’ — visible motion pass
+   Deliberate, noticeable entrance choreography with lightweight transforms.
+   All motion is automatic (no hover required) and respects reduced-motion.
+   ===================================================================== */
+@media (prefers-reduced-motion: no-preference) {
+  /* Opening screen: staged brand, message, scene and progress. */
+  .intro-brand { animation: tm-intro-rise .7s .05s both cubic-bezier(.2,.75,.25,1); }
+  .intro-kicker { animation: tm-intro-rise .65s .22s both cubic-bezier(.2,.75,.25,1); }
+  .intro-screen .circle-scene { animation: tm-intro-scene .95s .28s both cubic-bezier(.16,.78,.22,1); }
+  .intro-progress { animation: tm-intro-rise .7s 1.55s both cubic-bezier(.2,.75,.25,1); }
+  .intro-subtitle { animation: tm-intro-rise .7s 1.72s both cubic-bezier(.2,.75,.25,1); }
+  .intro-screen:after {
+    content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
+    background:radial-gradient(ellipse at 50% 44%,rgba(226,202,145,.20),transparent 48%);
+    animation:tm-intro-light 4.5s ease-in-out infinite alternate;
+  }
+
+  /* Hero: animated geometric ornament and a gentle illustration pulse. */
+  .hero-deco svg { animation:tm-deco-turn 34s linear infinite; transform-origin:50% 50%; }
+  .hero .circle-art { animation:tm-art-breathe 6.5s 1.1s ease-in-out infinite; transform-origin:50% 65%; }
+  .hero .scene-stamp { animation:tm-stamp-enter .8s .95s both cubic-bezier(.2,.8,.2,1); }
+  .hero-values span { animation:tm-value-enter .65s .9s both cubic-bezier(.2,.8,.2,1); }
+  .hero-values span:nth-child(2) { animation-delay:1.05s; }
+  .hero-values span:nth-child(3) { animation-delay:1.2s; }
+
+  /* Cards feel tactile and respond on touch as well as pointer devices. */
+  .section .card,.mission-card,.journey-card,.testimonial-card,.experience-card {
+    transition:transform .32s cubic-bezier(.2,.8,.2,1),box-shadow .32s ease,border-color .32s ease;
+  }
+  .section .card .icon,.mission-card .mission-icon,.experience-card .icon {
+    transition:transform .35s cubic-bezier(.2,.8,.2,1);
+  }
+  .section .card:hover,.mission-card:hover,.journey-card:hover,.testimonial-card:hover,.experience-card:hover {
+    transform:translateY(-7px);
+    box-shadow:var(--tasmee-shadow-hover,0 24px 54px rgba(11,64,52,.16));
+  }
+  .section .card:hover .icon,.mission-card:hover .mission-icon,.experience-card:hover .icon {
+    transform:translateY(-3px) scale(1.06) rotate(-3deg);
+  }
+  .btn { transition:transform .25s ease,box-shadow .25s ease,background .25s ease; }
+  .btn:active { transform:scale(.97); }
+
+  /* Reveal the existing page elements as they enter the viewport. */
+  [data-reveal="pending"] { opacity:0; transform:translate3d(0,30px,0); }
+  [data-reveal="running"],[data-reveal="done"] { will-change:auto; }
+}
+
+@keyframes tm-intro-rise {
+  from { opacity:0; transform:translate3d(0,22px,0); }
+  to { opacity:1; transform:translate3d(0,0,0); }
+}
+@keyframes tm-intro-scene {
+  from { opacity:0; transform:translate3d(0,30px,0) scale(.94); }
+  to { opacity:1; transform:translate3d(0,0,0) scale(1); }
+}
+@keyframes tm-intro-light {
+  from { opacity:.35; transform:scale(.96); }
+  to { opacity:1; transform:scale(1.05); }
+}
+@keyframes tm-deco-turn { to { transform:rotate(360deg); } }
+@keyframes tm-art-breathe {
+  0%,100% { transform:translateY(0) scale(1); }
+  50% { transform:translateY(-5px) scale(1.008); }
+}
+@keyframes tm-stamp-enter {
+  from { opacity:0; transform:translateY(12px) scale(.96); }
+  to { opacity:1; transform:translateY(0) scale(1); }
+}
+@keyframes tm-value-enter {
+  from { opacity:0; transform:translateY(12px); }
+  to { opacity:1; transform:translateY(0); }
+}
+
+/* On small screens retain clear movement without expensive filters or parallax. */
+@media (max-width:600px) and (prefers-reduced-motion:no-preference) {
+  .hero-deco svg { animation-duration:48s; }
+  .hero .circle-art { animation-duration:8s; }
+  .section .card:hover,.mission-card:hover,.journey-card:hover,.testimonial-card:hover,.experience-card:hover { transform:none; }
+  .section .card:active,.mission-card:active,.journey-card:active,.testimonial-card:active,.experience-card:active {
+    transform:scale(.985);
+    box-shadow:var(--tasmee-shadow-hover,0 18px 42px rgba(11,64,52,.14));
+  }
+}
+
+/* Accessibility: content stays visible and no decorative motion is forced. */
+@media (prefers-reduced-motion: reduce) {
+  .intro-brand,.intro-kicker,.intro-screen .circle-scene,.intro-progress,.intro-subtitle,
+  .hero-deco svg,.hero .circle-art,.hero .scene-stamp,.hero-values span {
+    animation:none !important; opacity:1 !important; transform:none !important;
+  }
+  [data-reveal="pending"] { opacity:1 !important; transform:none !important; }
+}
