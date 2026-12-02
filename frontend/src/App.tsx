@@ -99,7 +99,7 @@ export default function App() {
               <Contact />
             </main>
           )}
-          <Footer />
+          <Footer language={language} />
         </div>
       )}
       {introVisible && <Intro onLeave={handleIntroLeave} onComplete={handleIntroDone} />}
