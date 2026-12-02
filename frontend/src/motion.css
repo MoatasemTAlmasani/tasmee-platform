@@ -142,7 +142,7 @@
   .intro-progress { animation: tm-intro-rise .7s 1.55s both cubic-bezier(.2,.75,.25,1); }
   .intro-subtitle { animation: tm-intro-rise .7s 1.72s both cubic-bezier(.2,.75,.25,1); }
   .intro-screen:after {
-    content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
+    content:""; position:absolute; inset:0; z-index:0; pointer-events:none;
     background:radial-gradient(ellipse at 50% 44%,rgba(226,202,145,.20),transparent 48%);
     animation:tm-intro-light 4.5s ease-in-out infinite alternate;
   }
