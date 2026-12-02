@@ -44,7 +44,7 @@ export default function Intro({ onComplete, onLeave }: IntroProps) {
       <iframe
         ref={frameRef}
         className="tasmee-cinematic-intro"
-        src={`${import.meta.env.BASE_URL}tasmee-intro.html?v=20261202`}
+        src={`${import.meta.env.BASE_URL}tasmee-intro.html?v=20261202-2`}
         loading="eager"
         title="المقدمة السينمائية لمنصة تسميع"
         allow="autoplay"
