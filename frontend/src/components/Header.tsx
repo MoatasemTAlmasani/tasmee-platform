@@ -15,6 +15,16 @@ export default function Header({ theme, onToggleTheme, language, onToggleLanguag
   }, [open])
 
   const close = () => setOpen(false)
+  const englishNavLabels: Record<string, string> = {
+    'الرئيسية': 'Home',
+    'عن تسميع': 'About Tasmee',
+    'المميزات': 'Features',
+    'كيف تعمل المنصة': 'How it works',
+    'آراء وتجارب': 'Stories & experiences',
+    'تجربة المستخدم': 'User experience',
+    'الأسئلة الشائعة': 'Frequently asked questions',
+    'تواصل معنا': 'Contact',
+  }
   return (
     <header className="header">
       <div className="container nav">
@@ -25,7 +35,7 @@ export default function Header({ theme, onToggleTheme, language, onToggleLanguag
           <span>{language === 'en' ? (theme === 'dark' ? 'Light' : 'Dark') : (theme === 'dark' ? 'فاتح' : 'داكن')}</span>
         </button>
         <nav id="main-nav" className={`nav-links${open ? ' open' : ''}`} aria-label="التنقل الرئيسي">
-          {navLinks.map(l => <a key={l.href} href={l.href} onClick={close}>{l.label}</a>)}
+          {navLinks.map(l => <a key={l.href} href={l.href} onClick={close}>{language === 'en' ? (englishNavLabels[l.label] || l.label) : l.label}</a>)}
           <LinkButton href="#contact" variant="gold" onClick={close}>{language === 'ar' ? 'تعرّف علينا' : 'Discover Tasmee'}</LinkButton>
           <LinkButton href="#contact" variant="ghost" onClick={close}>{language === 'ar' ? 'تواصل معنا' : 'Contact us'}</LinkButton>
         </nav>
