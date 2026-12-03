@@ -16,7 +16,7 @@ export function About() {
         <article className="mission-card">
           <span className="mission-icon"><Heart size={25} aria-hidden="true" /></span>
           <div><small>رسالتنا</small><h3>تيسير خدمة القرآن بعناية وإتقان.</h3></div>
-          <p>تمكين المؤسسات القرآنية من تنظيم أعمالها ومتابعة طلابها، وتقريب التواصل بين الإدارة والمعلم والأسرة، مع جعل التقنية خادمة للهدف لا بديلاً عن دور الإنسان.</p>
+          <p>تمكين المؤسسات القرآنية من تنظيم أعمالها ومتابعة طلابها، وتقريب التواصل بين الإدارة والمعلم وولي الأمر، مع جعل التقنية خادمة للهدف لا بديلاً عن دور الإنسان.</p>
         </article>
       </div>
       <div className="mission-verse"><span>﴿ وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا ﴾</span><small>سورة المزمل · ٤</small></div>
@@ -42,7 +42,7 @@ export function Parents() {
     <section className="section tone-ivory" aria-labelledby="parents-title">
       <div className="container split">
         <div className="prose">
-          <h2 id="parents-title">المعلم يوجّه، والأسرة تتابع، والطالب يتقدم.</h2>
+          <h2 id="parents-title">المعلم يوجّه، وولي الأمر يتابع، والطالب يتقدم.</h2>
           <p>نجاح الرحلة التعليمية يحتاج إلى وضوح الأدوار والتواصل المستمر. لذلك تتجه تسميع إلى تنظيم العلاقة بين المؤسسة والمعلم والطالب وولي الأمر، وتقديم صورة متابعة مفهومة عن الانتظام والتقدم.</p>
           <ul className="checks">
             {['خطة وأهداف تعليمية واضحة', 'متابعة الحضور والتقدم', 'ملاحظات وتقييمات مرتبطة بالطالب'].map(t => <li key={t}><Check size={18} aria-hidden="true" />{t}</li>)}
@@ -171,16 +171,16 @@ export function Testimonials() {
   const values = [
     { title: 'وضوح في الإدارة', text: 'صورة أقرب للمؤسسة وفروعها وحلقاتها، ومعلومات تساعد على ترتيب الأولويات.' },
     { title: 'سهولة في المتابعة', text: 'مساحة منظمة للمعلم لمتابعة طلابه وتوثيق رحلة الحفظ والمراجعة.' },
-    { title: 'رحلة تعليمية أوضح', text: 'متابعة مفهومة تساعد الطالب والأسرة على معرفة الخطوات والإنجاز.' },
+    { title: 'رحلة تعليمية أوضح', text: 'متابعة مفهومة تساعد الطالب وولي الأمر على معرفة الخطوات والإنجاز.' },
   ]
   return (
-    <Section id="testimonials" tone="ivory" title="تجربة نبنيها بثقة، ونطوّرها بالاستماع." text="نؤمن أن أفضل تطوير يبدأ من احتياجات الميدان؛ لذلك نضع تجربة الإدارة والمعلم والطالب والأسرة في صميم اهتمامنا.">
+    <Section id="testimonials" tone="ivory" title="تجربة نبنيها بثقة، ونطوّرها بالاستماع." text="نؤمن أن أفضل تطوير يبدأ من احتياجات الميدان؛ لذلك نضع تجربة الإدارة والمعلم والطالب وولي الأمر في صميم اهتمامنا.">
       <div className="testimonial-grid">
         {values.map((item, index) => (
           <article className="testimonial-card" key={item.title}>
             <Quote className="testimonial-quote" size={25} aria-hidden="true" />
             <h3>{item.title}</h3><p>{item.text}</p>
-            <span className="testimonial-role">{['لإدارة المؤسسة', 'للمعلم والمشرف', 'للطالب والأسرة'][index]}</span>
+            <span className="testimonial-role">{['لإدارة المؤسسة', 'للمعلم والمشرف', 'للطالب وولي الأمر'][index]}</span>
           </article>
         ))}
       </div>
