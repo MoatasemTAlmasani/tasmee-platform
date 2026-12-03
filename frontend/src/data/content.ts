@@ -7,15 +7,17 @@ import {
 /** بريد التواصل مأخوذ من docs/index.html في المستودع — عدّله هنا إن تغيّر. */
 export const CONTACT_EMAIL = 'hello@tasmee.app'
 
+/**
+ * روابط التنقل الرئيسي. تُرتّب بنفس ترتيب الأقسام في الصفحة (App.tsx) ليعمل تمييز الرابط النشط بشكل صحيح.
+ * قسم «آراء وتجارب» ما زال موجوداً في الصفحة وفي التذييل، وقد أُزيل من القائمة العلوية فقط لتبسيط التنقل.
+ */
 export const navLinks = [
   { label: 'الرئيسية', href: '#home' },
-  { label: 'عن تسميع', href: '#about' },
   { label: 'المميزات', href: '#features' },
   { label: 'كيف تعمل المنصة', href: '#journey' },
-  { label: 'آراء وتجارب', href: '#testimonials' },
   { label: 'تجربة المستخدم', href: '#experiences' },
+  { label: 'عن تسميع', href: '#about' },
   { label: 'الأسئلة الشائعة', href: '#faq' },
-  { label: 'تواصل معنا', href: '#contact' },
 ]
 
 type Item = { icon: LucideIcon; title: string; text: string }
