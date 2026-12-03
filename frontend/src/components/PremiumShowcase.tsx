@@ -7,7 +7,7 @@ export default function PremiumShowcase({ language }: Props) {
   const copy = en ? {
     eyebrow: 'A clearer view of every learning journey',
     title: 'The whole institution, thoughtfully connected.',
-    intro: 'A calm, organized workspace for administrators, teachers, students, and families — with the learning circle always at the heart.',
+    intro: 'A calm, organized workspace for administrators, teachers, students, and parents — with the learning circle always at the heart.',
     admin: 'Institution overview', today: 'Today at a glance', circles: 'Active circles', students: 'Learners', attendance: 'Attendance',
     schedule: 'Today’s circles', morning: 'Morning memorization', afternoon: 'Revision circle', evening: 'Evening recitation',
     roles: 'One platform. Every role.', roleText: 'Purposeful tools that meet each person where they are.',
@@ -15,7 +15,7 @@ export default function PremiumShowcase({ language }: Props) {
       ['Administration', 'Branches, teams, permissions, and a clear institutional overview.'],
       ['Teachers', 'Circle plans, attendance, recitation review, and student progress.'],
       ['Students', 'A personal path for memorization, revision, and daily goals.'],
-      ['Families', 'A reassuring view of attendance, progress, and teacher updates.'],
+      ['Parents / Guardians', 'A reassuring view of attendance, progress, and teacher updates.'],
     ],
     note: 'Illustrative interface preview — not live student or institution data.'
   } : {
@@ -29,7 +29,7 @@ export default function PremiumShowcase({ language }: Props) {
       ['الإدارة', 'الفروع والكوادر والصلاحيات وصورة واضحة عن المؤسسة.'],
       ['المعلم', 'خطط الحلقات والحضور ومراجعة التسميع وتقدم الطلاب.'],
       ['الطالب', 'مسار شخصي للحفظ والمراجعة والأهداف اليومية.'],
-      ['الأسرة', 'متابعة مطمئنة للحضور والتقدم وتحديثات المعلم.'],
+      ['ولي الأمر', 'متابعة مطمئنة للحضور والتقدم وتحديثات المعلم.'],
     ],
     note: 'معاينة توضيحية للواجهة — لا تعرض بيانات مؤسسة أو طلاب حقيقيين.'
   }
