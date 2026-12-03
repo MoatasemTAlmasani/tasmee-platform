@@ -69,7 +69,7 @@ export default function PremiumShowcase({ language }: Props) {
                 <div className="dash-subhead"><b>{copy.schedule}</b><span>{en ? 'View all' : 'عرض الكل'}</span></div>
                 {[copy.morning,copy.afternoon,copy.evening].map((item,i)=><div className="dash-event" key={item}><span className={'event-dot dot-'+i}/><div><b>{item}</b><small>{['٠٨:٠٠ — ٠٩:٠٠','١١:٣٠ — ١٢:٣٠','٠٥:٠٠ — ٠٦:٠٠'][i]}</small></div><span className="event-arrow">↗</span></div>)}
               </div>
-              <div className="dash-verse"><span>﴿</span><p className="verse-ar" lang="ar" dir="rtl" data-i18n-skip>وَقُل رَّبِّ زِدْنِي عِلْمًا</p><small className="verse-tr" lang="en" dir="ltr" data-i18n-skip>And say, “My Lord, increase me in knowledge.”</small><small>{en ? 'Taha · 114' : 'طه · ١١٤'}</small><i>۞</i></div>
+              <div className="dash-verse"><span>﴿</span><p className="verse-ar" lang="ar" dir="rtl" data-i18n-skip>وَقُل رَّبِّ زِدْنِي عِلْمًا</p>{en && <small className="verse-tr" lang="en" dir="ltr" data-i18n-skip>And say, “My Lord, increase me in knowledge.”</small>}<small>{en ? 'Taha · 114' : 'طه · ١١٤'}</small><i>۞</i></div>
             </div>
             <div className="dash-foot"><span><i/> {en ? 'A connected learning environment' : 'بيئة تعليمية مترابطة'}</span><small>{en ? 'PREVIEW' : 'نموذج توضيحي'}</small></div>
             <span className="dashboard-glow" aria-hidden="true"/>
