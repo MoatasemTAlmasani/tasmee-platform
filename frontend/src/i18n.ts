@@ -333,49 +333,6 @@ const translations: Record<string, string> = {
   "٠٥:٠٠ — ٠٦:٠٠": "05:00 — 06:00",
 
   "تسميع مساحة رقمية تُقرّب القلوب من القرآن، وتعين المؤسسات والمعلمين على تنظيم رحلة الحفظ والمراجعة والتسميع بعناية.": "Tasmee is a digital space that brings hearts closer to the Qur’an and helps institutions and teachers organize memorization, revision, and recitation with care.",
-}
-
-const textNodes = new WeakMap<Text, string>()
-const attributes = new WeakMap<Element, Map<string, string>>()
-let applying = false
-
-function translated(value: string, language: Language) {
-  if (language === 'ar') return value
-  const trimmed = value.trim()
-  const result = translations[trimmed]
-  if (!result) return value
-  return value.replace(trimmed, result)
-}
-
-export function applyLanguage(root: HTMLElement, language: Language) {
-  if (applying) return
-  applying = true
-  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT)
-  let node: Node | null
-  while ((node = walker.nextNode())) {
-    const text = node as Text
-    if (text.parentElement?.closest('[data-i18n-skip]')) continue
-    if (!textNodes.has(text)) textNodes.set(text, text.nodeValue || '')
-    const original = textNodes.get(text) || ''
-    const next = translated(original, language)
-    if (text.nodeValue !== next) text.nodeValue = next
-  }
-  const attrNames = ['aria-label', 'aria-labelledby', 'title', 'placeholder', 'alt']
-  root.querySelectorAll('*').forEach(element => {
-    const saved = attributes.get(element) || new Map<string, string>()
-    attrNames.forEach(name => {
-      if (element.hasAttribute('data-i18n-skip')) return
-      const current = element.getAttribute(name)
-      if (current === null) return
-      if (!saved.has(name)) saved.set(name, current)
-      const original = saved.get(name) || current
-      const next = translated(original, language)
-      if (current !== next) element.setAttribute(name, next)
-    })
-    attributes.set(element, saved)
-  })
-  applying = false
-
   // Feature catalog — complete English copy for every card and bullet.
   "الحلقات الحضورية والتعليم عن بُعد": "In-person and online learning circles",
   "بيئة تعليمية موحدة تجمع الحلقات داخل المساجد والمراكز مع الحلقات الإلكترونية التي تتجاوز حدود المكان والدولة.": "One learning environment for circles in mosques and centers, alongside online circles that connect people across cities and countries.",
@@ -448,5 +405,48 @@ export function applyLanguage(root: HTMLElement, language: Language) {
   "رسالة": "Message",
   "جهّزنا رسالتك في تطبيق البريد، راجعها ثم أرسلها. إن لم يفتح التطبيق، انسخ النص وأرسله إلى": "Your email is ready in your mail app. Review and send it. If the app does not open, copy the text and send it to",
   "أكثر من 5 فروع": "More than 5 branches",
+}
+
+const textNodes = new WeakMap<Text, string>()
+const attributes = new WeakMap<Element, Map<string, string>>()
+let applying = false
+
+function translated(value: string, language: Language) {
+  if (language === 'ar') return value
+  const trimmed = value.trim()
+  const result = translations[trimmed]
+  if (!result) return value
+  return value.replace(trimmed, result)
+}
+
+export function applyLanguage(root: HTMLElement, language: Language) {
+  if (applying) return
+  applying = true
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT)
+  let node: Node | null
+  while ((node = walker.nextNode())) {
+    const text = node as Text
+    if (text.parentElement?.closest('[data-i18n-skip]')) continue
+    if (!textNodes.has(text)) textNodes.set(text, text.nodeValue || '')
+    const original = textNodes.get(text) || ''
+    const next = translated(original, language)
+    if (text.nodeValue !== next) text.nodeValue = next
+  }
+  const attrNames = ['aria-label', 'aria-labelledby', 'title', 'placeholder', 'alt']
+  root.querySelectorAll('*').forEach(element => {
+    const saved = attributes.get(element) || new Map<string, string>()
+    attrNames.forEach(name => {
+      if (element.hasAttribute('data-i18n-skip')) return
+      const current = element.getAttribute(name)
+      if (current === null) return
+      if (!saved.has(name)) saved.set(name, current)
+      const original = saved.get(name) || current
+      const next = translated(original, language)
+      if (current !== next) element.setAttribute(name, next)
+    })
+    attributes.set(element, saved)
+  })
+  applying = false
+
 
 }
