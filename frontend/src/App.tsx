@@ -4,10 +4,11 @@ import Header from './components/Header'
 import Hero from './components/Hero'
 import Footer from './components/Footer'
 import Privacy from './components/Privacy'
-import { About, Contact, Faq, Features, Journey, Parents, Programs } from './components/Sections'
+import { About, Audience, Contact, Faq, Features, Journey, Modules, Parents, Programs, Testimonials } from './components/Sections'
 import RoleExperiences from './components/RoleExperiences'
 import Intro from './components/Intro'
 import PremiumShowcase from './components/PremiumShowcase'
+import FeatureCatalog from './components/FeatureCatalog'
 import AICompanion from './components/AICompanion'
 import { applyLanguage, type Language } from './i18n'
 import { useScrollReveal } from './useScrollReveal'
@@ -73,7 +74,8 @@ export default function App() {
   const toggleTheme = () => setTheme(current => current === 'light' ? 'dark' : 'light')
   const toggleLanguage = () => setLanguage(current => current === 'ar' ? 'en' : 'ar')
 
-  // Keep the intro and login experience untouched; only the public homepage flow is curated here.
+  // The intro plays first. When it starts fading, the site is already mounted underneath,
+  // so the hero entrance begins while the intro dissolves (no blank flash in between).
   return (
     <MotionConfig reducedMotion="user">
       {siteVisible && (
@@ -90,21 +92,19 @@ export default function App() {
           <Header theme={theme} onToggleTheme={toggleTheme} language={language} onToggleLanguage={toggleLanguage} />
           {privacy ? <Privacy /> : (
             <main>
-              {/* 1. تعريف بصري سريع بالمنصة */}
               <Hero />
-              {/* 2. عرض مختصر وملموس لطريقة عمل المنصة */}
               <PremiumShowcase language={language} />
-              {/* 3. رحلة الاستخدام ثم الخدمات الأساسية */}
-              <Journey />
+              <About />
               <Features />
-              {/* 4. تفاصيل التجارب حسب الدور والمساعد المعرفي */}
-              <RoleExperiences />
+              <FeatureCatalog language={language} />
               <AICompanion language={language} />
-              {/* 5. البرامج والمتابعة ثم نبذة موجزة */}
+              <Journey />
+              <Testimonials />
+              <RoleExperiences />
               <Programs />
               <Parents />
-              <About />
-              {/* 6. الأسئلة والخطوة التالية */}
+              <Modules />
+              <Audience />
               <Faq />
               <Contact />
             </main>
