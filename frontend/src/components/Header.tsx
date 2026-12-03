@@ -29,12 +29,12 @@ export default function Header({ theme, onToggleTheme, language, onToggleLanguag
     <header className="header">
       <div className="container nav">
         <Brand />
-        <button className="language-toggle" type="button" onClick={onToggleLanguage} lang={language === 'ar' ? 'en' : 'ar'} aria-label={language === 'ar' ? 'Switch to English' : 'Switch to Arabic'} title={language === 'ar' ? 'English' : 'العربية'} data-i18n-skip>{language === 'ar' ? 'EN' : 'عربي'}</button>
+        <button className="language-toggle" type="button" onClick={onToggleLanguage} lang={language === 'ar' ? 'en' : 'ar'} aria-label={language === 'ar' ? 'Switch to English' : 'Switch to Arabic'} title={language === 'ar' ? 'English' : 'Arabic'} data-i18n-skip>{language === 'ar' ? 'EN' : 'AR'}</button>
         <button className="theme-toggle" type="button" onClick={onToggleTheme} aria-label={language === 'en' ? (theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode') : (theme === 'dark' ? 'تفعيل الوضع الفاتح' : 'تفعيل الوضع الداكن')} aria-pressed={theme === 'dark'} title={language === 'en' ? (theme === 'dark' ? 'Light mode' : 'Dark mode') : (theme === 'dark' ? 'الوضع الفاتح' : 'الوضع الداكن')} data-i18n-skip>
           {theme === 'dark' ? <Sun size={19} aria-hidden="true" /> : <Moon size={19} aria-hidden="true" />}
           <span>{language === 'en' ? (theme === 'dark' ? 'Light' : 'Dark') : (theme === 'dark' ? 'فاتح' : 'داكن')}</span>
         </button>
-        <nav id="main-nav" className={`nav-links${open ? ' open' : ''}`} aria-label="التنقل الرئيسي">
+        <nav id="main-nav" className={`nav-links${open ? ' open' : ''}`} aria-label={language === "en" ? "Main navigation" : "التنقل الرئيسي"}>
           {navLinks.map(l => <a key={l.href} href={l.href} onClick={close}>{language === 'en' ? (englishNavLabels[l.label] || l.label) : l.label}</a>)}
           <LinkButton href="#contact" variant="gold" onClick={close}>{language === 'ar' ? 'تعرّف علينا' : 'Discover Tasmee'}</LinkButton>
           <LinkButton href="#contact" variant="ghost" onClick={close}>{language === 'ar' ? 'تواصل معنا' : 'Contact us'}</LinkButton>
