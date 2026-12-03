@@ -1,6 +1,6 @@
 import {
   BookOpen, LibraryBig, Headphones, GraduationCap, ClipboardCheck,
-  BrainCircuit, UsersRound, Wifi, UserRoundCheck, Network, Sparkles,
+  BrainCircuit, Wifi, UserRoundCheck, Network, Sparkles,
 } from 'lucide-react'
 
 type Props = { language: 'ar' | 'en' }
@@ -48,10 +48,6 @@ export default function FeatureCatalog({ language }: Props) {
               <ul>{points.map(point => <li key={point}><span aria-hidden="true">✦</span>{point}</li>)}</ul>
             </article>
           ))}
-        </div>
-        <div className="catalog-note">
-          <UsersRound size={21} />
-          <p>{en ? 'Feature availability depends on the product roadmap, implementation stage, content permissions, and the institution’s configuration. This website describes the intended platform experience; it is not a claim that every feature is currently live.' : 'تُتاح الخصائص وفق مراحل تطوير المنصة وتفعيلها، وتوفر التراخيص للمحتوى، وإعدادات كل مؤسسة. يوضح هذا الموقع تجربة المنصة المستهدفة، ولا يعني أن جميع الخصائص أصبحت متاحة ومفعّلة حالياً.'}</p>
         </div>
       </div>
     </section>
