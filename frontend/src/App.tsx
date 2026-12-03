@@ -95,7 +95,7 @@ export default function App() {
             <main>
               <EliteHero />
               <PremiumShowcase language={language} />
-              <About />
+              <About language={language} />
               <Features />
               <FeatureCatalog language={language} />
               <AICompanion language={language} />
