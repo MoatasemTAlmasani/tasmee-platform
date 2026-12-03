@@ -4,7 +4,6 @@ import {
 } from 'lucide-react'
 
 type Props = { language: 'ar' | 'en' }
-type Feature = { title: string; summary: string; points: string[] }
 
 export default function FeatureCatalog({ language }: Props) {
   const en = language === 'en'
@@ -36,7 +35,7 @@ export default function FeatureCatalog({ language }: Props) {
     <section id="app-features" className="section tone-ivory feature-catalog" aria-labelledby="feature-catalog-title">
       <div className="container">
         <div className="section-head feature-catalog-head">
-          <span className="feature-catalog-kicker"><Sparkles size={16} />{en ? 'THE TASMEЕ EXPERIENCE' : 'منظومة تسميع المتكاملة'}</span>
+          <span className="feature-catalog-kicker"><Sparkles size={16} />{en ? 'THE TASMEE EXPERIENCE' : 'منظومة تسميع المتكاملة'}</span>
           <h2 id="feature-catalog-title">{en ? 'A complete Quran learning journey, from the first verse to mastery.' : 'كل ما يحتاجه المستخدم في رحلته مع القرآن… في منصة واحدة.'}</h2>
           <p>{en ? 'Explore the key capabilities planned for Tasmee: learning circles, the digital Mushaf, trusted knowledge, assessments, progress insights, and connected roles.' : 'تعرّف على أبرز الخصائص التي تستهدف منصة تسميع تقديمها: الحلقات القرآنية، والمصحف الإلكتروني، والمكتبة الإسلامية، والاختبارات، ومتابعة التقدم، والتكامل بين جميع المستخدمين.'}</p>
         </div>
