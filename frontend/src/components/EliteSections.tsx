@@ -12,7 +12,8 @@ import { Section } from './ui'
 
 const num = (index: number) => String(index + 1).padStart(2, '0')
 
-export function About() {
+export function About({ language }: { language: 'ar' | 'en' }) {
+  const en = language === 'en'
   return (
     <Section id="about" tone="sand" title="رؤية ورسالة تنطلق من خدمة القرآن." text="نؤمن أن التقنية حين تُسخّر لخدمة القرآن وأهله، تصبح وسيلة لتيسير العمل وتعزيز العناية بالتعلّم والمتابعة.">
       <div className="mission-grid">
@@ -30,7 +31,7 @@ export function About() {
       <figure className="mission-verse">
         <GirihStar className="verse-star" size={30} />
         <blockquote className="verse-ar" lang="ar" dir="rtl" data-i18n-skip>﴿ وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا ﴾</blockquote>
-        <p className="verse-tr" lang="en" dir="ltr" data-i18n-skip>And recite the Qur’an with measured recitation.</p>
+        {en && <p className="verse-tr" lang="en" dir="ltr" data-i18n-skip>And recite the Qur’an with measured recitation.</p>}
         <figcaption>سورة المزمل · ٤</figcaption>
       </figure>
     </Section>
