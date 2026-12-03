@@ -1,0 +1,31 @@
+
+/* Full public catalogue of Tasmee application capabilities */
+.feature-catalog{position:relative;overflow:hidden}
+.feature-catalog:before{content:"";position:absolute;inset:0 0 auto;height:280px;background:radial-gradient(ellipse at 50% 0%,#d9c89a2b,transparent 70%);pointer-events:none}
+.feature-catalog .container{position:relative}
+.feature-catalog-head{max-width:58rem;margin-inline:auto;text-align:center}
+.feature-catalog-kicker{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border:1px solid #b99a6255;border-radius:99px;color:var(--gold-ink);font-size:.78rem;font-weight:700;letter-spacing:.02em}
+.feature-catalog-kicker svg{color:var(--gold-ink)}
+.feature-catalog-head h2{margin-top:18px}
+.feature-catalog-head p{max-width:48rem;margin:14px auto 0;color:var(--muted)}
+.feature-catalog-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:clamp(30px,4vw,52px)}
+.catalog-card{position:relative;padding:clamp(20px,2.6vw,30px);border:1px solid var(--line);border-radius:20px;background:var(--white);box-shadow:0 12px 34px #102e2410;transition:transform .25s,border-color .25s,box-shadow .25s;overflow:hidden}
+.catalog-card:after{content:"";position:absolute;inset-block:0;inset-inline-start:0;width:3px;background:linear-gradient(180deg,var(--gold),transparent);opacity:.8}
+.catalog-card:hover{transform:translateY(-4px);border-color:#b99a6280;box-shadow:0 18px 42px #102e2418}
+.catalog-card-top{display:flex;align-items:center;justify-content:space-between}
+.catalog-icon{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:var(--green-50);color:var(--green-700)}
+.catalog-number{font-size:1.7rem;line-height:1;font-weight:700;color:#b99a6270;font-variant-numeric:tabular-nums}
+.catalog-card h3{margin:18px 0 7px;font-size:clamp(1.05rem,1.6vw,1.28rem)}
+.catalog-summary{min-height:3.2em;color:var(--muted);font-size:.94rem;line-height:1.85}
+.catalog-card ul{display:grid;gap:10px;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.catalog-card li{display:flex;align-items:flex-start;gap:9px;color:var(--ink);font-size:.88rem;line-height:1.8}
+.catalog-card li span{flex:none;margin-top:2px;color:var(--gold-ink);font-size:.8rem}
+.catalog-note{display:flex;align-items:flex-start;gap:13px;margin-top:24px;padding:18px 20px;border:1px solid #b99a6255;border-radius:16px;background:#f4eeddbb;color:#66532f}
+.catalog-note svg{flex:none;margin-top:2px}
+.catalog-note p{font-size:.88rem;line-height:1.85}
+[data-theme="dark"] .catalog-card{background:#102f28;border-color:#ffffff1b;box-shadow:none}
+[data-theme="dark"] .catalog-card:hover{border-color:#b99a6280;box-shadow:0 18px 42px #0003}
+[data-theme="dark"] .catalog-icon{background:#1a4438;color:#c5ddcd}
+[data-theme="dark"] .catalog-note{background:#3a3425;border-color:#b99a624d;color:#e8dcbf}
+@media(max-width:760px){.feature-catalog-grid{grid-template-columns:1fr;gap:14px}.catalog-summary{min-height:0}.catalog-card{padding:22px}.catalog-card li{font-size:.86rem}}
+@media(prefers-reduced-motion:reduce){.catalog-card{transition:none}}

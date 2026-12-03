@@ -8,6 +8,7 @@ import { About, Audience, Contact, Faq, Features, Journey, Modules, Parents, Pro
 import RoleExperiences from './components/RoleExperiences'
 import Intro from './components/Intro'
 import PremiumShowcase from './components/PremiumShowcase'
+import FeatureCatalog from './components/FeatureCatalog'
 import AICompanion from './components/AICompanion'
 import { applyLanguage, type Language } from './i18n'
 import { useScrollReveal } from './useScrollReveal'
@@ -95,6 +96,7 @@ export default function App() {
               <PremiumShowcase language={language} />
               <About />
               <Features />
+              <FeatureCatalog language={language} />
               <AICompanion language={language} />
               <Journey />
               <Testimonials />
