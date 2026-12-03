@@ -403,6 +403,25 @@ const translations: Record<string, string> = {
   "رسالة": "Message",
   "جهّزنا رسالتك في تطبيق البريد، راجعها ثم أرسلها. إن لم يفتح التطبيق، انسخ النص وأرسله إلى": "Your email is ready in your mail app. Review and send it. If the app does not open, copy the text and send it to",
   "أكثر من 5 فروع": "More than 5 branches",
+  // Complete English coverage for sections and dynamic content that was previously left Arabic.
+  "للطلاب والحفاظ": "For students and Qur'an memorizers",
+  "فهم المسائل، ودعم رحلة الحفظ والمراجعة، والوصول إلى مراجع تعليمية منتقاة بعناية.": "Understand key topics, strengthen memorization and revision, and find carefully selected learning references.",
+  "للمعلمين والمشايخ": "For teachers and scholars",
+  "الوصول إلى الكتب والمراجع العلمية ومصادر الفتاوى المراجعة بما يدعم التعليم والإرشاد.": "Access scholarly books, academic references, and reviewed fatwa resources to support teaching and guidance.",
+  "لكل من يتصفح التطبيق": "For everyone exploring the app",
+  "استكشاف مصادر المعرفة الإسلامية الموثوقة من خلال تجربة حوارية سهلة وواضحة.": "Explore trusted sources of Islamic knowledge through a clear, easy-to-use conversational experience.",
+  "رفيق معرفي — ضمن تطوير التطبيق": "A knowledge companion — planned for the app",
+  "مساعد ذكاء اصطناعي… حوار يستند إلى مصادر موثوقة.": "An AI companion grounded in trusted sources.",
+  "نخطط لإضافة مساعد معرفي إسلامي داخل التطبيق، يتيح للطلاب والحفاظ والمعلمين والمشايخ والزوار الحوار وطرح الأسئلة، ثم الوصول إلى الكتب والمراجع ومصادر الفتاوى ذات الصلة بعد انتقائها بعناية.": "The app is planned to include an Islamic knowledge assistant where students, Qur'an memorizers, teachers, scholars, and visitors can ask questions and discover carefully selected books, references, and relevant fatwa resources.",
+  "الأصل هو توثيق المصدر: مراجع منتقاة ومراجعة مع إظهار بيانات الإحالة بوضوح. المساعد يعين على التعلم والبحث، ولا يحل محل العلماء المؤهلين أو يستقل بإصدار الفتاوى.": "Every answer starts with its sources: carefully selected and reviewed references, clearly attributed. The assistant supports learning and research; it does not replace qualified scholars or issue independent fatwas.",
+  "مساعد تسميع": "Tasmee AI",
+  "مراجع موثوقة": "Trusted references",
+  "مصادر مراجعة": "Reviewed sources",
+  "حوار معرفي": "Knowledge dialogue",
+  "ميزة مخطط لها ضمن التطبيق، وليست خدمة مفعّلة في الموقع الحالي بعد.": "A planned app feature; it is not yet available on the current website.",
+  "الفئات المستهدفة": "Who we serve",
+  "الموقع التعريفي والواجهة مصممان للتكيف مع مختلف أحجام الشاشات. كما يتيح التوجه التقني ربط تطبيق أندرويد مستقبلاً بواجهة موحدة لبرمجة التطبيقات.": "The informational website and interface are designed to adapt to different screen sizes. The technical direction also allows a future Android app to connect through a unified API."
+
 }
 
 const textNodes = new WeakMap<Text, string>()
