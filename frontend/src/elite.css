@@ -1,0 +1,336 @@
+@import url('https://fonts.googleapis.com/css2?family=Amiri+Quran&family=El+Messiri:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap');
+
+/* =====================================================================
+   TASMEE’ — «المحراب والنور» | THE MIHRAB & THE LIGHT
+   Every rule is scoped to .site-shell, so the intro screen and the login
+   page (which render outside it) are never affected. Imported last.
+   ===================================================================== */
+
+/* ---------- Tokens ---------- */
+.site-shell {
+  --el-gold: #b99a62;
+  --el-gold-soft: #e2cb96;
+  --el-gold-deep: #8a6d36;
+  --el-em-950: #04231c;
+  --el-em-900: #073a2e;
+  --el-em-800: #0b4a3b;
+  --el-em-700: #14614c;
+  --el-head: 'El Messiri', 'Alexandria', Tahoma, serif;
+  --el-body: 'IBM Plex Sans Arabic', 'Alexandria', Tahoma, sans-serif;
+  --el-verse: 'Amiri Quran', 'Amiri', serif;
+  --el-ease: cubic-bezier(.16, .78, .22, 1);
+  --font: var(--el-body);
+  --verse: var(--el-verse);
+  --el-lattice: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' fill='none' stroke='%23b99a62' stroke-opacity='.3' stroke-width='1'%3E%3Cpath d='M20 20h40v40H20zM40 6l34 34-34 34L6 40z'/%3E%3Ccircle cx='40' cy='40' r='7'/%3E%3C/svg%3E");
+  --el-lattice-gold: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' fill='none' stroke='%23e2cb96' stroke-opacity='.5' stroke-width='1'%3E%3Cpath d='M24 24h48v48H24zM48 7l41 41-41 41L7 48z'/%3E%3Ccircle cx='48' cy='48' r='8'/%3E%3C/svg%3E");
+  font-family: var(--el-body);
+  background: var(--el-s1);
+}
+:root:not([data-theme="dark"]) .site-shell {
+  --el-s1: #fbf6ea;
+  --el-s2: #f3ead3;
+  --el-s3: #ebdfc2;
+  --ivory: #fbf6ea;
+  --white: #fffdf8;
+  --green-50: #eef0e1;
+  --line: #e2d8be;
+  --muted: #56665b;
+  --ink: #13291f;
+}
+:root[data-theme="dark"] .site-shell {
+  --el-s1: #0e1b16;
+  --el-s2: #122219;
+  --el-s3: #17291f;
+}
+
+/* ---------- Arabic typography safety: no letter-spacing that would break letter joining ---------- */
+:root[dir="rtl"] .site-shell * { letter-spacing: 0 !important; }
+:root[dir] .site-shell :is(h1, h2, h3, h4, .brand-text b) { letter-spacing: 0 !important; }
+:root[dir] .site-shell .brand-text small { letter-spacing: .22em !important; }
+.site-shell :is(h1, h2, h3, .brand-text b, .catalog-number, .tile-index, .module-num, .program-num) { font-family: var(--el-head); }
+.site-shell h2 { font-weight: 700; line-height: 1.45; }
+
+/* ---------- Header ---------- */
+.site-shell .header { background: color-mix(in srgb, var(--el-s1) 88%, transparent); backdrop-filter: blur(16px) saturate(1.2); }
+.site-shell .header:after { content: ""; position: absolute; inset-inline: 0; bottom: -1px; height: 1px; background: linear-gradient(90deg, transparent, var(--el-gold), transparent); opacity: .6; pointer-events: none; }
+.site-shell .brand-text b { font-weight: 700; }
+
+/* ---------- Ornaments ---------- */
+.site-shell .ornament-divider { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; color: var(--el-gold); }
+.site-shell .od-line { display: block; height: 1px; width: clamp(36px, 8vw, 84px); background: linear-gradient(90deg, transparent, currentColor); }
+.site-shell .od-line:last-child { background: linear-gradient(270deg, transparent, currentColor); }
+.site-shell .girih-star { flex: none; }
+.site-shell .section-head h2:after { display: none; }
+.site-shell .section-head h2 { color: var(--green-900); font-size: clamp(1.9rem, 3.8vw, 3.1rem); }
+.site-shell .section-head > p { max-width: 40rem; }
+.site-shell .section { position: relative; overflow-x: clip; padding-block: clamp(72px, 9vw, 128px); }
+.site-shell .section > .container { position: relative; z-index: 1; }
+.site-shell .section.tone-ivory { background: var(--el-s1); }
+.site-shell .section.tone-mist,
+.site-shell .section.tone-sand { background: var(--el-s2); }
+:root[data-theme="dark"] .site-shell .section.tone-sand { background: #13231d; }
+:root[data-theme="dark"] .site-shell .section.tone-ivory { background: #0e1b16; }
+.site-shell #features:after,
+.site-shell #about:after,
+.site-shell #modules:after,
+.site-shell #journey:after {
+  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background: var(--el-lattice) 0 0 / 80px 80px; opacity: .55;
+  -webkit-mask-image: linear-gradient(180deg, #000, transparent 62%); mask-image: linear-gradient(180deg, #000, transparent 62%);
+}
+
+/* Dark emerald sections (Programs, Audience) */
+.site-shell .section.tone-emerald {
+  color: #e6eee6;
+  background:
+    radial-gradient(ellipse 60% 55% at 88% 0, rgba(226, 203, 150, .16), transparent 62%),
+    radial-gradient(ellipse 50% 60% at 0 100%, rgba(20, 97, 76, .5), transparent 70%),
+    linear-gradient(170deg, var(--el-em-950), var(--el-em-900) 58%, var(--el-em-800));
+}
+.site-shell .section.tone-emerald:after { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; background: var(--el-lattice-gold) 0 0 / 96px 96px; opacity: .22; -webkit-mask-image: linear-gradient(200deg, #000, transparent 65%); mask-image: linear-gradient(200deg, #000, transparent 65%); }
+.site-shell .section.tone-emerald .section-head h2 { color: #f7efd9; }
+.site-shell .section.tone-emerald .section-head > p { color: #c9d9cf; }
+.site-shell .section.tone-emerald .ornament-divider { color: var(--el-gold-soft); }
+.site-shell .section.tone-emerald .note { color: #c9d9cf; border-color: var(--el-gold-soft); }
+:root[data-theme="dark"] .site-shell .section.tone-emerald .section-head h2 { color: #f7efd9; }
+:root[data-theme="dark"] .site-shell .section.tone-emerald .section-head > p { color: #c9d9cf; }
+
+/* ---------- Hero: the mihrab ---------- */
+.site-shell .elite-hero {
+  position: relative; isolation: isolate; overflow: hidden; color: #fff;
+  background:
+    radial-gradient(ellipse 55% 60% at 78% 36%, rgba(226, 203, 150, .2), transparent 62%),
+    radial-gradient(ellipse 50% 60% at 4% 100%, rgba(20, 97, 76, .6), transparent 70%),
+    linear-gradient(165deg, var(--el-em-950) 0%, var(--el-em-900) 50%, var(--el-em-800) 100%);
+}
+.site-shell .elite-hero:before { background: var(--el-lattice-gold) 0 0 / 96px 96px; opacity: .5; -webkit-mask-image: linear-gradient(to left, #000, transparent 78%); mask-image: linear-gradient(to left, #000, transparent 78%); }
+.site-shell .elite-hero:after { animation: none; border-color: rgba(226, 203, 150, .16); }
+.site-shell .elite-hero-lattice { position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(circle at 50% 120%, rgba(226, 203, 150, .1), transparent 55%); }
+.site-shell .elite-hero .hero-grid { padding-bottom: clamp(36px, 4vw, 56px); }
+.site-shell .elite-hero .hero-tag { display: inline-flex; align-items: center; gap: 10px; padding: 8px 18px; border: 1px solid rgba(226, 203, 150, .5); border-radius: 999px; background: rgba(226, 203, 150, .08); color: var(--el-gold-soft); font-weight: 500; }
+.site-shell .elite-hero .hero-tag:before { content: ""; width: 7px; height: 7px; flex: none; transform: rotate(45deg); background: var(--el-gold-soft); }
+.site-shell .elite-hero h1 { max-width: 13ch; font-weight: 700; font-size: clamp(2.4rem, 5.2vw, 4.4rem); line-height: 1.35; text-shadow: 0 10px 40px rgba(0, 0, 0, .35); }
+.site-shell .elite-hero .hero-lead { color: #d8e6dc; }
+.site-shell .elite-hero .btn-gold { background: linear-gradient(135deg, #ecd9a6, #b99a62); color: #123d30; box-shadow: 0 12px 30px rgba(0, 0, 0, .22); }
+.site-shell .elite-hero .hero-edge { display: block; width: 100%; height: 28px; margin-top: 8px; color: var(--el-s1); }
+:root[data-theme="dark"] .site-shell .elite-hero .hero-edge { color: #0e1b16; }
+
+.site-shell .mihrab-stage { position: relative; isolation: isolate; width: 100%; max-width: 640px; margin-inline: auto; padding: 24px 24px 0; }
+.site-shell .mihrab-stage:before {
+  content: ""; position: absolute; z-index: -1; inset: 0 0 56px;
+  border: 1.5px solid rgba(226, 203, 150, .75);
+  border-radius: 50% 50% 30px 30px / 34% 34% 30px 30px;
+  background: linear-gradient(180deg, rgba(226, 203, 150, .14), rgba(255, 255, 255, .02));
+  box-shadow: 0 0 0 8px rgba(226, 203, 150, .06), inset 0 0 60px rgba(226, 203, 150, .12);
+}
+.site-shell .mihrab-stage:after { content: ""; position: absolute; z-index: -1; inset: 12px 12px 68px; border: 1px solid rgba(226, 203, 150, .35); border-radius: 50% 50% 22px 22px / 33% 33% 22px 22px; }
+.site-shell .mihrab-halo { position: absolute; z-index: -2; inset: -14% -14% 0; pointer-events: none; background: radial-gradient(ellipse 50% 46% at 50% 38%, rgba(226, 203, 150, .32), transparent 70%); }
+.site-shell .mihrab-crown { position: absolute; z-index: 3; top: -30px; left: 50%; transform: translateX(-50%); width: 96px; height: auto; color: var(--el-gold-soft); filter: drop-shadow(0 4px 14px rgba(226, 203, 150, .35)); }
+.site-shell .elite-hero .circle-scene { max-width: none; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; filter: none; }
+.site-shell .elite-hero .circle-scene:before,
+.site-shell .elite-hero .circle-scene:after { display: none; }
+.site-shell .elite-hero .circle-art { border-radius: 50% 50% 18px 18px / 31% 31% 18px 18px; animation: none !important; }
+.site-shell .elite-hero .scene-caption { padding-block: 14px 6px; }
+.site-shell .elite-hero .scene-stamp { top: auto; bottom: 64px; inset-inline-start: auto; left: 50%; transform: translateX(-50%); animation: none !important; white-space: nowrap; }
+.site-shell .elite-hero .intro-student,
+.site-shell .elite-hero .intro-teacher { animation: none !important; }
+
+/* ---------- Showcase (dashboard preview) ---------- */
+.site-shell .premium-showcase { background: var(--el-s1); }
+.site-shell .premium-showcase:before { background: var(--el-lattice) 0 0 / 80px 80px; opacity: .5; }
+.site-shell .showcase-intro h2,
+.site-shell .showcase-copy h3,
+.site-shell .roles-heading h3 { font-family: var(--el-head); }
+.site-shell .dashboard-preview { border-radius: 30px; border-color: color-mix(in srgb, var(--el-gold) 40%, #dce5d9); }
+.site-shell .role-card-icon { width: 44px; height: 54px; border-radius: 999px 999px 10px 10px; border: 1.5px solid var(--el-gold); background: linear-gradient(180deg, rgba(185, 154, 98, .18), transparent); }
+.site-shell .role-showcase-card { border-radius: 22px; }
+.site-shell .dash-verse p { font-family: var(--el-verse); }
+
+/* ---------- Verses: Arabic always shown; English translation only in EN mode ---------- */
+.site-shell .verse-ar { font-family: var(--el-verse); font-weight: 400; }
+.site-shell .verse-tr { font-family: var(--el-body); }
+:root[lang="ar"] .site-shell .verse-tr { display: none; }
+.site-shell .dash-verse .verse-tr { margin-top: 2px; color: #6d8174; font-size: .66rem; line-height: 1.6; }
+:root[data-theme="dark"] .site-shell .dash-verse .verse-tr { color: #a3b4a7; }
+
+/* ---------- About: arch icons, staggered missions, verse niche ---------- */
+.site-shell .mission-grid { align-items: start; gap: clamp(22px, 3vw, 40px); }
+.site-shell .mission-card { display: block; padding: clamp(28px, 3.4vw, 44px); border-radius: 28px; border: 1px solid color-mix(in srgb, var(--el-gold) 35%, var(--line)); background: linear-gradient(160deg, var(--white), color-mix(in srgb, var(--el-s2) 70%, var(--white))); }
+.site-shell .mission-card:nth-child(2) { margin-top: clamp(0px, 5vw, 64px); }
+.site-shell .mission-card .mission-icon { width: 68px; height: 82px; margin-bottom: 20px; border: 1.5px solid var(--el-gold); border-radius: 999px 999px 14px 14px; background: linear-gradient(180deg, rgba(185, 154, 98, .2), transparent); color: var(--green-700); animation: none !important; }
+.site-shell .mission-card h3 { font-size: 1.4rem; }
+.site-shell .mission-card p { margin-top: 12px; }
+.site-shell .mission-verse {
+  display: grid; justify-items: center; gap: 8px; margin-top: clamp(40px, 5vw, 72px);
+  padding: clamp(34px, 4vw, 56px) clamp(20px, 4vw, 48px); text-align: center; color: var(--green-900);
+  border: 1.5px solid color-mix(in srgb, var(--el-gold) 55%, transparent);
+  border-radius: 50% 50% 22px 22px / 90px 90px 22px 22px;
+  background: linear-gradient(180deg, rgba(185, 154, 98, .16), rgba(185, 154, 98, .03));
+}
+.site-shell .mission-verse .verse-star { color: var(--el-gold); }
+.site-shell .mission-verse .verse-ar { margin: 0; font-size: clamp(1.7rem, 3.4vw, 2.6rem); line-height: 2; }
+.site-shell .mission-verse .verse-tr { margin: 0; color: var(--muted); font-size: .98rem; font-style: italic; }
+.site-shell .mission-verse figcaption { color: var(--el-gold-deep); font-size: .85rem; font-weight: 600; }
+:root[data-theme="dark"] .site-shell .mission-verse figcaption { color: var(--el-gold-soft); }
+
+/* ---------- Features: bento of mihrab tiles ---------- */
+.site-shell .features-bento { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(14px, 1.8vw, 22px); }
+.site-shell .feature-tile { position: relative; display: flex; flex-direction: column; gap: 6px; overflow: hidden; padding: clamp(24px, 2.6vw, 36px); border: 1px solid color-mix(in srgb, var(--el-gold) 30%, var(--line)); border-radius: 26px; background: var(--white); box-shadow: 0 14px 40px rgba(7, 58, 46, .07); transition: transform .45s var(--el-ease), box-shadow .45s var(--el-ease), border-color .3s; }
+.site-shell .feature-tile:hover { transform: translateY(-6px); border-color: var(--el-gold); box-shadow: 0 26px 56px rgba(7, 58, 46, .14); }
+.site-shell .feature-tile .tile-arch { display: grid; place-items: center; width: 56px; height: 68px; border: 1.5px solid var(--el-gold); border-radius: 999px 999px 12px 12px; background: linear-gradient(180deg, rgba(185, 154, 98, .2), transparent); color: var(--green-700); transition: transform .4s var(--el-ease), box-shadow .4s; }
+.site-shell .feature-tile:hover .tile-arch { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(185, 154, 98, .3); }
+.site-shell .feature-tile .tile-index { position: absolute; top: 16px; inset-inline-end: 22px; font-size: 2.1rem; font-weight: 700; line-height: 1; color: transparent; -webkit-text-stroke: 1px color-mix(in srgb, var(--el-gold) 70%, transparent); }
+.site-shell .feature-tile h3 { margin-top: 18px; font-size: 1.25rem; }
+.site-shell .feature-tile p { color: var(--muted); line-height: 2; }
+.site-shell .feature-tile:nth-child(1) { grid-column: span 3; grid-row: span 2; justify-content: flex-end; min-height: 380px; border-color: rgba(226, 203, 150, .4); color: #fff; background: radial-gradient(ellipse 80% 60% at 80% 0, rgba(226, 203, 150, .22), transparent 65%), linear-gradient(165deg, var(--el-em-900), var(--el-em-800)); }
+.site-shell .feature-tile:nth-child(1):after { content: ""; position: absolute; inset-inline-end: -50px; top: -50px; width: 230px; height: 290px; border: 1.5px solid rgba(226, 203, 150, .28); border-radius: 50% 50% 0 0 / 40% 40% 0 0; box-shadow: 0 0 0 16px rgba(226, 203, 150, .05); pointer-events: none; }
+.site-shell .feature-tile:nth-child(1) h3 { color: #fff; font-size: clamp(1.5rem, 2.4vw, 2rem); }
+.site-shell .feature-tile:nth-child(1) p { color: #cfe0d6; }
+.site-shell .feature-tile:nth-child(1) .tile-arch { color: var(--el-gold-soft); border-color: var(--el-gold-soft); }
+.site-shell .feature-tile:nth-child(2),
+.site-shell .feature-tile:nth-child(3) { grid-column: span 3; }
+.site-shell .feature-tile:nth-child(n+4) { grid-column: span 2; }
+
+/* ---------- Programs: a path of numbered stations ---------- */
+.site-shell .program-path { --gap-col: clamp(48px, 8vw, 120px); position: relative; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gap-col); row-gap: clamp(18px, 2.4vw, 30px); }
+.site-shell .program-path:before { content: ""; position: absolute; inset-block: 12px; inset-inline-start: 50%; border-inline-start: 1.5px dashed rgba(226, 203, 150, .4); }
+.site-shell .program-node { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 6px 18px; padding: clamp(22px, 2.6vw, 32px); border: 1px solid rgba(226, 203, 150, .28); border-radius: 24px; background: linear-gradient(150deg, rgba(255, 255, 255, .08), rgba(255, 255, 255, .02)); transition: transform .4s var(--el-ease), border-color .3s, background .3s; }
+.site-shell .program-node:hover { transform: translateY(-4px); border-color: rgba(226, 203, 150, .7); background: linear-gradient(150deg, rgba(255, 255, 255, .12), rgba(255, 255, 255, .03)); }
+.site-shell .program-node:nth-child(even) { margin-top: clamp(28px, 4vw, 56px); }
+.site-shell .program-node:before { content: ""; position: absolute; top: 34px; width: 14px; height: 14px; border-radius: 50%; background: var(--el-gold); box-shadow: 0 0 0 5px rgba(226, 203, 150, .18); }
+.site-shell .program-node:nth-child(odd):before { inset-inline-end: calc(var(--gap-col) / -2 - 7px); }
+.site-shell .program-node:nth-child(even):before { inset-inline-start: calc(var(--gap-col) / -2 - 7px); }
+.site-shell .program-num { position: absolute; top: 10px; inset-inline-end: 18px; font-size: 2.4rem; font-weight: 700; line-height: 1; color: transparent; -webkit-text-stroke: 1px rgba(226, 203, 150, .5); }
+.site-shell .program-icon { display: grid; place-items: center; width: 52px; height: 62px; border: 1.5px solid var(--el-gold); border-radius: 999px 999px 10px 10px; background: rgba(226, 203, 150, .1); color: var(--el-gold-soft); }
+.site-shell .program-node small { display: block; color: var(--el-gold-soft); font-size: .8rem; font-weight: 700; }
+.site-shell .program-node h3 { margin: 2px 0 6px; color: #fff; }
+.site-shell .program-node p { color: #cddbd2; font-size: .95rem; }
+
+/* ---------- Modules: numbered ledger ---------- */
+.site-shell .modules-ledger { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; overflow: hidden; border: 1px solid color-mix(in srgb, var(--el-gold) 45%, var(--line)); border-radius: 26px; background: color-mix(in srgb, var(--white) 70%, transparent); }
+.site-shell .module-row { position: relative; padding: clamp(22px, 2.4vw, 34px) clamp(16px, 1.8vw, 26px); border-inline-end: 1px solid color-mix(in srgb, var(--el-gold) 40%, var(--line)); border-bottom: 1px solid color-mix(in srgb, var(--el-gold) 40%, var(--line)); margin-inline-end: -1px; margin-block-end: -1px; transition: background .3s; }
+.site-shell .module-row:hover { background: color-mix(in srgb, var(--el-gold) 10%, transparent); }
+.site-shell .module-num { display: block; margin-bottom: 14px; font-size: clamp(2.2rem, 3.4vw, 3.2rem); font-weight: 700; line-height: 1; color: transparent; -webkit-text-stroke: 1.2px var(--el-gold); }
+.site-shell .module-row > svg { color: var(--el-gold-deep); }
+.site-shell .module-row h3 { margin: 12px 0 4px; font-size: 1.05rem; }
+.site-shell .module-row p { color: var(--muted); font-size: .92rem; }
+:root[data-theme="dark"] .site-shell .module-row > svg { color: var(--el-gold-soft); }
+
+/* ---------- Audience: arched role cards ---------- */
+.site-shell .audience-arches { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(18px, 2.4vw, 32px); }
+.site-shell .audience-arch { position: relative; text-align: center; padding: clamp(78px, 7vw, 100px) clamp(20px, 2.4vw, 32px) clamp(26px, 3vw, 38px); border: 1.5px solid rgba(226, 203, 150, .5); border-radius: 50% 50% 26px 26px / 120px 120px 26px 26px; background: linear-gradient(180deg, rgba(226, 203, 150, .16), rgba(255, 255, 255, .03) 55%); transition: transform .45s var(--el-ease), border-color .3s, box-shadow .45s; }
+.site-shell .audience-arch:before { content: ""; position: absolute; inset: 8px; border: 1px solid rgba(226, 203, 150, .22); border-radius: 50% 50% 20px 20px / 112px 112px 20px 20px; pointer-events: none; }
+.site-shell .audience-arch:hover { transform: translateY(-6px); border-color: var(--el-gold-soft); box-shadow: 0 24px 50px rgba(0, 0, 0, .28); }
+.site-shell .audience-icon { position: absolute; top: 36px; inset-inline: 0; margin-inline: auto; display: grid; place-items: center; width: 60px; height: 60px; border-radius: 50%; background: var(--el-gold); color: var(--el-em-900); box-shadow: 0 0 0 8px rgba(226, 203, 150, .16); }
+.site-shell .audience-arch h3 { color: #fff; }
+.site-shell .audience-arch p { margin-top: 6px; color: #cddbd2; font-size: .95rem; }
+
+/* ---------- Journey ---------- */
+.site-shell .journey-card { border-radius: 50% 50% 28px 28px / 70px 70px 28px 28px; background: var(--white); }
+.site-shell .journey-image { padding-top: 26px; }
+.site-shell .journey-number { background: var(--el-em-900); border-color: var(--el-gold-soft); color: var(--el-gold-soft); font-family: var(--el-head); }
+.site-shell .journey-art,
+.site-shell .testimonial-quote { animation: none !important; }
+.site-shell .journey-copy h3 { font-size: 1.25rem; }
+
+/* ---------- Testimonials ---------- */
+.site-shell .testimonial-grid { grid-template-columns: 1.25fr 1fr 1fr; }
+.site-shell .testimonial-card { border-radius: 26px; }
+.site-shell .testimonial-card:first-child { color: #fff; border-color: rgba(226, 203, 150, .4); background: radial-gradient(ellipse 80% 60% at 90% 0, rgba(226, 203, 150, .2), transparent 65%), linear-gradient(165deg, var(--el-em-900), var(--el-em-800)); }
+.site-shell .testimonial-card:first-child h3 { color: #fff; }
+.site-shell .testimonial-card:first-child p { color: #d2e0d7; }
+.site-shell .testimonial-card:first-child .testimonial-role { color: var(--el-gold-soft); }
+.site-shell .testimonial-card:first-child .testimonial-quote { background: rgba(226, 203, 150, .16); color: var(--el-gold-soft); }
+
+/* ---------- Parents panel ---------- */
+.site-shell .student { border-radius: 28px; border-color: color-mix(in srgb, var(--el-gold) 40%, var(--line)); }
+
+/* ---------- FAQ ---------- */
+.site-shell .faq-layout { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(28px, 6vw, 88px); align-items: start; }
+.site-shell .faq-head { position: sticky; top: 112px; margin-bottom: 0; }
+.site-shell .faq-layout .faq { max-width: none; border-top: 0; }
+.site-shell .faq-item { margin-bottom: 12px; padding-inline: 6px; overflow: hidden; border: 1px solid color-mix(in srgb, var(--el-gold) 28%, var(--line)); border-radius: 20px; background: var(--white); transition: border-color .3s, box-shadow .3s; }
+.site-shell .faq-item.on { border-color: var(--el-gold); box-shadow: 0 16px 40px rgba(7, 58, 46, .09); }
+.site-shell .faq-item button { padding: 20px 18px; }
+.site-shell .faq-panel p { padding: 0 18px 22px; }
+.site-shell .faq-mark { margin-top: 26px; font-family: var(--el-head); }
+
+/* ---------- Full feature catalogue (all 40 points stay visible on every device) ---------- */
+.site-shell .feature-catalog:before { background: radial-gradient(ellipse at 50% 0, rgba(185, 154, 98, .22), transparent 70%); }
+.site-shell .feature-catalog-kicker { background: color-mix(in srgb, var(--el-gold) 10%, transparent); }
+.site-shell .catalog-card { border-radius: 26px; border-color: color-mix(in srgb, var(--el-gold) 30%, var(--line)); }
+.site-shell .catalog-card:after { inset-block: auto; inset-inline: 0; bottom: 0; width: auto; height: 3px; background: linear-gradient(90deg, var(--el-gold), transparent); }
+.site-shell .catalog-icon { width: 46px; height: 58px; border: 1.5px solid var(--el-gold); border-radius: 999px 999px 12px 12px; background: linear-gradient(180deg, rgba(185, 154, 98, .2), transparent); }
+.site-shell .catalog-number { font-size: 2.2rem; color: transparent; -webkit-text-stroke: 1px color-mix(in srgb, var(--el-gold) 75%, transparent); }
+.site-shell .catalog-card h3 { font-size: clamp(1.1rem, 1.7vw, 1.35rem); }
+
+/* ---------- Contact & footer ---------- */
+.site-shell .contact { position: relative; overflow: hidden; background: radial-gradient(ellipse 50% 70% at 12% 0, rgba(20, 97, 76, .6), transparent 60%), linear-gradient(160deg, var(--el-em-950), var(--el-em-900) 60%, var(--el-em-800)); }
+.site-shell .contact:before { content: ""; position: absolute; inset: 0; pointer-events: none; background: var(--el-lattice-gold) 0 0 / 96px 96px; opacity: .22; -webkit-mask-image: linear-gradient(200deg, #000, transparent 60%); mask-image: linear-gradient(200deg, #000, transparent 60%); }
+.site-shell .contact .container { position: relative; }
+.site-shell .contact h2 { color: #f7efd9; }
+.site-shell .form { border-radius: 28px; border-block-start-color: var(--el-gold); }
+.site-shell .footer { background: var(--el-em-950); box-shadow: inset 0 1px 0 rgba(226, 203, 150, .35); }
+
+/* ---------- Dark theme refinements ---------- */
+:root[data-theme="dark"] .site-shell .mission-card,
+:root[data-theme="dark"] .site-shell .feature-tile:not(:nth-child(1)),
+:root[data-theme="dark"] .site-shell .faq-item,
+:root[data-theme="dark"] .site-shell .journey-card { background: #172820; border-color: #354b3f; }
+:root[data-theme="dark"] .site-shell .feature-tile .tile-arch,
+:root[data-theme="dark"] .site-shell .mission-card .mission-icon,
+:root[data-theme="dark"] .site-shell .catalog-icon { color: var(--el-gold-soft); }
+:root[data-theme="dark"] .site-shell .modules-ledger { background: rgba(255, 255, 255, .02); }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1020px) {
+  .site-shell .features-bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .site-shell .feature-tile:nth-child(n) { grid-column: span 1; grid-row: auto; }
+  .site-shell .feature-tile:nth-child(1) { grid-column: span 2; min-height: 300px; }
+  .site-shell .modules-ledger { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .site-shell .audience-arches { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .site-shell .testimonial-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .site-shell .testimonial-card:first-child { grid-column: span 2; }
+}
+@media (max-width: 900px) {
+  .site-shell .ornament-divider { justify-content: center; }
+  .site-shell .mihrab-stage { max-width: 560px; }
+  .site-shell .faq-layout { grid-template-columns: minmax(0, 1fr); }
+  .site-shell .faq-head { position: static; }
+  .site-shell .mission-card:nth-child(2) { margin-top: 0; }
+}
+@media (max-width: 760px) {
+  .site-shell .program-path { grid-template-columns: minmax(0, 1fr); }
+  .site-shell .program-path:before { inset-inline-start: 7px; }
+  .site-shell .program-node,
+  .site-shell .program-node:nth-child(even) { margin-top: 0; margin-inline-start: 34px; }
+  .site-shell .program-node:nth-child(n):before { inset-inline-start: -34px; inset-inline-end: auto; }
+  .site-shell .journey-card { border-radius: 50% 50% 24px 24px / 50px 50px 24px 24px; }
+}
+@media (max-width: 600px) {
+  .site-shell .mihrab-stage { padding: 20px 14px 0; }
+  .site-shell .mihrab-stage:before { inset: 0 0 48px; border-radius: 50% 50% 22px 22px / 30% 30% 22px 22px; }
+  .site-shell .mihrab-stage:after { inset: 8px 8px 56px; }
+  .site-shell .mihrab-crown { width: 72px; top: -22px; }
+  .site-shell .elite-hero .scene-stamp { bottom: 54px; }
+  .site-shell .features-bento,
+  .site-shell .modules-ledger,
+  .site-shell .audience-arches,
+  .site-shell .testimonial-grid { grid-template-columns: minmax(0, 1fr); }
+  .site-shell .feature-tile:nth-child(n),
+  .site-shell .testimonial-card:first-child { grid-column: auto; }
+  .site-shell .feature-tile:nth-child(1) { min-height: 0; }
+  .site-shell .module-row { margin-inline-end: 0; }
+  .site-shell .mission-verse { border-radius: 50% 50% 20px 20px / 70px 70px 20px 20px; }
+}
+
+/* ---------- Motion safety ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .site-shell .feature-tile,
+  .site-shell .program-node,
+  .site-shell .audience-arch,
+  .site-shell .tile-arch { transition: none !important; }
+  .site-shell .feature-tile:hover,
+  .site-shell .program-node:hover,
+  .site-shell .audience-arch:hover { transform: none; }
+}

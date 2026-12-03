@@ -1,10 +1,11 @@
 import { useCallback, useEffect, useState } from 'react'
 import { MotionConfig } from 'framer-motion'
 import Header from './components/Header'
-import Hero from './components/Hero'
+import EliteHero from './components/EliteHero'
 import Footer from './components/Footer'
 import Privacy from './components/Privacy'
-import { About, Audience, Contact, Faq, Features, Journey, Modules, Parents, Programs, Testimonials } from './components/Sections'
+import { Contact, Journey, Parents } from './components/Sections'
+import { About, Audience, Faq, Features, Modules, Programs, Testimonials } from './components/EliteSections'
 import RoleExperiences from './components/RoleExperiences'
 import Intro from './components/Intro'
 import PremiumShowcase from './components/PremiumShowcase'
@@ -92,7 +93,7 @@ export default function App() {
           <Header theme={theme} onToggleTheme={toggleTheme} language={language} onToggleLanguage={toggleLanguage} />
           {privacy ? <Privacy /> : (
             <main>
-              <Hero />
+              <EliteHero />
               <PremiumShowcase language={language} />
               <About />
               <Features />
