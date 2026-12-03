@@ -10,7 +10,7 @@ export default function AICompanion({ language }: Props) {
     { icon: LibraryBig, title: 'For every visitor', text: 'Explore reliable Islamic knowledge sources through a clear, conversational experience.' },
   ] : [
     { icon: GraduationCap, title: 'للطلاب والحفاظ', text: 'فهم المسائل، ودعم رحلة الحفظ والمراجعة، والوصول إلى مراجع تعليمية منتقاة بعناية.' },
-    { icon: BookOpenCheck, title: 'للمعلمين والشيوخ', text: 'الوصول إلى الكتب والمراجع العلمية ومصادر الفتاوى المراجعة بما يدعم التعليم والإرشاد.' },
+    { icon: BookOpenCheck, title: 'للمعلمين والمشايخ', text: 'الوصول إلى الكتب والمراجع العلمية ومصادر الفتاوى المراجعة بما يدعم التعليم والإرشاد.' },
     { icon: LibraryBig, title: 'لكل من يتصفح التطبيق', text: 'استكشاف مصادر المعرفة الإسلامية الموثوقة من خلال تجربة حوارية سهلة وواضحة.' },
   ]
   return (
