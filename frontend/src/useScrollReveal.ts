@@ -25,6 +25,18 @@ const TARGETS = [
   '.testimonial-card',
   '.faq-item',
   '.contact-grid > *',
+  '.premium-showcase .showcase-intro',
+  '.showcase-copy > *',
+  '.dashboard-preview',
+  '.dash-metric',
+  '.role-showcase-card',
+  '.feature-tile',
+  '.catalog-card',
+  '.program-node',
+  '.module-row',
+  '.audience-arch',
+  '.roles-showcase',
+  '.feature-band > *',
 ].join(',')
 
 const EASE: [number, number, number, number] = [0.16, 0.78, 0.22, 1]
