@@ -1,3 +1,4 @@
+// Arabic role terminology consistently uses ولي الأمر.
 export type Language = 'ar' | 'en'
 
 const translations: Record<string, string> = {
