@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { ArrowLeft } from 'lucide-react'
+import { OrnamentDivider } from './Ornaments'
 
 /** رمز تسميع: محراب يضم مصحفاً مفتوحاً، وفوقه موجة صوتية ترمز إلى التلاوة والتسميع. */
 export function Mark({ size = 44 }: { size?: number }) {
@@ -34,12 +35,13 @@ export function LinkButton({ href, variant = 'primary', children, arrow = true, 
 }
 
 export function Section({ id, tone = 'ivory', title, text, children }: {
-  id: string; tone?: 'ivory' | 'mist'; title: string; text?: string; children: ReactNode
+  id: string; tone?: 'ivory' | 'mist' | 'sand' | 'emerald'; title: string; text?: string; children: ReactNode
 }) {
   return (
     <section id={id} className={`section tone-${tone}`} aria-labelledby={`${id}-title`}>
       <div className="container">
         <header className="section-head">
+          <OrnamentDivider />
           <h2 id={`${id}-title`}>{title}</h2>
           {text && <p>{text}</p>}
         </header>

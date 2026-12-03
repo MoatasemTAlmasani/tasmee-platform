@@ -7,6 +7,7 @@ import './redesign.css'
 import './spiritual-atmosphere.css'
 import './premium-interactions.css'
 import './feature-catalog.css'
+import './elite.css'
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode><App /></React.StrictMode>,
