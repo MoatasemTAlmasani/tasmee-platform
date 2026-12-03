@@ -301,7 +301,6 @@ const translations: Record<string, string> = {
   "الإدارة": "Administration",
   "المعلم": "Teacher",
   "الطالب": "Student",
-  "ولي الأمر": "Parents / Guardians",
   "الرسوم التوضيحية في هذا القسم تعرض شخصيات ذكور فقط، وتمثل مشاهد تعليمية افتراضية.": "The illustrations in this section feature male characters only and depict fictional learning scenes.",
   "رسم توضيحي لأحد المشايخ وهو يدخل المسجد ويجلس، ثم يدخل الطلاب ويجلسون حوله في حلقة دائرية": "Illustration of a circle teacher entering the mosque and taking his seat, followed by students joining him in a circle",
   "الاسم": "Name",
