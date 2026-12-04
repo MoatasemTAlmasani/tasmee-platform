@@ -100,6 +100,8 @@
 .site-shell .ai-card { padding:26px; border-radius:21px; }
 .site-shell .ai-card > span { display:grid; place-items:center; }
 .site-shell .ai-card h3 { margin-top:18px; }
+/* Light AI audience cards use ivory surfaces: keep their headings dark and readable. */
+.site-shell .ai-companion .ai-card h3 { color:var(--premium-ink); }
 .site-shell .role-showcase-card { border-radius:22px; box-shadow:0 12px 32px rgba(8,48,37,.08); }
 .site-shell .role-showcase-card small { color:#9b7c49; }
 .site-shell .role-card-icon { box-shadow:0 10px 22px rgba(11,64,52,.15); }
