@@ -2,7 +2,7 @@ import { useRef } from 'react'
 import { motion, useReducedMotion, useScroll, useTransform, type Variants } from 'framer-motion'
 import { CheckCircle2 } from 'lucide-react'
 import { LinkButton } from './ui'
-import { QuranCircleScene } from './Hero'
+import WelcomeTyper from './WelcomeTyper'
 import { ArchEdge, MihrabCrown } from './Ornaments'
 
 const EASE: [number, number, number, number] = [0.16, 0.78, 0.22, 1]
@@ -25,10 +25,10 @@ const valueVariants: Variants = {
 }
 
 /**
- * The Mihrab & Light hero: the existing Quran-circle scene (QuranCircleScene, shared with the intro and
- * left unchanged) is set inside a gold mihrab arch with a soft halo and slow rays of light.
- * Copy and CTAs are identical to the previous hero. Motion is entrance-only plus a light scroll parallax;
- * the only loops are the slow rays/halo (GPU transform/opacity, disabled for reduced motion in CSS).
+ * The Mihrab & Light hero: a gold mihrab arch with a soft halo and slow rays of light. Inside the arch the
+ * welcome line is typed letter by letter (WelcomeTyper). The Quran-circle scene is still used by the intro.
+ * Motion is entrance-only plus a light scroll parallax; the only loops are the slow rays/halo
+ * (GPU transform/opacity, disabled for reduced motion in CSS).
  */
 export default function EliteHero() {
   const ref = useRef<HTMLElement>(null)
@@ -71,11 +71,7 @@ export default function EliteHero() {
           <span className="mihrab-rays" aria-hidden="true" />
           <motion.span className="mihrab-halo" aria-hidden="true" style={reduceMotion ? undefined : { scale: haloScale }} />
           <MihrabCrown />
-          <QuranCircleScene
-            initial={{ opacity: 0, scale: 0.97 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 1.1, delay: 0.4, ease: EASE }}
-          />
+          <WelcomeTyper />
         </motion.div>
       </div>
       <motion.div

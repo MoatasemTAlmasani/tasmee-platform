@@ -1,0 +1,33 @@
+/* =====================================================================
+   TASMEE’ — Welcome typer inside the hero mihrab arch (replaces the Quran-circle scene there).
+   Imported LAST.
+   ===================================================================== */
+.site-shell .welcome-typer {
+  position: relative; z-index: 1; display: grid; place-items: center;
+  min-height: clamp(320px, 36vw, 460px);
+  padding: clamp(34px, 5vw, 60px) clamp(24px, 4vw, 52px);
+  text-align: center;
+  border: 1px solid rgba(226, 203, 150, .38);
+  border-radius: 999px 999px 28px 28px;
+  background: linear-gradient(180deg, rgba(226, 203, 150, .12), rgba(226, 203, 150, .02) 70%);
+  box-shadow: inset 0 0 70px rgba(226, 203, 150, .08), 0 30px 70px -32px rgba(0, 0, 0, .5);
+}
+.site-shell .welcome-typer::before {
+  content: ""; position: absolute; inset: 12px; pointer-events: none;
+  border: 1px solid rgba(226, 203, 150, .18); border-radius: inherit;
+}
+.site-shell .welcome-typer-text {
+  position: relative; margin: 0; max-width: 100%; text-align: start;
+  font-family: 'Amiri', 'Alexandria', serif; font-weight: 700;
+  font-size: clamp(1.9rem, 3.7vw, 3.1rem); line-height: 1.75;
+  color: #f1e3bd; text-shadow: 0 0 32px rgba(226, 203, 150, .4);
+}
+.site-shell .welcome-typer-text[lang="en"] {
+  font-family: 'Alexandria', system-ui, sans-serif; font-weight: 600;
+  font-size: clamp(1.6rem, 3.2vw, 2.6rem); line-height: 1.5;
+}
+.site-shell .welcome-ghost { visibility: hidden; }
+.site-shell .welcome-live { position: absolute; inset: 0; text-align: start; }
+@media (max-width: 600px) {
+  .site-shell .welcome-typer { min-height: 260px; border-radius: 200px 200px 24px 24px; }
+}
