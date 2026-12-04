@@ -4,13 +4,12 @@ import Header from './components/Header'
 import EliteHero from './components/EliteHero'
 import Footer from './components/Footer'
 import Privacy from './components/Privacy'
-import { Contact, Journey, Parents } from './components/Sections'
-import { About, Audience, Faq, Features, Modules, Programs, Testimonials } from './components/EliteSections'
+import { Contact, Journey } from './components/Sections'
+import { About, Faq } from './components/EliteSections'
 import RoleExperiences from './components/RoleExperiences'
 import Intro from './components/Intro'
 import PremiumShowcase from './components/PremiumShowcase'
 import FeatureCatalog from './components/FeatureCatalog'
-import AICompanion from './components/AICompanion'
 import { applyLanguage, type Language } from './i18n'
 import { useScrollReveal } from './useScrollReveal'
 
@@ -97,15 +96,8 @@ export default function App() {
               <PremiumShowcase language={language} />
               <About language={language} />
               <Journey />
-              <Features />
               <FeatureCatalog language={language} />
-              <Audience />
               <RoleExperiences />
-              <Programs />
-              <Parents />
-              <Modules />
-              <AICompanion language={language} />
-              <Testimonials />
               <Faq />
               <Contact />
             </main>
