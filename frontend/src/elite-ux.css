@@ -174,3 +174,51 @@
 .site-shell .spiritual-atmosphere:before { animation: none; }
 .site-shell .mission-verse { animation: none; background-image: none; }
 .site-shell :is(.section .card, .mission-card, .journey-card, .testimonial-card, .experience-card, .role-showcase-card) { will-change: auto; }
+
+
+/* Mobile role cards: keep the icon in normal flow so it can never cover its heading. */
+@media (max-width: 760px) {
+  .site-shell .audience-arch {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    min-height: 0;
+    padding: 30px 22px 28px;
+    border-radius: 28px;
+    text-align: center;
+  }
+
+  .site-shell .audience-arch::before {
+    border-radius: 22px;
+  }
+
+  .site-shell .audience-icon {
+    position: relative;
+    inset: auto;
+    top: auto;
+    flex: 0 0 60px;
+    margin: 0 auto 20px;
+    z-index: 1;
+  }
+
+  .site-shell .audience-arch h3 {
+    position: relative;
+    z-index: 1;
+    margin: 0;
+    color: #fff;
+    font-size: 1.12rem;
+    font-weight: 750;
+    line-height: 1.65;
+    text-wrap: balance;
+  }
+
+  .site-shell .audience-arch p {
+    position: relative;
+    z-index: 1;
+    margin: 10px 0 0;
+    color: #e1ece5;
+    font-size: .98rem;
+    line-height: 1.9;
+  }
+}
