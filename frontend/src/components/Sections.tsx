@@ -162,7 +162,6 @@ export function Journey() {
           </article>
         ))}
       </div>
-      <p className="journey-note">الرسوم التوضيحية في هذا القسم تعرض شخصيات ذكور فقط، وتمثل مشاهد تعليمية افتراضية.</p>
     </Section>
   )
 }
@@ -222,4 +221,3 @@ export function Contact() {
     </section>
   )
 }
-
