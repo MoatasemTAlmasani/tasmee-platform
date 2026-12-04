@@ -13,10 +13,10 @@ export const CONTACT_EMAIL = 'hello@tasmee.app'
  */
 export const navLinks = [
   { label: 'الرئيسية', href: '#home' },
-  { label: 'المميزات', href: '#features' },
-  { label: 'كيف تعمل المنصة', href: '#journey' },
-  { label: 'تجربة المستخدم', href: '#experiences' },
   { label: 'عن تسميع', href: '#about' },
+  { label: 'كيف تعمل المنصة', href: '#journey' },
+  { label: 'المميزات', href: '#features' },
+  { label: 'تجربة المستخدم', href: '#experiences' },
   { label: 'الأسئلة الشائعة', href: '#faq' },
 ]
 
