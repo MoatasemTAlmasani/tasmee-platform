@@ -1,0 +1,176 @@
+/*
+ * Tasmee — complete visitor experience polish
+ * Layer 2: section rhythm, product-story presentation, contact usability,
+ * navigation ergonomics, and responsive interaction states.
+ */
+.site-shell {
+  --surface-raised: #fffefa;
+  --surface-soft: #f2f0e7;
+  --ink-strong: #173d32;
+  --ink-soft: #5e7066;
+  --line-soft: rgba(23, 61, 50, .12);
+  --gold-line: rgba(174, 143, 88, .34);
+}
+.site-shell .header {
+  background: color-mix(in srgb, #fffdf7 88%, transparent);
+  border-bottom: 1px solid rgba(23,61,50,.08);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+:root[data-theme="dark"] .site-shell .header {
+  background: color-mix(in srgb, #10271f 88%, transparent);
+  border-bottom-color: rgba(230,220,195,.12);
+}
+.site-shell .nav { flex-wrap: nowrap; }
+.site-shell .nav-links { align-items: center; }
+.site-shell .nav-links a {
+  border-radius: 999px;
+  padding: 10px 12px;
+  transition: background .2s ease, color .2s ease;
+}
+.site-shell .nav-links a:hover { background: rgba(199,166,106,.13); color: var(--ux-emerald); }
+:root[data-theme="dark"] .site-shell .nav-links a:hover { color: #e7d5a9; }
+.site-shell .premium-showcase { position: relative; isolation: isolate; }
+.site-shell .premium-showcase::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 8% 0 12%;
+  background: radial-gradient(ellipse at 50% 35%, rgba(199,166,106,.11), transparent 65%);
+  pointer-events: none;
+}
+.site-shell .showcase-intro { max-width: 780px; margin-inline: auto; text-align: center; }
+.site-shell .showcase-intro h2 { max-width: 18ch; margin: 16px auto; line-height: 1.35; text-wrap: balance; }
+.site-shell .showcase-intro > p { max-width: 62ch; margin-inline: auto; line-height: 1.95; }
+.site-shell .showcase-layout {
+  align-items: center;
+  gap: clamp(28px, 5vw, 76px);
+  margin-top: clamp(42px, 6vw, 76px);
+}
+.site-shell .showcase-copy { max-width: 540px; }
+.site-shell .showcase-copy h3 { font-size: clamp(1.5rem, 3vw, 2.15rem); line-height: 1.4; text-wrap: balance; }
+.site-shell .showcase-copy > p { max-width: 55ch; line-height: 2; }
+.site-shell .showcase-copy ul { display: grid; gap: 13px; margin-block: 24px; }
+.site-shell .showcase-copy li { display: flex; align-items: flex-start; gap: 10px; line-height: 1.8; }
+.site-shell .showcase-copy li svg { flex: 0 0 auto; margin-top: .28em; }
+.site-shell .dashboard-preview {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--gold-line);
+  border-radius: clamp(20px, 3vw, 30px);
+  box-shadow: 0 28px 72px rgba(14,49,39,.14);
+}
+.site-shell .dash-metrics { gap: 12px; }
+.site-shell .dash-metric { min-width: 0; }
+.site-shell .dash-metric b { font-variant-numeric: tabular-nums; }
+.site-shell .dash-event { min-width: 0; }
+.site-shell .dash-event > div { min-width: 0; }
+.site-shell .dash-event b { overflow-wrap: anywhere; }
+.site-shell .roles-showcase { margin-top: clamp(64px, 8vw, 112px); }
+.site-shell .roles-heading { align-items: end; gap: 24px; margin-bottom: 26px; }
+.site-shell .roles-heading h3 { line-height: 1.4; text-wrap: balance; }
+.site-shell .roles-heading > p { max-width: 44ch; line-height: 1.9; }
+.site-shell .role-showcase-grid { align-items: stretch; gap: 14px; }
+.site-shell .role-showcase-card {
+  position: relative;
+  min-height: 218px;
+  padding: clamp(20px, 2.2vw, 28px);
+  overflow: hidden;
+  background: var(--surface-raised);
+  border: 1px solid var(--line-soft);
+  border-radius: 20px;
+  transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+.site-shell .role-showcase-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--gold-line);
+  box-shadow: var(--ux-shadow-hover);
+}
+.site-shell .role-card-icon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 15px; }
+.site-shell .role-showcase-card h4 { margin-block: 12px 8px; color: var(--ink-strong); line-height: 1.45; }
+.site-shell .role-showcase-card p { line-height: 1.85; }
+:root[data-theme="dark"] .site-shell .role-showcase-card { background: #172d24; border-color: rgba(230,220,195,.15); }
+:root[data-theme="dark"] .site-shell .role-showcase-card h4 { color: #f1eee4; }
+.site-shell .experience-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 18px; }
+.site-shell .experience-card { display: flex; flex-direction: column; padding: clamp(22px, 2.5vw, 32px); }
+.site-shell .experience-card > p { margin-block: 16px; }
+.site-shell .experience-list { display: grid; gap: 10px; margin-top: auto; padding-top: 12px; }
+.site-shell .experience-list li { display: flex; gap: 9px; line-height: 1.8; }
+.site-shell .feature-band { padding: clamp(22px, 3vw, 36px); }
+.site-shell .feature-band-grid { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.site-shell .feature-band-item { padding: 16px; border: 1px solid rgba(255,255,255,.14); border-radius: 16px; }
+.site-shell .feature-band-item b { display: flex; align-items: center; gap: 8px; margin-bottom: 9px; }
+.site-shell .feature-band-item span { display: block; }
+.site-shell .journey-grid { align-items: stretch; gap: 20px; }
+.site-shell .journey-card { display: flex; flex-direction: column; height: 100%; overflow: hidden; border-radius: 22px; }
+.site-shell .journey-image { overflow: hidden; }
+.site-shell .journey-art { display: block; width: 100%; height: auto; transition: transform .5s ease; }
+.site-shell .journey-card:hover .journey-art { transform: scale(1.035); }
+.site-shell .journey-copy { padding: 22px; }
+.site-shell .journey-copy h3 { line-height: 1.45; }
+.site-shell .journey-copy p { line-height: 1.9; }
+.site-shell .student { max-width: 580px; width: 100%; border: 1px solid var(--gold-line); border-radius: 24px; box-shadow: var(--ux-shadow); }
+.site-shell .student-head { gap: 12px; }
+.site-shell .meter { gap: 12px; }
+.site-shell .checks { display: grid; gap: 12px; }
+.site-shell .checks li { display: flex; align-items: flex-start; gap: 10px; line-height: 1.8; }
+.site-shell .checks svg { flex: 0 0 auto; margin-top: .25em; }
+.site-shell .form { display: grid; gap: 18px; }
+.site-shell .form .row { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; }
+.site-shell .field { display: grid; gap: 8px; min-width: 0; }
+.site-shell .field label { font-weight: 650; line-height: 1.6; }
+.site-shell .field input,
+.site-shell .field select,
+.site-shell .field textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: 12px 14px;
+  color: var(--ink-strong);
+  background: var(--surface-raised);
+  border: 1px solid rgba(23,61,50,.2);
+  border-radius: 13px;
+  font: inherit;
+  line-height: 1.6;
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+.site-shell .field textarea { min-height: 116px; resize: vertical; }
+.site-shell .field :is(input,select,textarea):focus { border-color: #9c8150; box-shadow: 0 0 0 3px rgba(199,166,106,.17); outline: none; }
+:root[data-theme="dark"] .site-shell .field :is(input,select,textarea) { color: #f2efe6; background: #172d24; border-color: rgba(230,220,195,.22); }
+.site-shell .consent { display: flex; align-items: flex-start; gap: 10px; line-height: 1.8; }
+.site-shell .consent input { width: 18px; height: 18px; flex: 0 0 auto; margin-top: .25em; accent-color: #0b6048; }
+.site-shell .form-status { overflow-wrap: anywhere; }
+.site-shell .form-status p { line-height: 1.85; }
+.site-shell .footer-main { align-items: start; }
+.site-shell .footer nav { display: grid; align-content: start; gap: 12px; }
+.site-shell .footer nav b { margin-bottom: 5px; }
+.site-shell .footer-bottom { align-items: center; }
+@media (max-width: 900px) {
+  .site-shell .experience-grid { grid-template-columns: 1fr 1fr; }
+  .site-shell .feature-band-grid { grid-template-columns: 1fr; }
+  .site-shell .roles-heading { align-items: start; flex-direction: column; }
+  .site-shell .role-showcase-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 600px) {
+  .site-shell .showcase-intro { text-align: start; }
+  .site-shell .showcase-intro h2 { margin-inline: 0; }
+  .site-shell .showcase-layout { margin-top: 32px; }
+  .site-shell .dashboard-preview { padding: 16px; border-radius: 20px; }
+  .site-shell .dash-metrics { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 7px; }
+  .site-shell .dash-metric { padding: 10px 7px; }
+  .site-shell .dash-metric b { font-size: 1.25rem; }
+  .site-shell .dash-lower { grid-template-columns: 1fr; }
+  .site-shell .role-showcase-grid,
+  .site-shell .experience-grid { grid-template-columns: 1fr; }
+  .site-shell .role-showcase-card { min-height: 0; }
+  .site-shell .form .row { grid-template-columns: 1fr; }
+  .site-shell .journey-copy { padding: 18px; }
+}
+@media (hover: none) {
+  .site-shell .role-showcase-card:hover,
+  .site-shell .journey-card:hover .journey-art { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-shell .role-showcase-card,
+  .site-shell .journey-art { transition: none; }
+}
