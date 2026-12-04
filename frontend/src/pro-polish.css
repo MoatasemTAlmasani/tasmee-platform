@@ -1,0 +1,66 @@
+/* =====================================================================
+   TASMEE’ — professional polish layer. Imported LAST (after elite-ux.css).
+   Scoped to .site-shell, so the intro screen and the login page are untouched.
+
+   1. Typing reveal states (driven by useTypingReveal.ts).
+   2. Page rhythm for the new section order (App.tsx): no two dark sections are neighbours and
+      the light sections alternate between the two surface tones.
+   3. One shared card behaviour: calm resting depth, gentle lift + gold ring on hover.
+   4. Ornament that draws in when a heading starts being written.
+   No continuous animation loops are added (elite-ux.css removed them for performance).
+   ===================================================================== */
+
+/* ---------- 1. Typing reveal ---------- */
+.site-shell [data-tw='pending'] { clip-path: inset(0 0 100% 0); }
+
+/* ---------- 4. Ornament draws in ---------- */
+.site-shell .section-head[data-tw-head] .ornament-divider {
+  transition: opacity .9s var(--el-ease, ease), transform 1s var(--el-ease, ease);
+}
+.site-shell .section-head[data-tw-head='pending'] .ornament-divider { opacity: 0; transform: scaleX(.25); }
+.site-shell .section-head[data-tw-head='go'] .ornament-divider { opacity: 1; transform: none; }
+
+/* ---------- 2. Page rhythm ----------
+   Order in App.tsx (children of <main>):
+   1 hero D · 2 about s1 · 3 audience D · 4 features s2 · 5 showcase s1 · 6 catalogue s2 · 7 modules s1 ·
+   8 programs D · 9 journey s1 · 10 AI companion D · 11 testimonials s1 · 12 experiences s2 ·
+   13 parents s1 · 14 faq s2 · 15 contact D
+   (D = dark section, left exactly as authored. s1 / s2 = the two light surface tones.) */
+.site-shell main > :nth-child(2),
+.site-shell main > :nth-child(5),
+.site-shell main > :nth-child(7),
+.site-shell main > :nth-child(9),
+.site-shell main > :nth-child(11),
+.site-shell main > :nth-child(13) { background: var(--el-s1) !important; }
+
+.site-shell main > :nth-child(4),
+.site-shell main > :nth-child(6),
+.site-shell main > :nth-child(12),
+.site-shell main > :nth-child(14) { background: var(--el-s2) !important; }
+
+.site-shell main > * { scroll-margin-top: 72px; }
+
+/* ---------- 3. One shared card behaviour ---------- */
+.site-shell :is(.feature-tile, .mission-card, .testimonial-card, .catalog-card, .role-showcase-card, .experience-card, .journey-card) {
+  box-shadow: 0 1px 2px rgba(7, 58, 46, .05), 0 14px 32px -18px rgba(7, 58, 46, .2);
+}
+:root[data-theme="dark"] .site-shell :is(.feature-tile, .mission-card, .testimonial-card, .catalog-card, .role-showcase-card, .experience-card, .journey-card) {
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 14px 32px -18px rgba(0, 0, 0, .55);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .site-shell :is(.feature-tile, .mission-card, .testimonial-card, .catalog-card, .role-showcase-card, .experience-card, .journey-card, .audience-arch, .program-node, .module-row) {
+    transition: transform .5s var(--el-ease, ease), box-shadow .5s var(--el-ease, ease);
+  }
+  .site-shell :is(.feature-tile, .mission-card, .testimonial-card, .catalog-card, .role-showcase-card, .experience-card, .journey-card):hover {
+    transform: translateY(-5px);
+    box-shadow: 0 26px 48px -20px rgba(7, 58, 46, .3), 0 0 0 1px color-mix(in srgb, var(--el-gold, #b99a62) 50%, transparent);
+  }
+  :root[data-theme="dark"] .site-shell :is(.feature-tile, .mission-card, .testimonial-card, .catalog-card, .role-showcase-card, .experience-card, .journey-card):hover {
+    box-shadow: 0 26px 48px -20px rgba(0, 0, 0, .7), 0 0 0 1px color-mix(in srgb, var(--el-gold-soft, #e2cb96) 45%, transparent);
+  }
+  .site-shell .tone-emerald :is(.audience-arch, .program-node):hover {
+    transform: translateY(-5px);
+    box-shadow: 0 26px 52px -20px rgba(0, 0, 0, .55), 0 0 0 1px color-mix(in srgb, var(--el-gold-soft, #e2cb96) 45%, transparent);
+  }
+}

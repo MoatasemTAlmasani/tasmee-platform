@@ -13,6 +13,7 @@ import FeatureCatalog from './components/FeatureCatalog'
 import AICompanion from './components/AICompanion'
 import { applyLanguage, type Language } from './i18n'
 import { useScrollReveal } from './useScrollReveal'
+import { useTypingReveal } from './useTypingReveal'
 
 const HOME_TITLE = document.title
 const isPrivacy = () => window.location.hash === '#privacy'
@@ -64,6 +65,8 @@ export default function App() {
 
   // Fade + slide reveal for sections and cards (Framer Motion), only on the home page.
   useScrollReveal(siteVisible && !privacy)
+  // Section headings and lead paragraphs are written line by line as they enter the screen.
+  useTypingReveal(siteVisible && !privacy)
 
   useEffect(() => {
     if (!siteVisible) return
@@ -93,19 +96,20 @@ export default function App() {
           <Header theme={theme} onToggleTheme={toggleTheme} language={language} onToggleLanguage={toggleLanguage} />
           {privacy ? <Privacy /> : (
             <main>
+              {/* Story order: welcome → what we are → who it is for → what it does → how it works → proof → questions → contact */}
               <EliteHero />
-              <PremiumShowcase language={language} />
               <About language={language} />
+              <Audience />
               <Features />
+              <PremiumShowcase language={language} />
               <FeatureCatalog language={language} />
-              <AICompanion language={language} />
+              <Modules />
+              <Programs />
               <Journey />
+              <AICompanion language={language} />
               <Testimonials />
               <RoleExperiences />
-              <Programs />
               <Parents />
-              <Modules />
-              <Audience />
               <Faq />
               <Contact />
             </main>
