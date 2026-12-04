@@ -11,6 +11,7 @@ import './elite.css'
 import './elite-refinements.css'
 import './elite-ux.css'
 import './world-class-experience.css'
+import './visitor-experience.css'
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode><App /></React.StrictMode>,
