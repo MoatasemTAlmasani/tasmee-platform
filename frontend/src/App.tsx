@@ -5,7 +5,8 @@ import EliteHero from './components/EliteHero'
 import Footer from './components/Footer'
 import Privacy from './components/Privacy'
 import { Contact, Journey } from './components/Sections'
-import { About, Faq } from './components/EliteSections'
+import { About, Faq, Programs } from './components/EliteSections'
+import AICompanion from './components/AICompanion'
 import RoleExperiences from './components/RoleExperiences'
 import Intro from './components/Intro'
 import PremiumShowcase from './components/PremiumShowcase'
@@ -97,7 +98,9 @@ export default function App() {
               <About language={language} />
               <Journey />
               <FeatureCatalog language={language} />
+              <Programs />
               <RoleExperiences />
+              <AICompanion language={language} />
               <Faq />
               <Contact />
             </main>
