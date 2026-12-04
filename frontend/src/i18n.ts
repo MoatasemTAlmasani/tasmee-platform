@@ -454,7 +454,7 @@ export function applyLanguage(root: HTMLElement, language: Language) {
   root.querySelectorAll('*').forEach(element => {
     const saved = attributes.get(element) || new Map<string, string>()
     attrNames.forEach(name => {
-      if (element.hasAttribute('data-i18n-skip')) return
+      if (element.closest('[data-i18n-skip]')) return
       const current = element.getAttribute(name)
       if (current === null) return
       if (!saved.has(name)) saved.set(name, current)
