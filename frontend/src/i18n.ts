@@ -421,25 +421,7 @@ const translations: Record<string, string> = {
   "ميزة مخطط لها ضمن التطبيق، وليست خدمة مفعّلة في الموقع الحالي بعد.": "A planned app feature; it is not yet available on the current website.",
   "الفئات المستهدفة": "Who we serve",
   "الموقع التعريفي والواجهة مصممان للتكيف مع مختلف أحجام الشاشات. كما يتيح التوجه التقني ربط تطبيق أندرويد مستقبلاً بواجهة موحدة لبرمجة التطبيقات.": "The informational website and interface are designed to adapt to different screen sizes. The technical direction also allows a future Android app to connect through a unified API.",
-  "الاسم": "Name",
-  "اسم المؤسسة أو المركز": "Institution or center",
-  "جوال أو بريد للتواصل": "Phone or email",
-  "عدد الفروع": "Number of branches",
-  "(اختياري)": "(optional)",
-  "اختر": "Choose",
-  "فرع واحد": "One branch",
-  "من 2 إلى 5 فروع": "2 to 5 branches",
-  "أكثر من 5 فروع": "More than 5 branches",
-  "رسالتك": "Your message",
-  "أوافق على استخدام بياناتي للرد على طلبي، وقرأت": "I agree to the use of my information to respond to my request, and I have read the",
-  "سياسة الخصوصية": "Privacy Policy",
-  "تجهيز الرسالة": "Prepare email",
-  "نسخ نص الرسالة": "Copy email text",
-  "جهّزنا رسالتك في تطبيق البريد، راجعها ثم أرسلها. إن لم يفتح التطبيق، انسخ النص وأرسله إلى": "Your email is ready in your mail app. Review and send it. If it does not open, copy the text and send it to",
-  "تم النسخ.": "Copied.",
-  "تعذر النسخ تلقائياً، انسخ النص يدوياً.": "Automatic copy failed. Please copy the text manually.",
-  "آراء وتجارب": "Stories & experiences",
-  "الفئات المستهدفة": "Who we serve",
+
 
 }
 
