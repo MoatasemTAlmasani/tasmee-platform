@@ -32,7 +32,7 @@ export default function FeatureCatalog({ language }: Props) {
   ]
 
   return (
-    <section id="app-features" className="section tone-ivory feature-catalog" aria-labelledby="feature-catalog-title">
+    <section id="features" className="section tone-ivory feature-catalog" aria-labelledby="feature-catalog-title">
       <div className="container">
         <div className="section-head feature-catalog-head">
           <span className="feature-catalog-kicker"><Sparkles size={16} />{en ? 'THE TASMEE EXPERIENCE' : 'منظومة تسميع المتكاملة'}</span>
