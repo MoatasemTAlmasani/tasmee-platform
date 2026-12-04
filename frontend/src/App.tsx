@@ -89,23 +89,23 @@ export default function App() {
             <span className="atmosphere-light light-three" />
             <span className="atmosphere-light light-four" />
           </div>
-          <a className="skip" href={privacy ? '#privacy-page' : '#about'}>تخطّ إلى المحتوى</a>
+          <a className="skip" href={privacy ? '#privacy-page' : '#about'}>{language === 'en' ? 'Skip to content' : 'تخطّ إلى المحتوى'}</a>
           <Header theme={theme} onToggleTheme={toggleTheme} language={language} onToggleLanguage={toggleLanguage} />
           {privacy ? <Privacy /> : (
             <main>
               <EliteHero />
               <PremiumShowcase language={language} />
               <About language={language} />
+              <Journey />
               <Features />
               <FeatureCatalog language={language} />
-              <AICompanion language={language} />
-              <Journey />
-              <Testimonials />
+              <Audience />
               <RoleExperiences />
               <Programs />
               <Parents />
               <Modules />
-              <Audience />
+              <AICompanion language={language} />
+              <Testimonials />
               <Faq />
               <Contact />
             </main>
