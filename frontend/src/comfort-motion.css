@@ -1,0 +1,76 @@
+/* =====================================================================
+   TASMEE’ — Comfort-motion layer. Imported LAST (after spiritual-polish.css).
+   Calm, slow, GPU-only motion (transform / opacity / translate). Individual `translate`
+   is used on elements that Framer Motion already moves with inline `transform`.
+   Every animation is switched off for prefers-reduced-motion.
+   ===================================================================== */
+
+/* ---------- 1. Floating motes of light ---------- */
+.site-shell .floating-motes { position: fixed; inset: 0; z-index: 5; overflow: hidden; pointer-events: none; }
+.floating-motes span {
+  position: absolute; bottom: -12px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(226, 203, 150, .95), rgba(201, 173, 120, 0) 70%);
+  box-shadow: 0 0 10px 2px rgba(201, 173, 120, .28);
+  opacity: 0;
+  animation: tasmee-mote-rise linear infinite;
+}
+@keyframes tasmee-mote-rise {
+  0% { transform: translate3d(0, 0, 0) scale(.6); opacity: 0; }
+  12% { opacity: .55; }
+  50% { transform: translate3d(calc(var(--drift, 0px) * .5), -55vh, 0) scale(1); }
+  88% { opacity: .35; }
+  100% { transform: translate3d(var(--drift, 0px), -112vh, 0) scale(.8); opacity: 0; }
+}
+:root[data-theme="dark"] .floating-motes span { box-shadow: 0 0 12px 3px rgba(226, 203, 150, .34); }
+@media (max-width: 600px) { .floating-motes span:nth-child(2n) { display: none; } }
+
+/* ---------- 2. Hero light follows the pointer ---------- */
+.site-shell .elite-hero .mihrab-rays { translate: calc(var(--px, 0) * -16px) calc(var(--py, 0) * -10px); transition: translate .9s cubic-bezier(.16, .78, .22, 1); }
+.site-shell .elite-hero .mihrab-halo { translate: calc(var(--px, 0) * 12px) calc(var(--py, 0) * 8px); transition: translate .9s cubic-bezier(.16, .78, .22, 1); }
+.site-shell .elite-hero .elite-hero-lattice { translate: calc(var(--px, 0) * 8px) calc(var(--py, 0) * 6px); transition: translate 1.2s cubic-bezier(.16, .78, .22, 1); }
+
+/* ---------- 3. Buttons and links feel alive ---------- */
+.site-shell .btn { transition: translate .35s cubic-bezier(.16, .78, .22, 1), box-shadow .35s ease, background-color .3s ease, color .3s ease, border-color .3s ease; }
+@media (hover: hover) {
+  .site-shell a.btn:hover, .site-shell button.btn:hover { translate: 0 -3px; }
+  .site-shell .nav-links a:not(.btn) { transition: color .25s ease, translate .3s ease; }
+  .site-shell .nav-links a:not(.btn):hover { translate: 0 -1px; }
+  .site-shell .section-head h2 { transition: letter-spacing .6s ease; }
+  .site-shell .section-head:hover h2 { letter-spacing: .01em; }
+}
+.site-shell .btn:active { translate: 0 0; }
+
+/* Icons breathe once when their card is revealed. */
+.site-shell [data-reveal="running"] .icon,
+.site-shell [data-reveal="done"].is-in .icon { animation: tasmee-icon-settle .9s cubic-bezier(.16, .78, .22, 1) both; }
+@keyframes tasmee-icon-settle { from { scale: .7; opacity: 0; } to { scale: 1; opacity: 1; } }
+
+/* Gentle focus-in for the FAQ and form fields. */
+.site-shell .faq-item { transition: border-color .35s ease, background-color .35s ease, box-shadow .35s ease; }
+.site-shell .field :is(input, select, textarea) { transition: border-color .3s ease, box-shadow .3s ease; }
+
+/* ---------- 4. Back to top ---------- */
+.back-to-top {
+  position: fixed; inset-block-end: 22px; inset-inline-start: 22px; z-index: 60;
+  width: 52px; height: 52px; padding: 0; border: 0; border-radius: 50%;
+  display: grid; place-items: center; cursor: pointer; color: #765b27;
+  background: rgba(255, 252, 244, .92); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  box-shadow: 0 10px 28px -10px rgba(7, 58, 46, .38);
+  transition: translate .3s ease, box-shadow .3s ease;
+}
+.back-to-top .btt-svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+.back-to-top .btt-track { fill: none; stroke: rgba(185, 154, 98, .28); stroke-width: 2.5; }
+.back-to-top .btt-ring { fill: none; stroke: #b99a62; stroke-width: 2.5; stroke-linecap: round; }
+.back-to-top:hover { translate: 0 -3px; box-shadow: 0 16px 34px -10px rgba(7, 58, 46, .45); }
+:root[data-theme="dark"] .back-to-top { color: #e2cb96; background: rgba(12, 44, 36, .92); box-shadow: 0 10px 28px -10px rgba(0, 0, 0, .6); }
+:root[data-theme="dark"] .back-to-top .btt-ring { stroke: #e2cb96; }
+@media (max-width: 600px) { .back-to-top { inset-block-end: 16px; inset-inline-start: 16px; width: 46px; height: 46px; } }
+
+/* ---------- 5. Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .site-shell .floating-motes { display: none; }
+  .site-shell .elite-hero :is(.mihrab-rays, .mihrab-halo, .elite-hero-lattice) { translate: none; transition: none; }
+  .site-shell [data-reveal] .icon { animation: none; }
+  .site-shell .btn, .back-to-top { transition: none; }
+  .site-shell a.btn:hover, .site-shell button.btn:hover, .back-to-top:hover { translate: none; }
+}

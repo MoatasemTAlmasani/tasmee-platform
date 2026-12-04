@@ -13,6 +13,7 @@ import './elite-ux.css'
 import './world-class-experience.css'
 import './visitor-experience.css'
 import './spiritual-polish.css'
+import './comfort-motion.css'
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode><App /></React.StrictMode>,
