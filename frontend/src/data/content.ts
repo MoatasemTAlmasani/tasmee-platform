@@ -78,7 +78,7 @@ export const faqs: Faq[] = [
   { q: 'هل يمكن تنظيم برامج حفظ وتلاوة وتجويد ومراجعة؟', a: 'نعم، تستهدف المنصة مساعدة المؤسسة على تنظيم برامج متنوعة مثل التلاوة والحفظ والمراجعة والتجويد، بحسب البرامج التي تقدمها المؤسسة فعلياً.' },
   { q: 'هل تناسب المؤسسات متعددة الفروع؟', a: 'صُممت المنصة مع مراعاة وجود مؤسسة تضم أكثر من فرع، بحيث يكون التنظيم الإداري قابلاً للتوسع بحسب احتياج المؤسسة.' },
   { q: 'من الفئات التي تستفيد من المنصة؟', a: 'تخدم المنصة الطالب الذي يتعلّم بمفرده، والمنتسب إلى حلقة، والمعلم وصاحب الحلقة الخاصة، وولي الأمر، وإدارات المؤسسات والمشرفين.' },
-  { q: 'هل يمكن استخدام تسميع من الهاتف؟', a: 'الموقع التعريفي والواجهة مصممان للتكيف مع مختلف أحجام الشاشات. كما يتيح التوجه التقني ربط تطبيق أندرويد مستقبلاً بواجهة موحدة لبرمجة التطبيقات.' },
+  { q: 'هل يمكن استخدام تسميع من الهاتف؟', a: 'نعم. لتسميع تطبيق خاص بها بجانب هذا الموقع التعريفي، كما أن الموقع نفسه مصمم ليتكيف مع مختلف أحجام الشاشات.' },
   { q: 'هل الأرقام الظاهرة في النموذج حقيقية؟', a: 'لا. لوحة التحكم المعروضة نموذج بصري توضيحي، ولا تعرض بيانات مؤسسة فعلية.' },
 ]
 
@@ -89,6 +89,6 @@ export const faqsEn: Faq[] = [
   { q: 'Can it organize memorization, recitation, Tajweed, and revision programs?', a: 'Yes. The platform aims to help institutions organize programs such as recitation, memorization, revision, and Tajweed, depending on the programs they actually offer.' },
   { q: 'Is it suitable for multi-branch institutions?', a: 'The platform is designed with multi-branch institutions in mind, allowing the administrative structure to scale with the institution’s needs.' },
   { q: 'Who can benefit from the platform?', a: 'Tasmee serves independent learners, circle students, teachers and private circle owners, parents, and institution administrators and supervisors.' },
-  { q: 'Can Tasmee be used on a phone?', a: 'The informational website and interface are designed to adapt to different screen sizes. The technical direction also allows a future Android app to connect through a unified API.' },
+  { q: 'Can Tasmee be used on a phone?', a: 'Yes. Tasmee has its own dedicated app alongside this informational website, and the website itself is designed to adapt to different screen sizes.' },
   { q: 'Are the figures shown in the demo real?', a: 'No. The dashboard shown is an illustrative visual mockup and does not display data from a real institution.' },
 ]
