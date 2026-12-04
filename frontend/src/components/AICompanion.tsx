@@ -5,7 +5,7 @@ type Props = { language: 'ar' | 'en' }
 export default function AICompanion({ language }: Props) {
   const en = language === 'en'
   const cards = en ? [
-    { icon: GraduationCap, title: 'For students and Qur'an memorizers', text: 'Understand a topic, review memorization, and find carefully selected learning references.' },
+    { icon: GraduationCap, title: 'For students and Qur’an memorizers', text: 'Understand a topic, review memorization, and find carefully selected learning references.' },
     { icon: BookOpenCheck, title: 'For teachers and scholars', text: 'Reach relevant books, scholarly references, and reviewed fatwa sources to support teaching and guidance.' },
     { icon: LibraryBig, title: 'For every visitor', text: 'Explore reliable Islamic knowledge sources through a clear, conversational experience.' },
   ] : [
@@ -20,7 +20,7 @@ export default function AICompanion({ language }: Props) {
           <div className="ai-copy">
             <span className="ai-eyebrow"><BrainCircuit size={17} />{en ? 'A KNOWLEDGE COMPANION — PLANNED FOR THE APP' : 'رفيق معرفي — ضمن تطوير التطبيق'}</span>
             <h2 id="ai-title">{en ? 'A thoughtful AI companion, grounded in trusted sources.' : 'مساعد ذكاء اصطناعي… حوار يستند إلى مصادر موثوقة.'}</h2>
-            <p>{en ? 'The app is planned to include a conversational Islamic knowledge assistant that helps students, Qur'an memorizers, teachers, scholars, and visitors discover relevant books, references, and fatwa resources with care.' : 'نخطط لإضافة مساعد معرفي إسلامي داخل التطبيق، يتيح للطلاب والحفاظ والمعلمين والمشايخ والزوار الحوار وطرح الأسئلة، ثم الوصول إلى الكتب والمراجع ومصادر الفتاوى ذات الصلة بعد انتقائها بعناية.'}</p>
+            <p>{en ? 'The app is planned to include a conversational Islamic knowledge assistant that helps students, Qur’an memorizers, teachers, scholars, and visitors discover relevant books, references, and fatwa resources with care.' : 'نخطط لإضافة مساعد معرفي إسلامي داخل التطبيق، يتيح للطلاب والحفاظ والمعلمين والمشايخ والزوار الحوار وطرح الأسئلة، ثم الوصول إلى الكتب والمراجع ومصادر الفتاوى ذات الصلة بعد انتقائها بعناية.'}</p>
             <div className="ai-principle"><ShieldCheck size={21}/><span>{en ? 'Source-first answers: references are selected and reviewed, with clear attribution. The assistant supports learning and research; it does not replace qualified scholars or issue independent fatwas.' : 'الأصل هو توثيق المصدر: مراجع منتقاة ومراجعة مع إظهار بيانات الإحالة بوضوح. المساعد يعين على التعلم والبحث، ولا يحل محل العلماء المؤهلين أو يستقل بإصدار الفتاوى.'}</span></div>
           </div>
           <div className="ai-visual" aria-hidden="true">
