@@ -11,6 +11,7 @@ import Intro from './components/Intro'
 import PremiumShowcase from './components/PremiumShowcase'
 import FeatureCatalog from './components/FeatureCatalog'
 import AICompanion from './components/AICompanion'
+import VerseDivider from './components/VerseDivider'
 import { applyLanguage, type Language } from './i18n'
 import { useScrollReveal } from './useScrollReveal'
 
@@ -90,10 +91,11 @@ export default function App() {
             <span className="atmosphere-light light-four" />
           </div>
           <a className="skip" href={privacy ? '#privacy-page' : '#about'}>تخطّ إلى المحتوى</a>
-          <Header theme={theme} onToggleTheme={toggleTheme} language={language} onToggleLanguage={toggleLanguage} />
+          <Header theme={theme} onToggleTheme={toggleTheme} language={language} onToggleLanguage={toggleLanguage} page={privacy ? 'privacy' : 'home'} />
           {privacy ? <Privacy /> : (
             <main>
               <EliteHero />
+              <VerseDivider language={language} kind="verse" />
               <PremiumShowcase language={language} />
               <About language={language} />
               <Features />
@@ -107,6 +109,7 @@ export default function App() {
               <Modules />
               <Audience />
               <Faq />
+              <VerseDivider language={language} kind="hadith" />
               <Contact />
             </main>
           )}

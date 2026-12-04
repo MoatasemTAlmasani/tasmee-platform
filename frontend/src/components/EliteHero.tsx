@@ -26,8 +26,9 @@ const valueVariants: Variants = {
 
 /**
  * The Mihrab & Light hero: the existing Quran-circle scene (QuranCircleScene, shared with the intro and
- * left unchanged) is set inside a gold mihrab arch with a soft halo. Copy and CTAs are identical to the
- * previous hero. Motion is entrance-only plus a light scroll parallax — nothing loops.
+ * left unchanged) is set inside a gold mihrab arch with a soft halo and slow rays of light.
+ * Copy and CTAs are identical to the previous hero. Motion is entrance-only plus a light scroll parallax;
+ * the only loops are the slow rays/halo (GPU transform/opacity, disabled for reduced motion in CSS).
  */
 export default function EliteHero() {
   const ref = useRef<HTMLElement>(null)
@@ -67,6 +68,7 @@ export default function EliteHero() {
           transition={{ duration: 0.9, delay: 0.15, ease: 'easeOut' }}
           style={reduceMotion ? undefined : { y: stageY }}
         >
+          <span className="mihrab-rays" aria-hidden="true" />
           <motion.span className="mihrab-halo" aria-hidden="true" style={reduceMotion ? undefined : { scale: haloScale }} />
           <MihrabCrown />
           <QuranCircleScene

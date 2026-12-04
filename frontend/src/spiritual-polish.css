@@ -1,0 +1,86 @@
+/* =====================================================================
+   TASMEE’ — Spiritual first-impression layer. Imported LAST (after elite-ux.css).
+   Scoped to .site-shell, so the intro screen and login page are untouched.
+   Everything here is additive: tokens fall back to literal values, motion uses
+   transform/opacity only, and every animation is switched off for reduced motion.
+   ===================================================================== */
+
+/* ---------- 0. Global polish ---------- */
+html { scroll-behavior: smooth; scrollbar-width: thin; scrollbar-color: #b99a62 transparent; }
+.site-shell section[id] { scroll-margin-top: 84px; }
+.site-shell ::selection { background: rgba(185, 154, 98, .32); color: inherit; }
+.site-shell :focus-visible { outline: 2px solid var(--el-gold, #b99a62); outline-offset: 3px; }
+.site-shell .elite-hero { overflow-x: clip; }
+
+/* ---------- 1. Hero: rays of light behind the mihrab ---------- */
+.site-shell .mihrab-stage { isolation: isolate; }
+.site-shell .mihrab-rays {
+  position: absolute; inset: -18% -14% -6%; z-index: -1; pointer-events: none;
+  background: conic-gradient(from 0deg at 50% 70%,
+    transparent 0deg, rgba(230, 211, 168, .20) 14deg, transparent 28deg,
+    rgba(230, 211, 168, .12) 46deg, transparent 62deg,
+    transparent 298deg, rgba(230, 211, 168, .12) 314deg, transparent 330deg,
+    rgba(230, 211, 168, .20) 346deg, transparent 360deg);
+  -webkit-mask-image: radial-gradient(ellipse at 50% 70%, #000 0, transparent 68%);
+  mask-image: radial-gradient(ellipse at 50% 70%, #000 0, transparent 68%);
+  transform-origin: 50% 70%;
+  animation: tasmee-rays-sway 18s ease-in-out infinite alternate;
+}
+@keyframes tasmee-rays-sway {
+  from { transform: rotate(-3deg) scale(1); opacity: .75; }
+  to { transform: rotate(3deg) scale(1.06); opacity: 1; }
+}
+.site-shell .mihrab-halo { animation: tasmee-halo-breathe 9s ease-in-out infinite; }
+@keyframes tasmee-halo-breathe { 0%, 100% { opacity: .82; } 50% { opacity: 1; } }
+
+/* ---------- 2. Verse divider ---------- */
+.verse-divider { position: relative; padding: clamp(44px, 6vw, 80px) 20px; text-align: center; overflow: hidden; }
+.verse-divider::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse at 50% 50%, rgba(185, 154, 98, .13), transparent 62%);
+}
+.verse-inner { position: relative; max-width: 46rem; margin: 0 auto; display: grid; justify-items: center; gap: 14px; }
+.verse-ornament { display: flex; align-items: center; gap: 14px; width: min(320px, 70%); color: var(--el-gold, #b99a62); }
+.verse-ornament i { flex: 1; height: 1px; background: linear-gradient(90deg, transparent, currentColor); }
+.verse-ornament i:last-child { background: linear-gradient(270deg, transparent, currentColor); }
+.verse-ornament svg { width: 26px; height: 26px; flex: none; }
+.verse-text {
+  margin: 0; font-family: 'Amiri', 'Alexandria', serif; font-weight: 700;
+  font-size: clamp(1.7rem, 4.2vw, 2.8rem); line-height: 1.9; color: #765b27;
+  text-shadow: 0 0 28px rgba(185, 154, 98, .22);
+}
+.verse-word { display: inline-block; margin-inline: .14em; }
+.verse-translation { margin: 0; max-width: 34rem; color: #4d5f55; font-size: clamp(.98rem, 1.3vw, 1.08rem); line-height: 1.8; }
+.verse-ref { color: #765b27; font-size: .82rem; font-weight: 600; letter-spacing: .02em; opacity: .85; }
+:root[data-theme="dark"] .verse-text { color: #e2cb96; }
+:root[data-theme="dark"] .verse-translation { color: #b4c3b7; }
+:root[data-theme="dark"] .verse-ref { color: #e2cb96; }
+
+/* ---------- 3. Cards: a gentle lift and a gold edge on hover ----------
+   `translate` (not `transform`) so the scroll-reveal's inline transform is never overridden. */
+@media (hover: hover) {
+  .site-shell :is(.section .card, .journey-card, .testimonial-card, .experience-card, .role-showcase-card, .catalog-card, .mission-card) {
+    transition: translate .45s cubic-bezier(.16, .78, .22, 1), box-shadow .45s ease, border-color .45s ease;
+  }
+  .site-shell :is(.section .card, .journey-card, .testimonial-card, .experience-card, .role-showcase-card, .catalog-card, .mission-card):hover {
+    translate: 0 -6px;
+    border-color: color-mix(in srgb, var(--el-gold, #b99a62) 55%, transparent);
+    box-shadow: 0 22px 48px -18px rgba(7, 58, 46, .28), 0 0 0 1px color-mix(in srgb, var(--el-gold, #b99a62) 28%, transparent);
+  }
+  :root[data-theme="dark"] .site-shell :is(.section .card, .journey-card, .testimonial-card, .experience-card, .role-showcase-card, .catalog-card, .mission-card):hover {
+    box-shadow: 0 22px 48px -18px rgba(0, 0, 0, .6), 0 0 0 1px color-mix(in srgb, var(--el-gold, #b99a62) 38%, transparent);
+  }
+}
+
+/* ---------- 4. Small screens ---------- */
+@media (max-width: 600px) {
+  .site-shell .mihrab-rays { inset: -10% -24% 0; }
+  .verse-divider { padding-inline: 16px; }
+}
+
+/* ---------- 5. Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .site-shell .mihrab-rays, .site-shell .mihrab-halo { animation: none; }
+  .site-shell :is(.section .card, .journey-card, .testimonial-card, .experience-card, .role-showcase-card, .catalog-card, .mission-card) { transition: none; }
+}
