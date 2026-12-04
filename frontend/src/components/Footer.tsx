@@ -2,19 +2,19 @@ import { ArrowUp } from 'lucide-react'
 import { CONTACT_EMAIL } from '../data/content'
 import { Brand } from './ui'
 
-const col1 = [['عن تسميع', '#about'], ['المميزات', '#features'], ['كيف تعمل المنصة', '#journey'], ['آراء وتجارب', '#testimonials'], ['الأسئلة الشائعة', '#faq']]
-const col2 = [['الفئات المستفيدة', '#audience'], ['تجربة المستخدم', '#experiences'], ['تواصل معنا', '#contact'], ['سياسة الخصوصية', '#privacy']]
+const col1 = [['عن تسميع', '#about'], ['المميزات', '#features'], ['كيف تعمل المنصة', '#journey'], ['الأسئلة الشائعة', '#faq']]
+const col2 = [['تجربة المستخدم', '#experiences'], ['تواصل معنا', '#contact'], ['سياسة الخصوصية', '#privacy']]
 
 type FooterProps = { language: 'ar' | 'en' }
 
 export default function Footer({ language }: FooterProps) {
   const en = language === 'en'
   const col1 = en
-    ? [['About Tasmee', '#about'], ['Features', '#features'], ['How it works', '#journey'], ['Stories & experiences', '#testimonials'], ['Frequently asked questions', '#faq']]
-    : [['عن تسميع', '#about'], ['المميزات', '#features'], ['كيف تعمل المنصة', '#journey'], ['آراء وتجارب', '#testimonials'], ['الأسئلة الشائعة', '#faq']]
+    ? [['About Tasmee', '#about'], ['Features', '#features'], ['How it works', '#journey'], ['Frequently asked questions', '#faq']]
+    : [['عن تسميع', '#about'], ['المميزات', '#features'], ['كيف تعمل المنصة', '#journey'], ['الأسئلة الشائعة', '#faq']]
   const col2 = en
-    ? [['Target audiences', '#audience'], ['User experience', '#experiences'], ['Contact us', '#contact'], ['Privacy policy', '#privacy']]
-    : [['الفئات المستهدفة', '#audience'], ['تجربة المستخدم', '#experiences'], ['تواصل معنا', '#contact'], ['سياسة الخصوصية', '#privacy']]
+    ? [['User experience', '#experiences'], ['Contact us', '#contact'], ['Privacy policy', '#privacy']]
+    : [['تجربة المستخدم', '#experiences'], ['تواصل معنا', '#contact'], ['سياسة الخصوصية', '#privacy']]
   const about = en
     ? 'Tasmee is a digital space that brings hearts closer to the Qur’an and helps institutions and teachers organize memorization, revision, and recitation with care.'
     : 'تسميع مساحة رقمية تُقرّب القلوب من القرآن، وتعين المؤسسات والمعلمين على تنظيم رحلة الحفظ والمراجعة والتسميع بعناية.'
