@@ -15,6 +15,7 @@ import './visitor-experience.css'
 import './spiritual-polish.css'
 import './comfort-motion.css'
 import './welcome-typer.css'
+import './paths.css'
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode><App /></React.StrictMode>,

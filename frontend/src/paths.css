@@ -1,0 +1,13 @@
+/* =====================================================================
+   TASMEE’ — "Begin your journey" paths section (solo learner / circle student / teachers & institutions).
+   Imported LAST. Reuses the existing .card / .icon / .section-head styles.
+   ===================================================================== */
+.site-shell .paths-section .path-card { display: flex; flex-direction: column; gap: 10px; text-align: start; }
+.site-shell .paths-section .path-card h3 { margin: 0; }
+.site-shell .paths-section .path-card > p { margin: 0; }
+.site-shell .path-tag { color: var(--ux-label, #765b27); font-size: .8rem; font-weight: 700; letter-spacing: .01em; }
+.site-shell .path-list { list-style: none; margin: 8px 0 0; padding: 14px 0 0; display: grid; gap: 9px; border-top: 1px solid var(--line, rgba(185, 154, 98, .3)); }
+.site-shell .path-list li { display: flex; align-items: flex-start; gap: 10px; font-size: .92rem; line-height: 1.7; }
+.site-shell .path-list svg { flex: none; margin-top: 5px; color: var(--el-gold, #b99a62); }
+.site-shell .paths-note { margin: 30px auto 0; max-width: 42rem; text-align: center; font-size: .96rem; line-height: 1.8; color: var(--ux-soft, #5a6a60); }
+.site-shell .paths-grid > .path-card:first-child { border-color: color-mix(in srgb, var(--el-gold, #b99a62) 55%, transparent); }
