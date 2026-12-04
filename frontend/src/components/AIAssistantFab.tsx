@@ -1,15 +1,29 @@
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
-import { BookOpenCheck, BrainCircuit, GraduationCap, LibraryBig, ShieldCheck, Sparkles, X } from 'lucide-react'
+import { BookOpenCheck, BrainCircuit, GraduationCap, LibraryBig, ShieldCheck, Sparkles, X, type LucideIcon } from 'lucide-react'
 
 type Props = { language: 'ar' | 'en' }
+
+type AssistantItem = { icon: LucideIcon; title: string; text: string }
+type AssistantCopy = {
+  label: string
+  open: string
+  close: string
+  title: string
+  status: string
+  greeting: string
+  items: AssistantItem[]
+  principle: string
+  note: string
+  cta: string
+}
 
 /**
  * Floating "Tasmee AI" launcher (WhatsApp-style round button). Tapping it opens a small panel that
  * explains what the planned assistant will offer. It owns both languages (data-i18n-skip) and
  * says plainly that the assistant is a planned capability of the app, not a live service.
  */
-const COPY = {
+const COPY: Record<'ar' | 'en', AssistantCopy> = {
   ar: {
     label: 'مساعد تسميع الذكي',
     open: 'افتح مساعد تسميع الذكي',
@@ -42,7 +56,7 @@ const COPY = {
     note: 'A planned capability of the app — not yet available on the current website.',
     cta: 'Read the details',
   },
-} as const
+}
 
 export default function AIAssistantFab({ language }: Props) {
   const [open, setOpen] = useState(false)
