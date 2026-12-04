@@ -15,6 +15,7 @@ import VerseDivider from './components/VerseDivider'
 import AudiencePaths from './components/AudiencePaths'
 import FloatingMotes from './components/FloatingMotes'
 import BackToTop from './components/BackToTop'
+import AIAssistantFab from './components/AIAssistantFab'
 import HeroPointerParallax from './components/HeroPointerParallax'
 import { applyLanguage, type Language } from './i18n'
 import { useScrollReveal } from './useScrollReveal'
@@ -117,6 +118,7 @@ export default function App() {
           )}
           <Footer language={language} />
           {!privacy && <BackToTop language={language} />}
+          {!privacy && <AIAssistantFab language={language} />}
         </div>
       )}
       {introVisible && <Intro onLeave={handleIntroLeave} onComplete={handleIntroDone} />}
