@@ -420,7 +420,7 @@ const translations: Record<string, string> = {
   "حوار معرفي": "Knowledge dialogue",
   "ميزة مخطط لها ضمن التطبيق، وليست خدمة مفعّلة في الموقع الحالي بعد.": "A planned app feature; it is not yet available on the current website.",
   "الفئات المستهدفة": "Who we serve",
-  "الموقع التعريفي والواجهة مصممان للتكيف مع مختلف أحجام الشاشات. كما يتيح التوجه التقني ربط تطبيق أندرويد مستقبلاً بواجهة موحدة لبرمجة التطبيقات.": "The informational website and interface are designed to adapt to different screen sizes. The technical direction also allows a future Android app to connect through a unified API."
+  "الموقع التعريفي والواجهة مصممان للتكيف مع مختلف أحجام الشاشات. كما يتيح التوجه التقني ربط تطبيق أندرويد مستقبلاً بواجهة موحدة لبرمجة التطبيقات.": "The informational website and interface are designed to adapt to different screen sizes. The technical direction also allows a future Android app to connect through a unified API.",
   "الاسم": "Name",
   "اسم المؤسسة أو المركز": "Institution or center",
   "جوال أو بريد للتواصل": "Phone or email",
