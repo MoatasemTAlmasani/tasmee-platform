@@ -34,7 +34,7 @@ export default function PremiumShowcase({ language }: Props) {
     note: 'معاينة توضيحية للواجهة — لا تعرض بيانات مؤسسة أو طلاب حقيقيين.'
   }
   return (
-    <section className="premium-showcase" aria-labelledby="showcase-title">
+    <section className="premium-showcase" aria-labelledby="showcase-title" data-i18n-skip>
       <div className="container">
         <div className="showcase-intro">
           <span className="premium-eyebrow"><span />{copy.eyebrow}</span>
