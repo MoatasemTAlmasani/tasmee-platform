@@ -12,6 +12,9 @@ import Intro from './components/Intro'
 import PremiumShowcase from './components/PremiumShowcase'
 import FeatureCatalog from './components/FeatureCatalog'
 import VerseDivider from './components/VerseDivider'
+import FloatingMotes from './components/FloatingMotes'
+import BackToTop from './components/BackToTop'
+import HeroPointerParallax from './components/HeroPointerParallax'
 import { applyLanguage, type Language } from './i18n'
 import { useScrollReveal } from './useScrollReveal'
 
@@ -90,10 +93,12 @@ export default function App() {
             <span className="atmosphere-light light-three" />
             <span className="atmosphere-light light-four" />
           </div>
+          {!privacy && <FloatingMotes />}
           <a className="skip" href={privacy ? '#privacy-page' : '#about'}>{language === 'en' ? 'Skip to content' : 'تخطّ إلى المحتوى'}</a>
           <Header theme={theme} onToggleTheme={toggleTheme} language={language} onToggleLanguage={toggleLanguage} page={privacy ? 'privacy' : 'home'} />
           {privacy ? <Privacy /> : (
             <main>
+              <HeroPointerParallax />
               <EliteHero />
               <VerseDivider language={language} kind="verse" />
               <PremiumShowcase language={language} />
@@ -109,6 +114,7 @@ export default function App() {
             </main>
           )}
           <Footer language={language} />
+          {!privacy && <BackToTop language={language} />}
         </div>
       )}
       {introVisible && <Intro onLeave={handleIntroLeave} onComplete={handleIntroDone} />}
