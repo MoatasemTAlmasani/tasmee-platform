@@ -51,7 +51,7 @@ export default function EliteHero() {
           <motion.h1 id="hero-title" variants={itemVariants}>حلقةٌ يجتمع فيها القلب على القرآن.</motion.h1>
           <motion.p className="hero-lead" variants={itemVariants}>مشهد يومي للتعلّم والتلاوة والتسميع؛ حيث يلتقي الطلاب بمعلمهم، ويتابع كل طالب حفظه ومراجعته في بيئة قرآنية منظمة عبر منصة تسميع.</motion.p>
           <motion.div className="hero-actions" variants={itemVariants}>
-            <LinkButton href="#features" variant="gold">اكتشف تجربة تسميع</LinkButton>
+            <LinkButton href="#app-features" variant="gold">اكتشف تجربة تسميع</LinkButton>
             <LinkButton href="#about" variant="ghost" arrow={false}>تعرّف على المنصة</LinkButton>
           </motion.div>
           <motion.div className="hero-points" variants={itemVariants}>
