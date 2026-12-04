@@ -131,7 +131,7 @@
 .site-shell .elite-hero .circle-scene:after { display: none; }
 .site-shell .elite-hero .circle-art { border-radius: 50% 50% 18px 18px / 31% 31% 18px 18px; animation: none !important; }
 .site-shell .elite-hero .scene-caption { padding-block: 14px 6px; }
-.site-shell .elite-hero .scene-stamp { top: auto; bottom: 64px; inset-inline-start: auto; left: 50%; transform: translateX(-50%); animation: none !important; white-space: nowrap; }
+.site-shell .elite-hero .scene-stamp { position: absolute; top: auto; bottom: 64px; inset-inline-start: auto; left: 50%; transform: translateX(-50%); animation: none !important; white-space: nowrap; }
 .site-shell .elite-hero .intro-student,
 .site-shell .elite-hero .intro-teacher { animation: none !important; }
 
