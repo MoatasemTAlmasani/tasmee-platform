@@ -1,9 +1,5 @@
-import { ArrowUp } from 'lucide-react'
 import { CONTACT_EMAIL } from '../data/content'
 import { Brand } from './ui'
-
-const col1 = [['عن تسميع', '#about'], ['المميزات', '#features'], ['كيف تعمل المنصة', '#journey'], ['الأسئلة الشائعة', '#faq']]
-const col2 = [['تجربة المستخدم', '#experiences'], ['تواصل معنا', '#contact'], ['سياسة الخصوصية', '#privacy']]
 
 type FooterProps = { language: 'ar' | 'en' }
 
@@ -25,7 +21,7 @@ export default function Footer({ language }: FooterProps) {
         <nav aria-label={en ? "Explore Tasmee" : "استكشف تسميع"}><b>{en ? "Explore Tasmee" : "استكشف تسميع"}</b>{col1.map(([t, h]) => <a key={h} href={h}>{t}</a>)}</nav>
         <nav aria-label={en ? "Platform links" : "مجالات المنصة"}><b>{en ? "Platform links" : "مجالات المنصة"}</b>{col2.map(([t, h]) => <a key={h} href={h}>{t}</a>)}<a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></nav>
       </div>
-      <div className="container footer-bottom"><span>© {new Date().getFullYear()} TASMEE’. {en ? "All rights reserved." : "جميع الحقوق محفوظة."}</span><a className="to-top" href="#home" aria-label={en ? "Back to top" : "العودة إلى أعلى الصفحة"} title={en ? "Back to top" : "العودة إلى الأعلى"}><ArrowUp size={20} aria-hidden="true" /></a></div>
+      <div className="container footer-bottom"><span>© {new Date().getFullYear()} TASMEE’. {en ? "All rights reserved." : "جميع الحقوق محفوظة."}</span></div>
     </footer>
   )
 }
